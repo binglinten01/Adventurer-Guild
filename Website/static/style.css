@@ -1,0 +1,16 @@
+.HeroImage {
+    margin-top: -650px;
+    position: relative;  /* Keeps layout flexible */
+    width: 100%;         /* Makes sure it spans the container */
+    height: 500px;       /* Adjust height as needed */
+    display: flex;
+    justify-content: center;  /* Centers horizontally */
+    align-items: center;      /* Centers vertically */
+}
+
+.map-svg {
+    max-width: 100%;    /* Ensures it scales correctly */
+    max-height: 100%;
+    width: auto;        /* Keeps aspect ratio */
+    height: auto;
+}
