@@ -10,22 +10,22 @@
         </title>
         <link rel="stylesheet" href="/static/style.css">
         <!-- using web icons -->
-        <!--<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>-->
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
         <!-- using web icons -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
         
     </head>
     <body>
-        <!-- head bar-->
+      <!-- head bar-->
          <nav class= "top-navbar">
           <ul class="nav-list top-nav">
 
-            <li class = "nav-item">
+            <ul class = "nav-item">
               <a href="#" class="nav-link-for-bell">
                 <span class="material-symbols-rounded">notifications</span>
               </a>
-            </li>
+            </ul>
 
             <li class = "nav-item">
               <a href="#" class="nav-link">
@@ -37,7 +37,7 @@
           </ul>
          </nav>
 
-        <!-- side bar of page -->
+      <!-- side bar of page -->
           <aside class="sidebar">
               <!-- logo -->
               <header class="sidebar-header">
@@ -92,11 +92,33 @@
 
                 </ul>
               </nav>
+            </aside>
 
-          </aside>
+      <!-- Bottom information about us -->
+      <nav class="contact-us-bottom-bar">
 
-    <!-- content of a page -->
-    <div class="content">
+        <li class = "contact-item">
+          <a href="#" class="contact-link">
+            <i class='bx bxl-facebook-circle'></i>
+          </a>
+        </li>
+
+        <li class = "contact-item">
+          <a href="#" class="contact-link">
+            <i class='bx bxl-linkedin-square' ></i>
+          </a>
+        </li>
+
+        <li class = "contact-item">
+          <a href="#" class="contact-link">
+            <i class='bx bx-envelope' ></i>
+          </a>
+        </li>
+        
+      </nav>
+
+      <!-- content of a page -->
+      <div class="content">
         {% block content %}
         {% endblock %}
     </div>

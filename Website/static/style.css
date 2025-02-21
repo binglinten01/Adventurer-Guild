@@ -141,3 +141,45 @@ body{
     background: #EFEEEE; /* Background color on hover */
     color: #151A2D; /* Change text color on hover */
 }
+
+/*bottom bar*/
+.contact-us-bottom-bar{
+    width: 17%; /* Full width */
+    padding: 0px 20px; /* Padding for the head bar */
+    position: fixed; /* Fixed position at the top */
+    border-radius: 50px;
+    margin: 10px;
+    bottom:0px;
+    left:50%;
+    transform: translateX(-50%); /* Adjust to center */
+}
+
+.contact-us-bottom-bar .contact-item{
+    list-style: none; /* Remove default list styles */
+    display: flex; /* Flexbox for horizontal layout */
+    gap: 22px; /* Space between items */
+    padding: 0 15px;
+    margin: 0;
+    flex-direction: row;
+    float: left;
+}
+
+.contact-link{
+    color: #92959b; /* Text color */
+    font-size: 20px; /* Font size */
+    font-weight: 450; /* Font weight */
+    display: flex; /* Flexbox for icon and text */
+    gap: 15px; /*gap between icon and word*/
+    border-radius: 22px; /*border radius of the transition*/
+    align-items: center; /* Center items vertically */
+    text-decoration: none; /* Remove underline */
+    padding: 12px 15px; /* Padding for clickable area */
+    transition: background 0.3s ease; /* Smooth background transition */
+}
+
+.contact-link:hover {
+    color:#151A2D;
+    font-weight: bold;
+    background: rgba(227, 227, 227, 0.796)
+}
+
