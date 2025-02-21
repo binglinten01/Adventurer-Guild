@@ -9,9 +9,11 @@
             {% endblock%}
         </title>
         <link rel="stylesheet" href="/static/style.css">
+        <!-- using web icons -->
+        <!--<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>-->
         <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
         <!-- using web icons -->
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
         
     </head>
     <body>
@@ -22,19 +24,19 @@
           <aside class="sidebar">
               <!-- logo -->
               <header class="sidebar-header">
-                <a href="/" class="header-logo">
-                  <img src="{{ url_for('static', filename='webicon.png') }}" class="header-logo">
-                  <span class='nav-link'> Adventurer Guild</span>
-                </a>
+                <a href="/" class="nav-link"> <!-- Link to the homepage -->
+                  <img src="{{ url_for('static', filename='/images/webicon.png') }}" alt="Your Image" class="header-logo">
+                  <span class="nav-label">Adventurer Guild</span>
+                </a>      
               </header>
             
               <nav class="sidebar-nav">
                 <!-- Stats, Message, Home -->
-                <ul class="nav-list-primary-nav">
+                <ul class="nav-list primary-nav">
                   <!-- Home -->
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">dashboard</span>
+                      <span class="material-symbols-rounded">home</span>
                       <span class="nav-label">Home</span>
                     </a>
                   </li>
@@ -42,7 +44,7 @@
                   <!-- Tavern -->
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">dashboard</span>
+                      <span class="material-symbols-rounded">sports_bar</span>
                       <span class="nav-label">Tavern</span>
                     </a>
                   </li>
@@ -50,7 +52,7 @@
                   <!-- Stats -->
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">dashboard</span>
+                      <span class="material-symbols-rounded">favorite</span>
                       <span class="nav-label">Stats</span>
                     </a>
                   </li>
@@ -58,7 +60,7 @@
                   <!-- Questgiver -->
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">dashboard</span>
+                      <span class="material-symbols-rounded">crown</span>
                       <span class="nav-label">Questgiver</span>
                     </a>
                   </li>
@@ -66,8 +68,8 @@
                   <!-- Setting -->
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">dashboard</span>
-                      <span class="nav-label">Setting</span>
+                      <span class="material-symbols-rounded">settings</span>
+                      <span class="nav-label">Settings</span>
                     </a>
                   </li>
 
@@ -75,9 +77,6 @@
               </nav>
 
           </aside>
-
-
-    <!-- map -->
 
     <!-- content of a page -->
     <div class="content">
