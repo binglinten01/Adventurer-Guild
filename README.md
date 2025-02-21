@@ -1,7 +1,7 @@
 # Adventurer Guild
 
 ## Description
-A platform for publishing work requests / or shores, and for completing them by another face.
+A platform for publishing work requests / or shores for a third-party to complete for rewards.
 
 ## License
 This software is licensed under the **Anti-Capitalist Software License (ACSL) v1.4 - No Commercial Use**.  
