@@ -50,7 +50,7 @@ body{
 /*This is for categories*/
 .sidebar-nav .nav-link{
     color:#7D8087;
-    font-size: 20px; 
+    font-size: 20px;
     font-weight: 450;
     display: flex;
     gap: 15px; /*gap between icon and word*/
