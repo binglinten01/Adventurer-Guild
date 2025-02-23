@@ -8,7 +8,11 @@ login_manager = login_manager()
 login_manager.init_app(app)
 login_manager.login_view = 'login'
 
-@app.route('/')
+login_manager = login_manager()
+login_manager.init_app(app)
+login_manager.login_view = 'login'
+
+@app.route('/home')
 def home_page():
     return render_template('index.html')
 
@@ -16,6 +20,7 @@ def home_page():
 def about_page():
     return render_template('about.html')
 
+@app.route('/')
 @app.route('/welcome')
 def welcome_page():
     return render_template('welcome.html')

@@ -83,7 +83,7 @@ body{
 /*-----------------------*/
 /* Head Bar Styles */
 .top-navbar {
-    width: 15%; /* Full width */
+    width: 250; /* Full width */
     background: #FCFCFD; /* Same background as sidebar */
     padding: 15px 20px; /* Padding for the head bar */
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for depth */
@@ -144,7 +144,7 @@ body{
 
 /*bottom bar*/
 .contact-us-bottom-bar{
-    width: 17%; /* Full width */
+    width: 140; /* Full width */
     padding: 0px 20px; /* Padding for the head bar */
     position: fixed; /* Fixed position at the top */
     border-radius: 50px;
