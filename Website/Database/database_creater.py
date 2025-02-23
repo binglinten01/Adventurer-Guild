@@ -1,8 +1,7 @@
-from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine
-from sqlalchemy.orm import declarative_base
-from flask_login import UserMixin, Model
-from flask_wtf import wtforms, FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, IntegerField
+from sqlalchemy import Column, Integer, String, create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import InputRequired, Length, ValidationError
 
 db_url = "sqlite:///username_login.db"
@@ -10,6 +9,10 @@ db_url = "sqlite:///username_login.db"
 engine = create_engine(db_url)
 
 Base = declarative_base()
+
+Session = sessionmaker(bind=engine)
+
+session = Session()
 
 # create a User class that can be imported to create data inside the table
 # class User(Base):
@@ -20,7 +23,7 @@ Base = declarative_base()
 #     age = Column(Integer)
 
 
-class User(Model, UserMixin):
+class User(Base):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
     name = Column(String(length=20), nullable = False, unique = True)
@@ -35,7 +38,7 @@ class Register(FlaskForm):
     submit = SubmitField('Register')
 
     def validate_name(self, name):
-        user_object = User.query.filter_by(name=name.data).first()
+        user_object = session.query(User).filter_by(name=name.data).first()
         if user_object:
             raise ValidationError("Username already exists")
 

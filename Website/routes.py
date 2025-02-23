@@ -1,5 +1,6 @@
 from Website import app
 from flask import render_template
+from flask_wtf import LoginForm, RegisterForm
 # from Website.models import
 
 @app.route('/')
@@ -14,12 +15,14 @@ def about_page():
 def welcome_page():
     return render_template('welcome.html')
 
-@app.route('/login')
+@app.route('/login', methods=['GET', 'POST'])
 def login_page():
+    form = LoginForm()
     return render_template('login.html')
 
-@app.route('/register')
+@app.route('/register', methods=['GET', 'POST'])
 def register_page():
+    form = RegisterForm()
     return render_template('register.html')
 
 @app.route('/logout')
