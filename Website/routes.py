@@ -2,7 +2,7 @@ from Website import app
 from flask import render_template
 # from Website.models import
 
-@app.route('/')
+@app.route('/home')
 def home_page():
     return render_template('index.html')
 
@@ -10,13 +10,14 @@ def home_page():
 def about_page():
     return render_template('about.html')
 
+@app.route('/')
 @app.route('/welcome')
 def welcome_page():
     return render_template('welcome.html')
 
-@app.route('/login')
+@app.route('/log-in')
 def login_page():
-    return render_template('login.html')
+    return render_template('log-in.html')
 
 @app.route('/register')
 def register_page():
