@@ -30,7 +30,7 @@ class Register(FlaskForm):
     name = StringField(validators=[InputRequired(), Length(min=4, max=20)],
         render_kw={"placeholder": "Username"})
     password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)],
-         render_kw={"placeholder": "Password"})
+        render_kw={"placeholder": "Password"})
 
     submit = SubmitField('Register')
 
