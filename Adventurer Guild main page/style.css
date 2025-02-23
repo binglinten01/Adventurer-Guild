@@ -10,7 +10,7 @@
 .header{
     min-height: 100vh;
     width: 100%;
-    background-image: linear-gradient(rgb(4, 9, 30, 0.7),rgb(4, 9, 30,0.7)),url(images/0.jpg);
+    background-image: linear-gradient(rgb(4, 9, 30, 0.7),rgb(4, 9, 30,0.7)),url(images/IMG_2410.jpg);
     background-position: center;
     background-size: cover;
     position: relative;
@@ -38,9 +38,9 @@ nav{
     transition: 0.3s;
 }
 .hollow-button:hover {
-    background: rgb(0, 0, 0);
-    color: white;
-}
+    background: rgb(244, 242, 242);
+    color: rgb(0, 0, 0);
+}   
 /* the button next to the sign up button on top*/
 .nav-links ul {
     list-style: none;
@@ -103,7 +103,8 @@ nav{
     position: relative;
 }
 .hero-btn:hover{
-    border: 1px solid #000000;
-    background: #000000;
+    color:black;
+    border: 1px solid #f8f8f8;
+    background: #ffffff;
     transition: 0.3s;
 }
