@@ -1,10 +1,10 @@
-from sqlalchemy import Column, Integer, String, create_engine
+from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField
+from flask_login import UserMixin
+from wtforms import StringField, PasswordField, SubmitField, IntegerField
 from wtforms.validators import InputRequired, Length, ValidationError
 
-db_url = "sqlite:///username_login.db"
+db_url = "sqlite:///Website/database/username_login.db"
 
 engine = create_engine(db_url)
 
@@ -29,7 +29,7 @@ class User(Base):
     name = Column(String(length=20), nullable = False, unique = True)
     password = Column(String(length=80), nullable = False)
 
-class Register(FlaskForm):
+class Register(Base):
     name = StringField(validators=[InputRequired(), Length(min=4, max=20)],
         render_kw={"placeholder": "Username"})
     password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)],
@@ -42,7 +42,7 @@ class Register(FlaskForm):
         if user_object:
             raise ValidationError("Username already exists")
 
-class Login(FlaskForm):
+class Login(Base):
     name = StringField(validators=[InputRequired(), Length(min=4, max=20)],
         render_kw={"placeholder": "Username"})
     password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)],

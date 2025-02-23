@@ -5,6 +5,7 @@ from flask_bcrypt import Bcrypt
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///Database/Username_Login.db'
 db = SQLAlchemy(app)
+bcrypt = Bcrypt(app)
 
 #if we import certain file then python is going to execute what is inside that file
 from Website import routes
