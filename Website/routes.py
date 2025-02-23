@@ -1,7 +1,12 @@
 from Website import app, bcrypt
 from flask import render_template, redirect, url_for
+from flask_login import login_manager, login_user, current_user, logout_user
 from .database.database_creater import session, User, LoginForm, RegisterForm
 # from Website.models import
+
+login_manager = login_manager()
+login_manager.init_app(app)
+login_manager.login_view = 'login'
 
 @app.route('/')
 def home_page():

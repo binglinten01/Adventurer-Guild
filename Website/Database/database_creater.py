@@ -24,7 +24,7 @@ session = Session()
 #     age = Column(Integer)
 
 
-class User(Base):
+class User(Base, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
     name = Column(String(length=20), nullable = False, unique = True)
@@ -33,7 +33,7 @@ class User(Base):
 class RegisterForm(FlaskForm):
     name = StringField(validators=[InputRequired(), Length(min=4, max=20)],
         render_kw={"placeholder": "Username"})
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)],
+    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )],
         render_kw={"placeholder": "Password"})
 
     submit = SubmitField('Register')
