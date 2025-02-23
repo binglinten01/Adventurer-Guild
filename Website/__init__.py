@@ -5,6 +5,6 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///Database/Username_Login.db'
 db = SQLAlchemy(app)
 
-#if we import certain file then python is going to execute what is inside that file 
+#if we import certain file then python is going to execute what is inside that file
 from Website import routes
-from Website import Database
+from Website import database

@@ -15,9 +15,9 @@ def about_page():
 def welcome_page():
     return render_template('welcome.html')
 
-@app.route('/log-in')
+@app.route('/login')
 def login_page():
-    return render_template('log-in.html')
+    return render_template('login.html')
 
 @app.route('/register')
 def register_page():
