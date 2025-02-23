@@ -1,7 +1,6 @@
 from Website import app, bcrypt
 from flask import render_template, redirect, url_for
-from flask_wtf import LoginForm, RegisterForm
-from database import session, User
+from .database.database_creater import session, User, LoginForm, RegisterForm
 # from Website.models import
 
 @app.route('/')
