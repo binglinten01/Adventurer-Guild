@@ -27,6 +27,7 @@ nav{
 }
 
 /* the Sign in button on top */
+
 .upper-btn{
     bottom: 5px;
     left: 20px;
@@ -128,6 +129,7 @@ nav{
         right: 0;
     }
 }
+
 /*contributor section */
 .contributor {
     width: 80%;
