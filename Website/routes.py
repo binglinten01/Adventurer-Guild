@@ -30,11 +30,11 @@ def welcome_page():
 def login_page():
     form = LoginForm()
     if form.validate_on_submit():
-        user = session.query(User).filter_by(name=form.username.data).first()
+        user = session.query(User).filter_by(username=form.username.data).first()
         if user:
             if bcrypt.check_password_hash(user.password, form.password.data):
                 login_user(user)
-                return redirect(url_for('home'))
+                return redirect(url_for('home_page'))
     return render_template('login.html', form=form)
 
 @app.route('/register', methods=['GET', 'POST'])
