@@ -10,15 +10,14 @@
 </head>
 <body>
     <div class="wrapper">
-        <form method="POSt">
-            {{ form.hidden_tag() }}
+        <form action="">
             <h1>login</h1>
             <div class="input-box">
-                {{ form.username(placeholder="Username", class="form-control", id="Username") }}
+                <input type="text" placeholder="Username" required>
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
-                {{ form.password(placeholder="Password", class="form-control", id="Password") }}
+                <input type="password" id="password" placeholder="Password" required>
                 <i class='bx bxs-lock-alt'></i>
                 <i class='bx bx-show' id="togglePassword"></i>
             </div>
@@ -26,7 +25,7 @@
                 <label><input type="checkbox">Remember password</label>
                 <a href="#">Forgot password?</a>
             </div>
-                {{ form.submit(class="btn") }}
+            <button type="submit" class="btn">Login</button>
             <div class="register-link">
                 <p>Don't have an account? <a href="/register">Register</a></p>
             </div>
