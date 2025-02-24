@@ -5,7 +5,22 @@
 {% endblock %}
 
 {% block content %}
-<link rel="stylesheet" href="../static/main.css">
+<link rel="stylesheet" href="../static/css/main.css">
+<style>
+    .map-container {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+        margin-left: 200px;
+    }
+    .map {
+        width: 750px; 
+        height: 560px; 
+        margin-bottom: 100px;
+        border-radius: 60px;
+        border: 2px solid black;
+    }
+</style>
 <div class="map-container">
     <iframe 
     class="map"
