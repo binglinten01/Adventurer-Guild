@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine
+from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from flask_wtf import FlaskForm
 from flask_login import UserMixin
