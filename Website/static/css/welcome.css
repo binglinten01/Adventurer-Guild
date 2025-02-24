@@ -27,20 +27,24 @@ nav{
 }
 
 /* the Sign in button on top */
-.hollow-button {
+
+.upper-btn{
+    bottom: 5px;
+    left: 20px;
     display: inline-block;
-    padding: 10px 20px;
-    font-size: 18px;
-    color: rgb(255, 255, 255);
+    text-decoration: none;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 10px 30px;
+    font-size: 20px;
     background: transparent;
-    border: 2px solid rgb(255, 255, 255); /* Outline */
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: 0.3s;
+    position: relative;
 }
-.hollow-button:hover {
-    background: rgb(244, 242, 242);
-    color: rgb(0, 0, 0);
+.upper-btn:hover{
+    color:black;
+    border: 1px solid #f8f8f8;
+    background: #ffffff;
+    transition: 0.3s;
 }
 /* the button next to the sign up button on top*/
 .nav-links ul {
@@ -66,7 +70,7 @@ nav{
     content: '';
     position: absolute;
     left: 0;
-    bottom: 0; /* Makes sure the line appears just below the text */
+    bottom: 10px; /* Makes sure the line appears just below the text */
     width: 0%;
     height: 2px;
     background: #f44336; /* Red color */
@@ -124,4 +128,17 @@ nav{
         top: 10px;
         right: 0;
     }
+}
+
+/*contributor section */
+.contributor {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 50px;
+
+}
+h1{
+    font-size: 36px;
+    font-weight: 600;
 }
