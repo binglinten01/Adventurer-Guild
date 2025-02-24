@@ -1,5 +1,5 @@
-# this file __init__ will run first on our program so when we import fom Website in other direction it will import from this file
-from flask import Flask, render_template
+# this file __init__ will run first on our program so when we import from Website in other direction it will import from this file
+from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///Database/Username_Login.db'
