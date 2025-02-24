@@ -6,11 +6,11 @@ from .database.database_creater import session, User, LoginForm, RegisterForm
 
 login_manager = LoginManager()
 login_manager.init_app(app)
-login_manager.login_view = 'login'
+login_manager.login_view = 'login_page'
 
 @login_manager.user_loader
 def load_user(user_id):
-    return session.query(User).get(int(id))
+    return session.query(User).get(int(user_id))
 
 @app.route('/home')
 @login_required
