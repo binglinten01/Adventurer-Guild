@@ -70,7 +70,7 @@ nav{
     content: '';
     position: absolute;
     left: 0;
-    bottom: 0; /* Makes sure the line appears just below the text */
+    bottom: 10px; /* Makes sure the line appears just below the text */
     width: 0%;
     height: 2px;
     background: #f44336; /* Red color */
