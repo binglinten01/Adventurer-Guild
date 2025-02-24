@@ -43,11 +43,10 @@ def register_page():
 
     if form.validate_on_submit():
         hashed_password = bcrypt.generate_password_hash(form.password.data)
-        new_user = User(username=form.username.data, password=hashed_password)
+        new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
         session.add(new_user)
         session.commit()
-        return redirect(url_for('login'))
-
+        return redirect(url_for('login_page'))
     return render_template('register.html', form=form)
 
 @app.route('/logout')
