@@ -1,7 +1,9 @@
 from Website import app, bcrypt
-from flask import render_template, redirect, url_for, flash
+from flask import render_template, redirect, url_for, flash, jsonify, request
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
+from .database.JobDB_Creater import JobRequest, DATABASE_URL, Session
+
 # from Website.models import
 
 login_manager = LoginManager()
@@ -64,3 +66,31 @@ def register_page():
 @app.route('/logout')
 def logout_page():
     return render_template('logout.html')
+
+@app.route('/questgiver.html', methods=['POST'])
+def submit_job():
+    data = request.json
+    session = Session()
+
+    job = JobRequest(
+        latitude=data['lat'],
+        longitude=data['lon'],
+        description=data['description'],
+        completed="No"
+    )
+
+    session.add(job)
+    session.commit()
+    session.close()
+
+    return jsonify({"message": "Job added successfully!"}), 200
+
+@app.route('/get_jobs', methods=['GET'])
+def get_jobs():
+    session = Session()
+    jobs = session.query(JobRequest).filter_by(completed="No").all()
+    session.close()
+
+    job_list = [{"id": job.id, "lat": job.latitude, "lon": job.longitude, "description": job.description} for job in jobs]
+
+    return jsonify(job_list)

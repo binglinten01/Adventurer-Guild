@@ -15,15 +15,6 @@ Session = sessionmaker(bind=engine)
 
 session = Session()
 
-# create a User class that can be imported to create data inside the table
-# class User(Base):
-#     __tablename__ = 'users'
-
-#     id = Column(Integer, primary_key=True)
-#     name = Column(String)
-#     age = Column(Integer)
-
-
 class User(Base, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
