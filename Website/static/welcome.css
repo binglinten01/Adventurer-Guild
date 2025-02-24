@@ -28,6 +28,7 @@ nav{
 
 /* the Sign in button on top */
 .hollow-button {
+    display: inline-block;
     padding: 10px 20px;
     font-size: 18px;
     color: rgb(255, 255, 255);
@@ -107,4 +108,20 @@ nav{
     border: 1px solid #f8f8f8;
     background: #ffffff;
     transition: 0.3s;
+}
+/*mobile setting */
+@media(max-width: 700px){
+    .text-box h1{
+        font-size: 20px;
+    }
+    .nav-links ul li{
+        display: block;
+    }
+    .nav-links{
+        position: absolute;
+        display: #f44336;
+        height: 100vh;
+        top: 10px;
+        right: 0;
+    }
 }
