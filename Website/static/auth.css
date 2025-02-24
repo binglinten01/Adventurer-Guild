@@ -11,7 +11,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: url('../images/123.jpg') no-repeat ;
+  background: url('images/123.jpg') no-repeat ;
   background-size: cover;
   background-position: center;
 }
@@ -115,8 +115,4 @@ body {
 .input-box i.bx-hide {
   cursor: pointer;
   right: 50px; /* Ensure the icon stays in the same position when the user click it */
-}
-
-.alert {
-  margin-left: 37.5px
 }
