@@ -108,6 +108,7 @@ nav{
     background: #ffffff;
     transition: 0.3s;
 }
+/*mobile setting */
 @media(max-width: 700px){
     .text-box h1{
         font-size: 20px;
