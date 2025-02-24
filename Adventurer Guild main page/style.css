@@ -98,11 +98,44 @@ nav{
     color: #fff;
     border: 2px solid #fff;
     padding: 12px 34px;
-    font-size: 13px;
+    font-size: 12px;
     background: transparent;
     position: relative;
 }
 .hero-btn:hover{
+    color:black;
+    border: 1px solid #f8f8f8;
+    background: #ffffff;
+    transition: 0.3s;
+}
+/*mobile setting */
+@media(max-width: 700px){
+    .text-box h1{
+        font-size: 20px;
+    }
+    .nav-links ul li{
+        display: block;
+    }
+    .nav-links{
+        position: absolute;
+        display: #f44336;
+        height: 100vh;
+        top: 10px;
+        right: 0;
+    }
+}
+/* top-button setting */
+.top-btn{
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 10px 30px;
+    font-size: 15px;
+    background: transparent;
+    position: relative;
+}
+.top-btn:hover{
     color:black;
     border: 1px solid #f8f8f8;
     background: #ffffff;
