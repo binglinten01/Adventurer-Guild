@@ -34,18 +34,29 @@ def login_page():
             login_user(user)
             return redirect(url_for('home_page'))
         else:
-            flash('Invalid username or password')
+            flash("Incorrect Username or Password")
     return render_template('login.html', form=form)
 
 @app.route('/register', methods=['GET', 'POST'])
 def register_page():
     form = RegisterForm()
     if form.validate_on_submit():
-        hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
+        existing_user = session.query(User).filter_by(username=form.username.data).first()
+        if existing_user:
+            flash("Username already exists")
+            return redirect(url_for('register_page'))
+
+        existing_email = session.query(User).filter_by(email=form.email.data).first()
+        if existing_email:
+            flash("Email already exists")
+            return redirect(url_for('register_page'))
+
+        hashed_password = bcrypt.generate_password_hash(form.password.data)
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
         session.add(new_user)
         session.commit()
         return redirect(url_for('login_page'))
+
     return render_template('register.html', form=form)
 
 @app.route('/logout')
