@@ -11,11 +11,12 @@
     <body>
         <section class="header">
             <nav>
-                <img src="{{ url_for('static', filename="static/images/webicon.png") }}" alt="Your Image">
+                <a href="/welcome"><img src="../static/images/webicon.png"> </a>
                 <div class ="nav-links">
                     <ul>
-                        <li><a href="">FAQ</a></li>
-                        <a href="/register"><button class="hollow-button" href="/login">Sign in</button></a>
+                        <li><a href="">Home </a></li>
+                        <li><a href="">FAQ </a></li>
+                        <a href="/login" class="hollow-button">Sign in</a>
                     </ul>
                 </div>
             </nav>
