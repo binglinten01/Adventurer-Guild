@@ -10,10 +10,10 @@ login_manager.login_view = 'login_page'
 
 @login_manager.user_loader
 def load_user(user_id):
-    return session.query(User).get(int(id))
+    return session.query(User).get(int(user_id))
 
 @app.route('/home')
-# @login_required
+@login_required
 def home_page():
     return render_template('index.html')
 
@@ -30,11 +30,11 @@ def welcome_page():
 def login_page():
     form = LoginForm()
     if form.validate_on_submit():
-        user = session.query(User).filter_by(name=form.username.data).first()
+        user = session.query(User).filter_by(username=form.username.data).first()
         if user:
             if bcrypt.check_password_hash(user.password, form.password.data):
                 login_user(user)
-                return redirect(url_for('home'))
+                return redirect(url_for('home_page'))
     return render_template('login.html', form=form)
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -43,11 +43,10 @@ def register_page():
 
     if form.validate_on_submit():
         hashed_password = bcrypt.generate_password_hash(form.password.data)
-        new_user = User(username=form.username.data, password=hashed_password)
+        new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
         session.add(new_user)
         session.commit()
-        return redirect(url_for('login'))
-
+        return redirect(url_for('login_page'))
     return render_template('register.html', form=form)
 
 @app.route('/logout')

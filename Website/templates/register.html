@@ -18,7 +18,7 @@
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
-                {{ form.email(placeholder="Email", class="form-control", id="Email") }}
+                {{ form.email(placeholder="Email", class="form-control", id="Email", type="email") }}
                 <i class='bx bxs-envelope'></i>
             </div>
             <div class="input-box">
@@ -26,9 +26,7 @@
                 <i class='bx bxs-lock-alt'></i>
                 <i class='bx bx-show' id="togglePassword"></i>
             </div>
-            <div class="">
                 {{ form.submit(class="btn") }}
-            </div>
             <div class="register-link">
                 <p>Already have an account? <a href="/login">Login</a></p>
             </div>

@@ -11,19 +11,19 @@
     <body>
         <section class="header">
             <nav>
-                <img src="{{ url_for('static', filename="images/webicon.jpg") }}" alt="Your Image"> <!-- This is the image that is not showing up, the format is incorrect and the size too -->
+                <a href="/welcome"><img src="../static/images/webicon.png"> </a>
                 <div class ="nav-links">
                     <ul>
-                        <li><a href="">FAQ</a></li>
-                        <a href="/login"><button class="hollow-button" href="/login">Sign in</button></a>
+                        <li><a href="">FAQ </a></li>
+                        <a href="/login" class="hollow-button">Sign in</a>
                     </ul>
                 </div>
             </nav>
             <div class="text-box">
                 <h1>Adventurer Guild</h1>
                 <p>
-                    Welcome Adventurer, This website is a page where Thai suck your dick <br>
-                    And we will record it
+                    Welcome Adventurer, This website is a page where you can find quests, <br>
+                    tasks that are avalable near you. <br>
                 </p>
                 <a href="/register" class="hero-btn"> Sign up to know more </a>
             </div>
