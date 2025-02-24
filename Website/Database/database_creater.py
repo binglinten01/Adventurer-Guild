@@ -27,27 +27,25 @@ session = Session()
 class User(Base, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
-    name = Column(String(length=20), nullable = False, unique = True)
+    email = Column(String(length=50), nullable = False, unique = True)
+    username = Column(String(length=20), nullable = False, unique = True)
     password = Column(String(length=80), nullable = False)
 
 class RegisterForm(FlaskForm):
-    name = StringField(validators=[InputRequired(), Length(min=4, max=20)],
-        render_kw={"placeholder": "Username"})
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )],
-        render_kw={"placeholder": "Password"})
+    email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
+    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )])
 
     submit = SubmitField('Register')
 
     def validate_name(self, name):
-        user_object = session.query(User).filter_by(name=name.data).first()
-        if user_object:
+        user = session.query(User).filter_by(name=name.data).first()
+        if user:
             raise ValidationError("Username already exists")
 
 class LoginForm(FlaskForm):
-    name = StringField(validators=[InputRequired(), Length(min=4, max=20)],
-        render_kw={"placeholder": "Username"})
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)],
-        render_kw={"placeholder": "Password"})
+    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
 
     submit = SubmitField('Login')
 
