@@ -116,7 +116,3 @@ body {
   cursor: pointer;
   right: 50px; /* Ensure the icon stays in the same position when the user click it */
 }
-
-.alert {
-  margin-left: 37.5px
-}

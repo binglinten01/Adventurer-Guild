@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine
+from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from flask_wtf import FlaskForm
 from flask_login import UserMixin
@@ -37,6 +37,16 @@ class RegisterForm(FlaskForm):
     password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )])
 
     submit = SubmitField('Register')
+
+    def validate_name(self, name):
+        user = session.query(User).filter_by(name=name.data).first()
+        if user:
+            raise ValidationError("Username already exists")
+
+    def validate_email(self, email):
+        user = session.query(User).filter_by(email=email.data).first()
+        if user:
+            raise ValidationError("Email already exists")
 
 class LoginForm(FlaskForm):
     username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
