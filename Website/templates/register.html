@@ -4,38 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="static/auth.css">
+    <link rel="stylesheet" href="static/css/auth.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <title>Register</title>
 </head>
 <body>
     <div class="wrapper">
-        <form action="">
+        <form method="POST">
+            {{ form.hidden_tag() }}
             <h1>Register</h1>
             <div class="input-box">
-                <input type="text" placeholder="Username" required>
+                {{ form.username(placeholder="Username", class="form-control", id="Username") }}
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
-                <input type="email" placeholder="Email" required>
+                {{ form.email(placeholder="Email", class="form-control", id="Email", type="email") }}
                 <i class='bx bxs-envelope'></i>
             </div>
             <div class="input-box">
-                <input type="password" id="password" placeholder="Password" required>
+                {{ form.password(placeholder="Password", class="form-control", id="Password") }}
                 <i class='bx bxs-lock-alt'></i>
                 <i class='bx bx-show' id="togglePassword"></i>
             </div>
-            <div class="input-box">
-                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
-                <i class='bx bxs-lock-alt'></i>
-                <i class='bx bx-show' id="toggleConfirmPassword"></i>
-            </div>
-            <button type="submit" class="btn">Register</button>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+                {{ form.submit(class="btn") }}
             <div class="register-link">
                 <p>Already have an account? <a href="/login">Login</a></p>
             </div>
         </form>
     </div>
-    <script src="../static/toggle password eye.js"></script>
+    <script src="../static/js/toggle password eye.js"></script>
 </body>
 </html>
