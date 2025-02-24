@@ -5,4 +5,25 @@
 {% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="../static/main.css">
+<style>
+    .map-container {
+        display: flex;
+        justify-content: center;
+        margin-left: 200px; /* Adjust this value to move the map to the right */
+    }
+    .map {
+        width: 710px;
+        height: 510px;
+    }
+</style>
+<div class="map-container">
+    <iframe 
+    class="map"
+    style="border:0" 
+    loading="lazy" 
+    allowfullscreen
+    src="https://www.google.com/maps/embed/v1/directions?key=AIzaSyCtuml7DTWiLottH-qvGb9-_J7REH9E69E&origin=Vietnamese-German+University,Binh+Duong,Vietnam&destination=Vietnamese-German+University,Binh+Duong,Vietnam">
+    </iframe>
+</div>
 {% endblock %}

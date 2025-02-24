@@ -1,9 +1,12 @@
-# this file __init__ will run first on our program so when we import from Website in other direction it will import from this file
+# this file __init__ will run first on our program so when we import fom Website in other direction it will import from this file
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
+from flask_bcrypt import Bcrypt
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///Database/Username_Login.db'
+app.config['SECRET_KEY'] = "wtfisthisproject"
 db = SQLAlchemy(app)
+bcrypt = Bcrypt(app)
 
 #if we import certain file then python is going to execute what is inside that file
 from Website import routes
