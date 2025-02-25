@@ -64,38 +64,4 @@ def register_page():
 
 @app.route('/logout')
 def logout_page():
-    logout_user()
-    return render_template('login.html')
-
-# In-memory storage for messages (TEMPORARY!  We'll add a database later)
-messages = []
-
-@app.route('/tavern')
-def home():
-    return render_template('home.html')
-
-# --- SocketIO Event Handlers (The Heart of the Chat) ---
-
-@socketio.on('connect')  # <-- When a client connects
-def handle_connect():
-    print('Client connected:', request.sid)  # Print the client's session ID
-    emit('history', messages)  # Send the chat history to the client
-
-@socketio.on('disconnect')  # <-- When a client disconnects
-def handle_disconnect():
-    print('Client disconnected:', request.sid)
-
-@socketio.on('message')  # <-- When a client sends a message
-def handle_message(data):
-    print('Received message:', data)
-    # --- Validate the message ---
-    if 'username' in data and 'text' in data:
-        new_message = {
-            'username': data['username'],
-            'text': data['text'],
-            'timestamp': "Just now"  # A simple timestamp (improve later!)
-        }
-        messages.append(new_message)  # Add to our in-memory list
-        emit('message', new_message, broadcast=True)  # Send to ALL clients
-    else:
-        print("Invalid Message")
+    return render_template('logout.html')
