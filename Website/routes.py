@@ -2,7 +2,6 @@ from Website import app, bcrypt
 from flask import render_template, redirect, url_for, flash
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
-# from Website.models import
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -15,7 +14,7 @@ def load_user(user_id):
 @app.route('/home')
 @login_required
 def home_page():
-    return render_template('index.html')
+    return render_template('base.html')
 
 @app.route('/about')
 def about_page():
@@ -35,22 +34,21 @@ def login_page():
             login_user(user)
             return redirect(url_for('home_page'))
         else:
-            flash("Incorrect Username or Password")
+            flash("Incorrect Username or Password", "error")
     return render_template('login.html', form=form)
 
 @app.route('/register', methods=['GET', 'POST'])
 def register_page():
     form = RegisterForm()
-
     if form.validate_on_submit():
         existing_user = session.query(User).filter_by(username=form.username.data).first()
         if existing_user:
-            flash("Username already exists")
+            flash("Username already exists", "error")
             return redirect(url_for('register_page'))
 
         existing_email = session.query(User).filter_by(email=form.email.data).first()
         if existing_email:
-            flash("Email already exists")
+            flash("Email already exists", "error")
             return redirect(url_for('register_page'))
 
         hashed_password = bcrypt.generate_password_hash(form.password.data)
@@ -62,5 +60,7 @@ def register_page():
     return render_template('register.html', form=form)
 
 @app.route('/logout')
+@login_required
 def logout_page():
-    return render_template('logout.html')
+    logout_user()
+    return redirect(url_for('welcome_page'))
