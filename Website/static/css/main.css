@@ -1,0 +1,13 @@
+.map-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.map {
+    width: 50%; 
+    height: 85%; 
+    margin-left: 5%;
+    border-radius: 60px;
+    border: 2px solid black;
+}
