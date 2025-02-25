@@ -10,12 +10,15 @@
 </head>
 <body>
     <div class="wrapper">
+<<<<<<< HEAD
         <div class="moving-text">
             <span>Welcome to the Adventurer Guild!.</span>
         </div>
+=======
+>>>>>>> b6064216d3ffda08d72f494a969a36fcd641d4ae
         <form method="POST">
             {{ form.hidden_tag() }}
-            <h1>login</h1>
+            <h1>Login</h1>
             <div class="input-box">
                 {{ form.username(placeholder="Username", class="form-control", id="Username") }}
                 <i class='bx bxs-user'></i>
@@ -29,6 +32,18 @@
                 <label><input type="checkbox">Remember password</label>
                 <a href="#">Forgot password?</a>
             </div>
+<<<<<<< HEAD
+=======
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert-login">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+>>>>>>> b6064216d3ffda08d72f494a969a36fcd641d4ae
                 {{ form.submit(class="btn") }}
             <div class="register-link">
                 <p>Don't have an account? <a href="/register">Register</a></p>
