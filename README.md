@@ -18,10 +18,10 @@ It is **free to use** by individuals and organizations that **do not operate und
 ✅ Worker-owned cooperatives that do not engage in commercial sales                                    
 
 ### **Who CANNOT Use This Software?**
-❌ For-profit corporations
-❌ Organizations with owners who are not workers
-❌ Law enforcement or military users
-❌ Any entity using the software for **commercial purposes**, including selling products or services
+❌ For-profit corporations                                      
+❌ Organizations with owners who are not workers                                      
+❌ Law enforcement or military users                                      
+❌ Any entity using the software for **commercial purposes**, including selling products or services                                      
 
 ## **Author's Rights**
 - The original author, **binglinten01**, **retains exclusive** commercial rights.
