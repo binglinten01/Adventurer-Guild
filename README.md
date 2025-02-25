@@ -13,9 +13,9 @@ It is **free to use** by individuals and organizations that **do not operate und
 
 ### **Who Can Use This Software?**
 ✅ Individuals working for themselves (**but not for profit**)              
-✅ Non-profit organizations
-✅ Educational institutions
-✅ Worker-owned cooperatives that do not engage in commercial sales
+✅ Non-profit organizations                                               
+✅ Educational institutions                                                  
+✅ Worker-owned cooperatives that do not engage in commercial sales                                    
 
 ### **Who CANNOT Use This Software?**
 ❌ For-profit corporations
