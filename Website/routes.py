@@ -63,4 +63,5 @@ def register_page():
 
 @app.route('/logout')
 def logout_page():
-    return render_template('logout.html')
+    logout_user()
+    return render_template('login.html')
