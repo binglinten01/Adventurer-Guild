@@ -1,3 +1,219 @@
+<<<<<<< HEAD
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url('../images/123.jpg') no-repeat;
+  background-size: cover;
+  background-position: center;
+  animation: moveBackground 30s linear infinite;
+}
+
+@keyframes moveBackground {
+  0% {
+    background-position: center center;
+  }
+  10% {
+    background-position: center top;
+  }
+  20% {
+    background-position: center center;
+  }
+  30% {
+    background-position: center bottom;
+  }
+  40% {
+    background-position: center center;
+  }
+  50% {
+    background-position: center top;
+  }
+  60% {
+    background-position: center center;
+  }
+  70% {
+    background-position: center bottom;
+  }
+  80% {
+    background-position: center center;
+  }
+  90% {
+    background-position: center top;
+  }
+  100% {
+    background-position: center center;
+  }
+}
+
+.wrapper {
+  width: 420px;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  border-radius: 10px;
+  padding: 30px 40px;
+  position: relative;
+}
+.wrapper h1 {
+  font-size: 36px;
+  text-align: center;
+  animation: fadeText 20s linear infinite;
+}
+
+@keyframes fadeText {
+  0% {
+    color: white;
+  }
+  25% {
+    color: black;
+  }
+  50% {
+    color: white;
+  }
+  75% {
+    color: black; 
+  }
+  100% {
+    color: white;
+  }
+}
+
+.wrapper p {
+  font-size: 14.5px;
+  margin: 10px 0 30px;
+  color: black;
+}
+.wrapper .input-box {
+  width: 100%;
+  height: 50px;
+  margin: 30px 0;
+  position: relative;
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 40px;
+  padding-left: 10px;
+  padding-right: 40px;
+}
+
+.input-box input::placeholder {
+  color: black;
+}
+
+.input-box i {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    font-size: 20px;
+}
+
+.wrapper .remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+  margin: -15px 0 15px;
+}
+
+.remember-forgot label input {
+  accent-color: #fff;
+  margin-right: 3px;
+}
+
+.remember-forgot a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+.wrapper .btn {
+  width: 100%;
+  height: 45px;
+  background: #fff;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.wrapper .btn:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.wrapper .btn:active {
+  background-color: #dcdcdc;
+  transform: scale(0.95);
+}
+
+.wrapper .register-link {
+  font-size: 14.5px;
+  text-align: center;
+  margin: 20px 0 15px;
+}
+
+.register-link p a:hover {
+  text-decoration: underline;
+}
+
+.input-box i.bx-show,
+.input-box i.bx-hide {
+  cursor: pointer;
+  right: 50px; /* Ensure the icon stays in the same position when the user click it */
+}
+
+.alert {
+  margin-left: 37.5px
+}
+
+/* Moving text animation */
+.moving-text {
+  position: absolute;
+  width: 80%;
+  white-space: nowrap;
+  overflow: hidden;
+  top: 3%; /* Adjust the position as needed */
+}
+
+.moving-text span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: moveText 10s linear infinite;
+}
+
+@keyframes moveText {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+=======
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
 
 * {
@@ -117,6 +333,11 @@ body {
   right: 50px; /* Ensure the icon stays in the same position when the user click it */
 }
 
-.alert {
-  margin-left: 37.5px
+.alert-login {
+    text-align: center;
 }
+
+.alert-register {
+    text-align: center;
+}
+>>>>>>> b6064216d3ffda08d72f494a969a36fcd641d4ae
