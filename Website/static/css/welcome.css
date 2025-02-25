@@ -16,6 +16,8 @@
     position: relative;
 }
 nav a img {
+    margin-right: 100px;
+    border-radius: 50%;
     width: 50px;  /* Adjust size as needed */
     height: auto;  /* Keeps aspect ratio */
 }
@@ -131,14 +133,34 @@ nav{
 }
 
 /*contributor section */
-.contributor {
+.contributor-header{
     width: 80%;
     margin: auto;
     text-align: center;
     padding-top: 50px;
 
 }
-h1{
+h1{   
     font-size: 36px;
-    font-weight: 600;
+    font-weight: 600;   
 }
+.contributor-col{
+    flex-basis: 44%;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    text-align: left;
+    background: #fff3f3;
+    padding: px;
+    cursor: pointer;
+    display: flex;
+
+}
+.contributor img{
+    height: 40px;
+    border-radius: 50%;
+}
+.row{
+    margin-top: 5%;
+    display: flex;
+    justify-content: space-between;
+}  
