@@ -38,19 +38,9 @@ class RegisterForm(FlaskForm):
 
     submit = SubmitField('Register')
 
-    def validate_name(self, name):
-        user = session.query(User).filter_by(name=name.data).first()
-        if user:
-            raise ValidationError("Username already exists")
-
-    def validate_email(self, email):
-        user = session.query(User).filter_by(email=email.data).first()
-        if user:
-            raise ValidationError("Email already exists")
-
 class LoginForm(FlaskForm):
     username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=0, max=20)])
 
     submit = SubmitField('Login')
 

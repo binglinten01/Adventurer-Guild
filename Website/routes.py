@@ -1,5 +1,5 @@
 from Website import app, bcrypt
-from flask import render_template, redirect, url_for
+from flask import render_template, redirect, url_for, flash
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
 # from Website.models import
@@ -31,10 +31,11 @@ def login_page():
     form = LoginForm()
     if form.validate_on_submit():
         user = session.query(User).filter_by(username=form.username.data).first()
-        if user:
-            if bcrypt.check_password_hash(user.password, form.password.data):
-                login_user(user)
-                return redirect(url_for('home_page'))
+        if user and bcrypt.check_password_hash(user.password, form.password.data):
+            login_user(user)
+            return redirect(url_for('home_page'))
+        else:
+            flash("Incorrect Username or Password", "error")
     return render_template('login.html', form=form)
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -42,11 +43,22 @@ def register_page():
     form = RegisterForm()
 
     if form.validate_on_submit():
+        existing_user = session.query(User).filter_by(username=form.username.data).first()
+        if existing_user:
+            flash("Username already exists", "error")
+            return redirect(url_for('register_page'))
+
+        existing_email = session.query(User).filter_by(email=form.email.data).first()
+        if existing_email:
+            flash("Email already exists", "error")
+            return redirect(url_for('register_page'))
+
         hashed_password = bcrypt.generate_password_hash(form.password.data)
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
         session.add(new_user)
         session.commit()
         return redirect(url_for('login_page'))
+
     return render_template('register.html', form=form)
 
 @app.route('/logout')
