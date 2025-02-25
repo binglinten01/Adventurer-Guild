@@ -1,0 +1,973 @@
+[33mcommit 1a7145fe146b5b23678e112802e7c194c3bbe03e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: 7d0c882 0540fa6
+Author: tvhd576 <tranvuhaidang576@gmail.com>
+Date:   Tue Feb 25 13:00:57 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild
+    yes
+
+[33mcommit 7d0c882a9511f1ea2e99fb2bd003730b26a478a7[m
+Author: tvhd576 <tranvuhaidang576@gmail.com>
+Date:   Tue Feb 25 13:00:26 2025 +0700
+
+    add chat texting features
+
+[33mcommit 0540fa6abeaee8a8d664f7c4c9c64de90f8909ac[m
+Merge: 573d4ed 501d7ab
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Tue Feb 25 12:56:39 2025 +0700
+
+    Merge branch 'main' of github.com:binglinten01/Adventurer-Guild
+    asd
+
+[33mcommit 573d4eddca647ae1af7b6cb8f9ac539427560e77[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Tue Feb 25 12:54:50 2025 +0700
+
+    removed the min for loging in and changed the min for username and the
+    max for email
+
+[33mcommit 501d7abf1ff619458643c27bc20cc8db3fda3a62[m
+Merge: 833e96d a8d9f84
+Author: Jez9000 <nhanptsama@gmail.com>
+Date:   Tue Feb 25 10:08:43 2025 +0700
+
+    Merge pull request #5 from binglinten01/Jez
+    
+    Merge pull request #4 from binglinten01/main
+
+[33mcommit 833e96de47e913978f04585929452cd8610075a3[m[33m ([m[1;31morigin/troll[m[33m)[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 23:27:07 2025 +0700
+
+    adds login and registration errors
+
+[33mcommit 9156eb51dcb4e7595e914c6969a915c2ae001b33[m
+Merge: b260598 ef01ec9
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 23:07:08 2025 +0700
+
+    Merge branch 'main' of github.com:binglinten01/Adventurer-Guild
+    ad
+
+[33mcommit b260598c09df1d5cf50e9709c473b252c10b205f[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 23:06:34 2025 +0700
+
+    for thai to fix the css user profile
+
+[33mcommit ef01ec9cdd76d9bbf9e75f80a0b4cc3b413b1add[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 23:02:47 2025 +0700
+
+    fix a bit of bugs
+
+[33mcommit 7296e8e7a2b1f94b9ebb96934ccf7dd31d29a6c6[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 22:39:45 2025 +0700
+
+    it worked
+
+[33mcommit 3492a9b7c5433c8cbdc11de952911744da956d15[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 22:37:23 2025 +0700
+
+    changed files
+
+[33mcommit 0874fcfbe5798f8eeb45ea631243de4b67a834e5[m
+Merge: 9a8ee6b 82cf280
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 22:07:17 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild
+    
+    got it
+
+[33mcommit 82cf280f7a7240478ef2681b6b6cdd08eccbf014[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 22:02:44 2025 +0700
+
+    removes .pyc files from being tracked
+
+[33mcommit 8665e73fca7f4c447ebfe9b6dce541911a96b106[m
+Merge: 08a73d6 0c98333
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 21:56:01 2025 +0700
+
+    Merge branch 'main' of github.com:binglinten01/Adventurer-Guild
+    cool
+
+[33mcommit 08a73d6a3a352da0f3335ad5df37298358ebaf99[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 21:55:16 2025 +0700
+
+    adds a ignore database file
+
+[33mcommit 68d138edf7e7d10c1c3f3f2b04b4d0fcfcd2cecc[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 21:50:59 2025 +0700
+
+    Stop tracking the database file
+
+[33mcommit a3959375efdffdfc45d19c270c0fa169513bfbaa[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 21:50:22 2025 +0700
+
+    Stop tracking the database file
+
+[33mcommit a8d9f842e0e498c2fe3021401cc0e13fe9e53015[m[33m ([m[1;31morigin/Jez[m[33m)[m
+Merge: df1c347 0c98333
+Author: Jez9000 <nhanptsama@gmail.com>
+Date:   Mon Feb 24 19:58:13 2025 +0700
+
+    Merge pull request #4 from binglinten01/main
+    
+    Merge pull request #3 from binglinten01/Jez
+
+[33mcommit 0c9833305215ff297e1b797bffed139da7c1d1ad[m
+Merge: 27a4461 df1c347
+Author: Jez9000 <nhanptsama@gmail.com>
+Date:   Mon Feb 24 19:54:33 2025 +0700
+
+    Merge pull request #3 from binglinten01/Jez
+    
+    fixing the sign up button
+
+[33mcommit df1c347c6726f2683a33a73dddc0e7334facfe8c[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 19:53:25 2025 +0700
+
+    fixing the button next to the Sign up
+
+[33mcommit b4a7a97f9985630e6921d68ea29bf970d9044652[m
+Merge: 80ea1a1 27a4461
+Author: Jez9000 <nhanptsama@gmail.com>
+Date:   Mon Feb 24 19:49:48 2025 +0700
+
+    Merge branch 'main' into Jez
+
+[33mcommit 80ea1a1ec57fd57af69498bb07291bf5030c5273[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 19:43:21 2025 +0700
+
+    fixing confict
+
+[33mcommit 12565cf0d93b7e08de9492b2cce9bc4b88670d0f[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 19:35:24 2025 +0700
+
+    fixing the sign up button
+
+[33mcommit 9a8ee6b63a86678d54966efdbf00644af178f889[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 17:19:19 2025 +0700
+
+    sad
+
+[33mcommit ad75fa960f13bc4085542fe522fce3a813e04258[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 17:12:57 2025 +0700
+
+    wthf dude
+
+[33mcommit 9b10c4c728989fde5a14839cfa84f02377e05eca[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 17:02:18 2025 +0700
+
+    due
+
+[33mcommit 7db421402f20e60f72296986eb3897faff84e627[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:55:19 2025 +0700
+
+    Revert "Merge branch 'map'"
+    
+    This reverts commit 27a4461e4733cbb49fec8b031b557bf3fa4dcee4, reversing
+    changes made to 0b451c63a372efe5521070d4269baa76235170e9.
+    
+    opgtydstrsw
+
+[33mcommit ae593c391baa16c068a746904399a9efb2c90009[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:52:00 2025 +0700
+
+    Revert "Merge branch 'map'"
+    
+    This reverts commit 27a4461e4733cbb49fec8b031b557bf3fa4dcee4, reversing
+    changes made to fc771d7b01e779908e31ae02dbb94f6a40a04980.
+    
+    johudfry c2
+
+[33mcommit 66b200ba9c70bd757596ce89b6c8bc447998ed51[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:50:18 2025 +0700
+
+    Revert "Merge branch 'map'"
+    
+    This reverts commit 27a4461e4733cbb49fec8b031b557bf3fa4dcee4, reversing
+    changes made to fc771d7b01e779908e31ae02dbb94f6a40a04980.
+    
+    coloooooooooooooool
+
+[33mcommit 27a4461e4733cbb49fec8b031b557bf3fa4dcee4[m
+Merge: fc771d7 0b451c6
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:44:32 2025 +0700
+
+    Merge branch 'map'
+    
+    fu
+
+[33mcommit 0b451c63a372efe5521070d4269baa76235170e9[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:33:50 2025 +0700
+
+    asd
+
+[33mcommit fc771d7b01e779908e31ae02dbb94f6a40a04980[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:31:36 2025 +0700
+
+    main:wq
+
+[33mcommit 4934d76198a1ac7fed03808363219912db0ee9f8[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 16:30:17 2025 +0700
+
+    was ist dis
+
+[33mcommit 70032c634ff19b9d61afe32789c32aa9483c79de[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 15:40:04 2025 +0700
+
+    adds an admin account
+
+[33mcommit de36afdf291a05037db3f29dfabeac2c4295a253[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 15:31:28 2025 +0700
+
+    changed the database folder name
+
+[33mcommit e733740a7b284ab006bac287185f70a9fc5a3a13[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 15:24:37 2025 +0700
+
+    working
+
+[33mcommit e4da55b9ddcbe29ac5cae0f65dd01ac607f6aa1c[m[33m ([m[1;31morigin/log-system[m[33m)[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 15:12:45 2025 +0700
+
+    Revert "asd"
+    
+    This reverts commit e4509e812802415338861f00fd5da18d5adea070.
+    
+    wtf broke
+
+[33mcommit 0c9c23f4674f318a17704d4aa6b4de33be761d18[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 15:06:11 2025 +0700
+
+    Revert "Merge branch 'log-system'"
+    
+    This reverts commit c544ba7cb1c2701ba85f1f343c93ef326c00d43b, reversing
+    changes made to c4a4bed3373d5fc9690f7826bd7badfec233d90d.
+    
+    fix
+
+[33mcommit e4509e812802415338861f00fd5da18d5adea070[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 15:05:13 2025 +0700
+
+    asd
+
+[33mcommit 56e877c77d59d25c67846f45eac0167e9cbed23c[m
+Merge: 23aa904 c544ba7
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 14:33:53 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild into map
+    
+    after merge
+
+[33mcommit 23aa904960450956a81af58f8b2799ba0cfd4948[m[33m ([m[1;32mlog-system[m[33m)[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 14:19:13 2025 +0700
+
+    added map
+
+[33mcommit c544ba7cb1c2701ba85f1f343c93ef326c00d43b[m
+Merge: c4a4bed e468b2b
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 14:11:54 2025 +0700
+
+    Merge branch 'log-system'
+    
+    after merge
+
+[33mcommit c4a4bed3373d5fc9690f7826bd7badfec233d90d[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 14:02:57 2025 +0700
+
+    another pre merge
+
+[33mcommit beb68a45d5bf26fb3f19c3a5fc8a6329cd9f5ec5[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 14:01:57 2025 +0700
+
+    pre-merge for log system
+
+[33mcommit e468b2bf0d5081ce57c8bf3ab026585b25572dbc[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:59:51 2025 +0700
+
+    adds the registration and login system
+
+[33mcommit 6d80b3a185646d6e6dca6904c75d087df6e128de[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:41:56 2025 +0700
+
+    asd
+
+[33mcommit 4b4211362856869ff382fcc7e1d3b303c11a68ca[m
+Merge: 62da921 84f674c
+Author: Jez9000 <nhanptsama@gmail.com>
+Date:   Mon Feb 24 13:40:53 2025 +0700
+
+    Merge pull request #2 from binglinten01/Jez
+    
+    changing the front page display so it work on mobile
+
+[33mcommit 84f674c0dd5f0897cee03849a70ac085b2c67a58[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 13:34:14 2025 +0700
+
+    replacing file and adding everything
+
+[33mcommit 62da921aba86b7253c36012648ddd4aa59ebb1f9[m
+Merge: 0058a28 07a535d
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:19:20 2025 +0700
+
+    Merge branch 'Jez'
+    
+    fixed the logo in the welcome page taking half of the screen
+
+[33mcommit 07a535d41f042594c5e07b8a492bccbc0b67dbde[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:10:05 2025 +0700
+
+    Merge branch 'log-system' of github.com:binglinten01/Adventurer-Guild into log-system
+    pre-pre-merge
+
+[33mcommit dd1774e4d22c6ce202e050f3af7146bbff225ebd[m
+Merge: bfafebf 1f24d8c
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:09:23 2025 +0700
+
+    Merge branch 'Jez' of github.com:binglinten01/Adventurer-Guild into Jez
+
+[33mcommit bfafebf06737b3759d5923b9944d9ca4fbef659f[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:08:43 2025 +0700
+
+    pre-merge
+
+[33mcommit 1f24d8cb3a97a469b0ba9388f752ce4aeead5756[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 13:03:28 2025 +0700
+
+    changing the files name
+
+[33mcommit 0058a284c5a9a6f5dcb931c001f6cdcb690cbaf9[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:02:15 2025 +0700
+
+    anotehr temp
+
+[33mcommit fdb965f93f24108742265bc1fbe033ec7f93acc2[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 13:00:15 2025 +0700
+
+    added the registration function
+
+[33mcommit f7e24b1a8de929610360a11cf7a11f2d95034235[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 11:33:38 2025 +0700
+
+    adding notes for the mobile fix
+
+[33mcommit 1de6048ca0f16fcd67c083d81b72b06091673ba3[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Mon Feb 24 11:32:55 2025 +0700
+
+    fixing the layout for mobile
+
+[33mcommit 7b15c1baf8e2002dd40c38e48e7da094ba61e474[m
+Author: SilencerOn <SilencerOn>
+Date:   Mon Feb 24 11:11:26 2025 +0700
+
+    temp
+
+[33mcommit d9aad51277102f77ae62108c23048f8acaf69649[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 11:09:34 2025 +0700
+
+    ohing
+
+[33mcommit 91b49089eb963e972f22049ac8ebf2bde31f091a[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 00:06:29 2025 +0700
+
+    temp
+
+[33mcommit 34dac392d82d6dac274991286bde31d614c2d5fc[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 00:05:18 2025 +0700
+
+    temp
+
+[33mcommit 6e98a3b32a914f24602bd79d02c274e60b96d3fe[m
+Merge: f26132c eede0d5
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Mon Feb 24 00:02:55 2025 +0700
+
+    Merge branch 'main' into log-system
+    
+    finished merging
+
+[33mcommit f26132ccd0cf92ae292de96c02874b262d886f81[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 23:58:20 2025 +0700
+
+    prepare for merge with main for new routes
+
+[33mcommit feccd85a9f9f698eb3cde799fdbb76567a31800f[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 22:23:26 2025 +0700
+
+    make a database
+    made database folder a possible import
+    implemented the LoginForm and RegisterFirm
+
+[33mcommit eede0d5d311359cfac2f07312900f599f7647d4c[m[33m ([m[1;32msystem-log[m[33m)[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 21:51:23 2025 +0700
+
+    addes the show password js to registration cus i forgor
+
+[33mcommit eb36039356fdf836043f9fcc7cc9d78b2bb57767[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 21:46:37 2025 +0700
+
+    fixed a small name bug
+
+[33mcommit 62c80e4e9a988e0b1821bde7e85b317a8838c4d4[m
+Merge: 46e6c17 cd644fd
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 21:40:39 2025 +0700
+
+    Merge branch 'log-system' of github.com:binglinten01/Adventurer-Guild into log-system
+    
+    temp
+
+[33mcommit 46e6c17eff0db419b958b1a77d25d78cfbb03886[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 21:20:21 2025 +0700
+
+    bug fixing
+
+[33mcommit cd644fde3b8f551e86c117a43cdce301bf33f53d[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Sun Feb 23 21:19:41 2025 +0700
+
+    manh bug
+
+[33mcommit 4286f618537f13b2764722a15bfe90cd113c59a4[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 17:52:35 2025 +0700
+
+    improves the license
+
+[33mcommit bf4b818cc1db018df01dba32fe11b52031213dc9[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 17:01:47 2025 +0700
+
+    temp
+
+[33mcommit d3d99417b7d68712b181213c58768f48fb026284[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 16:47:42 2025 +0700
+
+    implements a welcome page
+    
+    Bugs:
+            1. Image does not load correctly
+            2. No FAQ page
+
+[33mcommit f545983ad0bc7c74e3c11303ef3abfc6d1c6e9b3[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 15:24:36 2025 +0700
+
+    implemented the show password button
+
+[33mcommit de205809c3fc96b43c3678270727e3ae59d8b818[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sun Feb 23 14:45:24 2025 +0700
+
+    changing background and button revamp sightly
+
+[33mcommit 4c04ecb18584fa409336b12492bf214ba0f0f0e1[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 14:38:39 2025 +0700
+
+    Moves the js toggle password
+
+[33mcommit b543bde2be972b21f9de737fafbfe6b7db1bbb13[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 01:35:08 2025 +0700
+
+    idk
+
+[33mcommit 35b157f104393fb138944bc669040ff877218ce2[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sun Feb 23 12:49:28 2025 +0700
+
+    adjusting the text box position
+
+[33mcommit 5f3aa7ece4dc9ab06580ccbf93a2bca3e2612efa[m
+Author: Trantung12335 <104240728@student.vgu.edu.vn>
+Date:   Sun Feb 23 12:01:20 2025 +0700
+
+    Add files via upload
+
+[33mcommit 0edec2bf1fbfa01a390459bd3dd1ee962d15adef[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sun Feb 23 12:01:03 2025 +0700
+
+    adding the middle text box and a sign up button
+
+[33mcommit 8cc43b94ce6bb0e9d5ca54e6f513131a8e439c51[m
+Merge: 46331f4 4530402
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Sun Feb 23 01:30:45 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild
+    jhgj
+
+[33mcommit 605798c0e56f191f1653f5900e92361af30d313e[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 01:30:09 2025 +0700
+
+    added regsiter and login classes
+
+[33mcommit 46331f44bee2d5ba4b74b5438d582490c10996b1[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Sun Feb 23 01:30:03 2025 +0700
+
+    fix the css
+
+[33mcommit 4530402b476a5f0aa34767c2bd4ff089358fcca5[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sun Feb 23 00:46:06 2025 +0700
+
+    Adds an login and register page
+
+[33mcommit e94f172863340d5ec572c7c3016a15061ad655e8[m
+Merge: e50453d 809be4a
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Sun Feb 23 00:19:13 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild
+    jgudyrw
+
+[33mcommit e50453d5620a35149e6f828a0a873d4b123830c4[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Sun Feb 23 00:18:00 2025 +0700
+
+    nein
+
+[33mcommit d108bde8887eddcbc3f26ac5f7aa8f3e02400c53[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sat Feb 22 22:38:24 2025 +0700
+
+    changing the top bar font again
+
+[33mcommit 8bc64d85ecd7f3890f71d3fe0f0b03ac45ab0169[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sat Feb 22 22:36:24 2025 +0700
+
+    changing the top font
+
+[33mcommit 809be4a5a824989acfed759c15f3863393788a2c[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sat Feb 22 21:48:50 2025 +0700
+
+    adds new libraries for the onrender.com
+
+[33mcommit b14c9eb439ee47bdb4e653c53005ba86edc7aec4[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sat Feb 22 21:38:46 2025 +0700
+
+    a small change in numiration of the license
+
+[33mcommit 66a468dc6d8d12dcc3fedb5d7f2063d2972eb968[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sat Feb 22 21:37:40 2025 +0700
+
+    readme.md improvement
+
+[33mcommit b9a05b0b93cf31ae6c502564d7d7e438cb56dc0b[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sat Feb 22 21:33:47 2025 +0700
+
+    License improvement
+
+[33mcommit 82eb22f58c5f8c8b3a9a270b04716648859e6587[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Sat Feb 22 21:13:15 2025 +0700
+
+    creates routes to work with
+
+[33mcommit 0c96602b5492a7f566c7125188e8eebfe5543500[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Sat Feb 22 20:45:09 2025 +0700
+
+    Restructure app.py to run.py, routes.py, models.py, __init__.py
+
+[33mcommit 4a3b1e93c1d33f291e9f0b714c91c2c4fd597f24[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sat Feb 22 17:08:59 2025 +0700
+
+    adding the icon and upper bar buttons doesn't work tho
+
+[33mcommit 4419809614f09d782e301b428af85925e1ae97ee[m
+Author: Pham Thanh Nhan <nhanptsama@gmail.com>
+Date:   Sat Feb 22 16:28:12 2025 +0700
+
+    main page progress
+
+[33mcommit 2292f102b14a633eb96fd2f047f2ecef46164828[m
+Merge: 05e37cc a98b447
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 23:28:08 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild
+    skibidi
+
+[33mcommit 05e37cccf95bb6cb8570cf84df49188da5253704[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 23:26:41 2025 +0700
+
+    bottom bar
+
+[33mcommit a98b4477123b61d6aa3ce5525c81366b480c69d6[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Fri Feb 21 22:06:03 2025 +0700
+
+    Update README.md
+
+[33mcommit 3ded3b5ed9032f19b7251299757062fa31e1b8ee[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 20:44:17 2025 +0700
+
+    added top right navbar
+
+[33mcommit f999fd8a0ae4990c2c20fd4836b8500e05427c89[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 19:02:13 2025 +0700
+
+    working`
+
+[33mcommit e2f72a39c6805b29bfe1975586e03b41ddfc0922[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 19:00:50 2025 +0700
+
+    Revert "another temp"
+    
+    This reverts commit 9e9e36207d1983e697906989db1e53fa17f4c531.
+    
+    go backs
+
+[33mcommit 59eb398cad0aa741a92f6ee055d0c9c1a0b52edb[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 18:59:54 2025 +0700
+
+    Revert "Merge branch 'webicon-fix'"
+    
+    This reverts commit 6140ccfc2cb76c4870c202a2f162b48b322d7857, reversing
+    changes made to 9c0ed95b0a7f01e7d569a1f3c994250a6a530783.
+    
+    awewa
+
+[33mcommit 9e9e36207d1983e697906989db1e53fa17f4c531[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 18:58:55 2025 +0700
+
+    another temp
+
+[33mcommit 6140ccfc2cb76c4870c202a2f162b48b322d7857[m
+Merge: 4c2ce95 9c0ed95
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 18:56:10 2025 +0700
+
+    Merge branch 'webicon-fix'
+
+[33mcommit 9c0ed95b0a7f01e7d569a1f3c994250a6a530783[m[33m ([m[1;31morigin/webicon-fix[m[33m)[m
+Merge: 9df2bf6 34b4961
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 18:47:33 2025 +0700
+
+    Merge remote-tracking branch 'origin' into webicon-fix
+    
+    fixed everything
+
+[33mcommit 4c2ce9567128a2f4c880041c434aa68ff84cc87d[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 18:40:58 2025 +0700
+
+    Revert "Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild"
+    
+    This reverts commit 34b496151258f8d56c9fe8b56ac1dc45466e8388, reversing
+    changes made to de7eddb74a777866ca713e879f48f1b74bfbb973.
+    
+    index error
+
+[33mcommit c7d575455814d849153fe1a38c680b03fa41465d[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 18:17:51 2025 +0700
+
+    Revert "Renamed Templates to templates"
+    
+    This reverts commit 84b86f49be8932b8c8c806854ef8459c191346c0.
+    
+    sureeeeeeeeeeeeeeeee
+
+[33mcommit 34b496151258f8d56c9fe8b56ac1dc45466e8388[m
+Merge: de7eddb 84b86f4
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 17:57:44 2025 +0700
+
+    Merge branch 'main' of https://github.com/binglinten01/Adventurer-Guild
+    
+    resolved conflicts`
+
+[33mcommit 9df2bf69708964b69965f92c9b131ee22c797f8b[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 17:53:07 2025 +0700
+
+    create website
+    `
+
+[33mcommit 84b86f49be8932b8c8c806854ef8459c191346c0[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:53:10 2025 +0700
+
+    Renamed Templates to templates
+
+[33mcommit d2249680f5d37c586efa39acee04f18e746646d6[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:53:02 2025 +0700
+
+    Temporary rename
+
+[33mcommit e5d0efbf7854841fa427d96e9aae57992988387c[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:48:39 2025 +0700
+
+    a
+
+[33mcommit b1525a38db1765ae0b2b7ca5c860d3f5a9a5e04c[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:27:02 2025 +0700
+
+    removes unnecessary libraries and ads an procfile
+
+[33mcommit 7e2e8416c66d30871249aa0508ee5c5755db5225[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:20:38 2025 +0700
+
+    moved the library file to website folder
+
+[33mcommit b28c9fc7b36e0e6856a79cc17057d8de98996e87[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:15:40 2025 +0700
+
+    deletes winpy32 lib
+
+[33mcommit 34f4a85ed439265bc6af84d8df8c6ce4479c14ab[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:12:14 2025 +0700
+
+    adds the gunicorn library
+
+[33mcommit 12872a8163e09b404e07f6b4eb76384de0677b65[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 15:09:50 2025 +0700
+
+    creates a file with libraries
+
+[33mcommit efc3985d94012eafe826882a2e04f9111b944071[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 14:56:17 2025 +0700
+
+    adds a way for python to launch the server
+
+[33mcommit 546f88fd0cf355bbe7025148b7a649f10f9cea13[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 14:24:00 2025 +0700
+
+    a
+    a#
+
+[33mcommit de7eddb74a777866ca713e879f48f1b74bfbb973[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 12:25:41 2025 +0700
+
+    addsert
+
+[33mcommit d82cce9f1066db00980bf67a775c7e222f6199e3[m[33m ([m[1;31morigin/resolution-fix[m[33m)[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 02:32:30 2025 +0700
+
+    added css and fixed the f map
+
+[33mcommit 39d3b555ef95728ff26053cfdb8c4dc69c816a36[m
+Author: minhthai-code <thai81750@gmail.com>
+Date:   Fri Feb 21 01:01:11 2025 +0700
+
+    creates a website
+
+[33mcommit 6edfa563e729410c13ffe7c4dcdc1df7d28e8cad[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Fri Feb 21 00:14:35 2025 +0700
+
+    A new website icon
+
+[33mcommit 2bb98950bef0250e6c6f3e9114cbd62c0d332d02[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Fri Feb 21 00:11:41 2025 +0700
+
+    Delete Website/sensor.png
+
+[33mcommit b7e38edc4a7cedfe2c815489ceabf510ab3a7bbb[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:59:38 2025 +0700
+
+    Update LICENSE
+
+[33mcommit 875d16a333557d2a9e0d38c1726901df78f7b6b0[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:45:14 2025 +0700
+
+    Update LICENSE
+
+[33mcommit 2b3642efecd127df4dffc35bb8060b8ad8d1fa41[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:43:37 2025 +0700
+
+    Update README.md
+
+[33mcommit e8d17fd9791295b6abca235e76132aafe711faa6[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:39:40 2025 +0700
+
+    Update README.md
+
+[33mcommit eff731805ee6f7561094804dae2b3863ef303ef3[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:37:12 2025 +0700
+
+    Update README.md
+
+[33mcommit 8e1e0ce6f2d5d6656b7b671cb4b69a283ddfe874[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:36:20 2025 +0700
+
+    Update LICENSE
+
+[33mcommit 9b57606820fd8c1ac0cc96cff26ca0c3a0d9b9aa[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:24:41 2025 +0700
+
+    Update README.md
+
+[33mcommit 628bed5580b0e1237c087711d753fed1958b19b2[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:19:08 2025 +0700
+
+    Update README.md
+
+[33mcommit ca149ced31742cdf795fa8c319f9f67a66d952c8[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:18:34 2025 +0700
+
+    Update README.md
+
+[33mcommit 235b899b5aed01f8a5a4ec39b8240971a9149da9[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:12:14 2025 +0700
+
+    Update LICENSE
+
+[33mcommit f1278ef0f3718ee69dc7c551f5ed41894ce05faa[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 20 23:06:50 2025 +0700
+
+    Update LICENSE
+
+[33mcommit dbc37a21c95657fb04dd518379e9b4dcdfe6f4ee[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Thu Feb 13 22:54:02 2025 +0700
+
+    Creates a multi-page website
+
+[33mcommit 9f077089909ced260bf16cdbf57c6d25e7e83dfc[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 13 22:13:22 2025 +0700
+
+    Delete website.py
+
+[33mcommit b5a6dbc69b5945056d678b9bebb2b9eef599ad81[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Thu Feb 13 22:07:26 2025 +0700
+
+    Revert "Created a website folder"
+    
+    This reverts commit ba1e00d3ed28e2f4a69b22b8ec89a4415c252dd2.
+
+[33mcommit e1c61b6db392cd82d43125a292268b0218b7e06a[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Thu Feb 13 21:30:20 2025 +0700
+
+    Creates a website template
+
+[33mcommit ba1e00d3ed28e2f4a69b22b8ec89a4415c252dd2[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Thu Feb 13 21:06:20 2025 +0700
+
+    Created a website folder
+
+[33mcommit b3663059b1acc3391459e8f461a5f547c5f9d30d[m
+Author: binglinten01 <binglinten01@mail.ru>
+Date:   Thu Feb 13 13:33:38 2025 +0700
+
+    Adds a file to make a website in
+
+[33mcommit 1d5b80442a47e8f7b83a3f3199e4e4b38d4c3251[m
+Author: SilencerOn <138817476+SilencerOn@users.noreply.github.com>
+Date:   Thu Feb 13 12:50:40 2025 +0700
+
+    README.md
+
+[33mcommit d6469dba4e31836923b3b069e7ef5f6e1dd02a80[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 13 12:40:19 2025 +0700
+
+    Update README.md
+
+[33mcommit 0f7d83c23f67b0f9dc72fbc47284c23d16e46f13[m
+Author: binglinten01 <83858391+binglinten01@users.noreply.github.com>
+Date:   Thu Feb 13 11:57:38 2025 +0700
+
+    Initial commit
