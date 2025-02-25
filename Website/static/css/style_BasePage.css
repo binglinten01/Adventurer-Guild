@@ -113,11 +113,11 @@ body{
     border-radius: 22px; /*border radius of the transition*/
     align-items: center; /* Center items vertically */
     text-decoration: none; /* Remove underline */
-    padding: 12px 15px; /* Padding for clickable area */
+    padding: 15px 15px; /* Padding for clickable area */
     transition: background 0.3s ease; /* Smooth background transition */
 }
 
-.nav-link-for-bell{
+.nav-link-for-bell {
     color: #7D8087; /* Text color */
     font-size: 20px; /* Font size */
     font-weight: 450; /* Font weight */

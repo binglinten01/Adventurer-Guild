@@ -1,0 +1,5 @@
+Website/database/*.db
+Website/__pycache__/
+Website/database/__pycache__/
+*.pyc
+.venv/
