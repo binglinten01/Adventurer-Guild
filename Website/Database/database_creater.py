@@ -27,20 +27,20 @@ session = Session()
 class User(Base, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
-    email = Column(String(length=50), nullable = False, unique = True)
+    email = Column(String(length=20), nullable = False, unique = True)
     username = Column(String(length=20), nullable = False, unique = True)
     password = Column(String(length=80), nullable = False)
 
 class RegisterForm(FlaskForm):
-    email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
-    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )])
+    email = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    username = StringField(validators=[InputRequired(), Length(min=8, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=8, max=20 )])
 
     submit = SubmitField('Register')
 
 class LoginForm(FlaskForm):
-    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
-    password = PasswordField(validators=[InputRequired(), Length(min=0, max=20)])
+    username = StringField(validators=[InputRequired(), Length(max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(max=20)])
 
     submit = SubmitField('Login')
 
