@@ -1,7 +1,8 @@
-from Website import app, bcrypt
+from Website import app, bcrypt, socketio, request
 from flask import render_template, redirect, url_for, flash
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
+from flask_socketio import emit
 # from Website.models import
 
 login_manager = LoginManager()
@@ -65,3 +66,36 @@ def register_page():
 def logout_page():
     logout_user()
     return render_template('login.html')
+
+# In-memory storage for messages (TEMPORARY!  We'll add a database later)
+messages = []
+
+@app.route('/tavern')
+def home():
+    return render_template('home.html')
+
+# --- SocketIO Event Handlers (The Heart of the Chat) ---
+
+@socketio.on('connect')  # <-- When a client connects
+def handle_connect():
+    print('Client connected:', request.sid)  # Print the client's session ID
+    emit('history', messages)  # Send the chat history to the client
+
+@socketio.on('disconnect')  # <-- When a client disconnects
+def handle_disconnect():
+    print('Client disconnected:', request.sid)
+
+@socketio.on('message')  # <-- When a client sends a message
+def handle_message(data):
+    print('Received message:', data)
+    # --- Validate the message ---
+    if 'username' in data and 'text' in data:
+        new_message = {
+            'username': data['username'],
+            'text': data['text'],
+            'timestamp': "Just now"  # A simple timestamp (improve later!)
+        }
+        messages.append(new_message)  # Add to our in-memory list
+        emit('message', new_message, broadcast=True)  # Send to ALL clients
+    else:
+        print("Invalid Message")
