@@ -1,33 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Location</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <div class="container">
-        <h1>Add Location</h1>
-        <div class="wrapper">
-            <form method="POST">
-                <h1>latitude</h1>
-                <div class="input-box">
-                    {{ form.latitude(placeholder="latitude", class="form-control", id="latitude") }}
-                    <i class='bx bxs-user'></i>
-                </div>
-                <div class="input-box">
-                    {{ form.longitude(placeholder="longitude", class="form-control", id="longitude") }}
-                    <i class='bx bxs-user'></i>
-                </div>
-                <div class="input-box">
-                    {{ form.quest_description(placeholder="quest description", class="form-control", id="quest_description") }}
-                    <i class='bx bxs-user'></i>
-                </div>
+{% extends 'base.html' %}
 
-                {{ form.submit(class="btn") }}
-            </form>
-        </div>
+{% block title %}
+    Quest Giver
+{% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_quest_giver.css') }}">
+
+    <div class="container">
+        <h1>Submit a Quest</h1>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div>
+                {{ form.latitude.label }} {{ form.latitude(class="form-control") }}
+            </div>
+            <div>
+                {{ form.longitude.label }} {{ form.longitude(class="form-control") }}
+            </div>
+            <div>
+                {{ form.description.label }} {{ form.description(class="form-control") }}
+            </div>
+            <button type="submit" class="btn">Submit Quest</button>
+        </form>
     </div>
-</body>
-</html>
+{% endblock %}

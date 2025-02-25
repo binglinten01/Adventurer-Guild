@@ -29,6 +29,8 @@ from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import InputRequired, Length
 from flask_wtf.csrf import CSRFProtect
 
+
+
 app = Flask(__name__)
 
 # Configuration for the main database
