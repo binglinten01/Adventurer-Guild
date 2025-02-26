@@ -1,7 +1,8 @@
-from Website import app, bcrypt
+from Website import app, bcrypt, socketio
 from flask import render_template, redirect, url_for, flash
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
+from flask_socketio import send
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -58,6 +59,16 @@ def register_page():
         return redirect(url_for('login_page'))
 
     return render_template('register.html', form=form)
+
+@socketio.on('message')
+def handle_message(message):
+    print("Received message: " + message)
+    if message != "User connected!":
+        send(message, broadcast=True)
+
+@app.route('/')
+def index(): 
+    return render_template('home.html')
 
 @app.route('/logout')
 @login_required
