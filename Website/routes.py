@@ -1,4 +1,4 @@
-from Website import app, bcrypt, socketio, request
+from Website import app, bcrypt
 from flask import render_template, redirect, url_for, flash
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
