@@ -138,22 +138,10 @@ nav{
     margin: auto;
     text-align: center;
     padding-top: 50px;
-
 }
 h1{   
     font-size: 36px;
     font-weight: 600;   
-}
-.contributor-col{
-    flex-basis: 44%;
-    border-radius: 10px;
-    margin-bottom: 5%;
-    text-align: left;
-    background: #fff3f3;
-    padding: px;
-    cursor: pointer;
-    display: flex;
-
 }
 .contributor img{
     height: 40px;
@@ -163,4 +151,24 @@ h1{
     margin-top: 5%;
     display: flex;
     justify-content: space-between;
-}  
+}
+.contributor{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.contributor .social-icons{
+    margin-top: 10px;
+}
+.contributor .social-icons a{
+    color: #333;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+.contributor .social-icons a:hover{
+    color: #0077b5; /* LinkedIn color */
+}
+.contributor .social-icons a.facebook:hover{
+    color: #3b5998; /* Facebook color */
+}
