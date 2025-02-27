@@ -14,12 +14,12 @@ body{
 }
 
 .sidebar{
-    width: 350px; /*how wide the sidebar be*/
+    width: 230px; /*how wide the sidebar be*/
     position: fixed;
     margin: 30px; /* move the sidebar around the web*/
     border-radius: 50px; /*border of the sidebar*/
-    background: #FCFCFD;
-    height: calc(93vh - 32px); /*fix the height of the side bar by changing 93vh*/
+    background: #000000;
+    height: calc(90vh - 30px); /*fix the height of the side bar by changing 93vh*/
 }
 
 .sidebar-header{
@@ -50,7 +50,7 @@ body{
 /*This is for categories*/
 .sidebar-nav .nav-link{
     color:#7D8087;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 450;
     display: flex;
     gap: 15px; /*gap between icon and word*/
@@ -64,7 +64,7 @@ body{
 /*This is for header logo*/
 .sidebar-header .nav-link{
     color:#1B1C1F;
-    font-size: 20px;
+    font-size: 15px;
     display: flex;
     font-weight: bold;
     gap: 12px;
