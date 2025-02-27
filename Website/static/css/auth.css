@@ -80,7 +80,7 @@ body {
     color: white;
   }
   75% {
-    color: black; 
+    color: black;
   }
   100% {
     color: white;
@@ -186,7 +186,8 @@ body {
 }
 
 .alert {
-  margin-left: 37.5px
+  text-align: center;
+  color: red;
 }
 
 /* Moving text animation */
