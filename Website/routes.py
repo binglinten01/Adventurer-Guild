@@ -63,4 +63,4 @@ def register_page():
 @login_required
 def logout_page():
     logout_user()
-    return redirect(url_for('welcome_page'))
+    return redirect(url_for('login_page'))
