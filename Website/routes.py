@@ -7,7 +7,6 @@ import os
 from Website.utils import send_verification_email, verify_email, generate_verification_token
 from flask_mail import Mail
 from dotenv import load_dotenv
-# from Website.models import
 
 load_dotenv()  # Ensure this is called to load environment variables
 
@@ -30,7 +29,7 @@ def load_user(user_id):
 @app.route('/home')
 @login_required
 def home_page():
-    return render_template('index.html')
+    return render_template('base.html')
 
 @app.route('/about')
 def about_page():
@@ -56,7 +55,6 @@ def login_page():
 @app.route('/register', methods=['GET', 'POST'])
 def register_page():
     form = RegisterForm()
-
     if form.validate_on_submit():
         existing_user = session.query(User).filter_by(username=form.username.data).first()
         if existing_user:
@@ -92,5 +90,7 @@ def verify_email(token):
             return redirect(url_for('login_page'))
         
 @app.route('/logout')
+@login_required
 def logout_page():
-    return render_template('logout.html')
+    logout_user()
+    return redirect(url_for('login_page'))
