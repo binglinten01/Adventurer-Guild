@@ -8,14 +8,14 @@
 
             {% endblock%}
         </title>
-        <link rel="stylesheet" href="/static/css/style_BasePage.css">
+        <link rel="stylesheet" href="/static/css/style.css">
         <!-- using web icons -->
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
         <!-- using web icons -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
-        <!--sth-->
-      </head>
+
+    </head>
     <body>
       <!-- head bar-->
          <nav class= "top-navbar">
@@ -28,12 +28,11 @@
             </ul>
 
             <li class = "nav-item">
-              <a href="/home" class="nav-link">
-                <span class="material-symbols-rounded">account_circle</span>
+              <a href="#" class="nav-link">
+                <img src="../static/images/user-default-icon.svg" alt="Profile picture" class="user-icon">
               </a>
             </li>
 
-          </ul>
          </nav>
 
       <!-- side bar of page -->
@@ -75,7 +74,7 @@
 
                   <!-- Questgiver -->
                   <li class="nav-item">
-                    <a href="/quest_giver" class="nav-link">
+                    <a href="#" class="nav-link">
                       <span class="material-symbols-rounded">crown</span>
                       <span class="nav-label">Questgiver</span>
                     </a>
@@ -115,10 +114,11 @@
         </li>
 
       </nav>
+
       <!-- content of a page -->
       <div class="content">
         {% block content %}
         {% endblock %}
     </div>
     </body>
-</html>
+</html> 
