@@ -13,6 +13,9 @@
         <div class="moving-text">
             <span>Welcome to the Adventurer Guild!.</span>
         </div>
+        <div class="moving-text">
+            <span>Welcome to the Adventurer Guild!.</span>
+        </div>
         <form method="POST">
             {{ form.hidden_tag() }}
             <h1>Login</h1>
@@ -32,7 +35,7 @@
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
-                        <div class="alert-login">
+                        <div class="alert">
                             {{ message }}
                         </div>
                     {% endfor %}
