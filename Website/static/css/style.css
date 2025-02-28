@@ -181,3 +181,33 @@ body{
     font-weight: bold;
     background: rgba(227, 227, 227, 0.796)
 }
+/* mobile setting */
+@media (max-width: 768px) {
+    .top-navbar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-list.top-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sidebar {
+        display: none; /* Hide sidebar on mobile */
+    }
+
+    .contact-us-bottom-bar {
+        display: flex;
+        align-items: center;
+    }
+
+    .contact-item {
+        margin-bottom: 10px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+}   
