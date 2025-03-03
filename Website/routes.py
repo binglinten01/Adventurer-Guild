@@ -71,9 +71,9 @@ def register_page():
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
         
         session.add(new_user)
-        session.commit()
+        
         token = generate_verification_token(new_user.email)
-        verification_url = url_for('verify_email', token=token, _external=True)
+        verification_url = url_for('verify_the_email', token=token, _external=True)
         send_verification_email(new_user.email, verification_url)
         flash("A verification email has been sent.")
         return redirect(url_for('login_page'))
@@ -85,7 +85,7 @@ def verify_the_email(token):
     email = verify_email(token)
     
     if email:
-        user = User.query.filter_by(email=email).first()
+        user = session.query(User).filter_by(email=email).first()
         if user:
             user.is_verified = True
             session.commit()
