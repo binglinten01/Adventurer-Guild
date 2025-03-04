@@ -1,5 +1,5 @@
 from Website import app, bcrypt, serializer
-from flask import render_template, redirect, url_for, flash, request
+from flask import render_template, redirect, url_for, flash, request, Response
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm
 import os
@@ -8,19 +8,15 @@ from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
 
-load_dotenv()  # Ensure this is called to load environment variables
-
-app.config["MAIL_SERVER"] = "smtp.gmail.com"
-app.config["MAIL_PORT"] = 587
-app.config["MAIL_USE_TLS"] = True
-app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")  # Load from environment
-app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
-app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_DEFAULT_SENDER", "default@example.com")
-
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login_page'
 mail = Mail(app)
+
+@app.after_request
+def set_scp_header(response: Response):
+    response.headers["Content-Security-Policy"] = ("default-src 'self'; script-src 'self' 'strict-dynamic'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+    return response
 
 @login_manager.user_loader
 def load_user(user_id):
