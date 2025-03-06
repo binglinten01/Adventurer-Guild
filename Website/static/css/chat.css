@@ -1,7 +1,7 @@
 /* chat.css */
 .chat-container {
     width: 80%;
-    max-width: 800px;
+    max-width: 500px;
     margin: 20px auto;
     background-color: #fff;
     border-radius: 10px;
@@ -29,7 +29,9 @@
     margin-bottom: 15px;
     padding: 10px;
     border-radius: 5px;
+    width: 60%;
     max-width: 80%;
+    word-wrap: break-word;
 }
 
 .my-message {

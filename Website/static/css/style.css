@@ -21,7 +21,6 @@ body{
     background: #000000;
     height: calc(90vh - 30px); /*fix the height of the side bar by changing 93vh*/
 }
-
 .sidebar-header{
     display: flex;
     padding: 25px 20px;
@@ -210,8 +209,8 @@ body{
     position: fixed;
     bottom: 90px;
     right: 20px;
-    width: 350px;
-    height: 500px;
+    width: 300px;
+    height: 400px;
     background-color: #fff;
     border-radius: 10px;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
