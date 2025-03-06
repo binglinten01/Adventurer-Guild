@@ -10,6 +10,8 @@ from itsdangerous import BadSignature, SignatureExpired
 from datetime import datetime
 from Website import socketio
 from Website.database.database_creater import ChatMessage
+from Website.iot import IoTManager, iot_manager 
+from flask import jsonify
 
 load_dotenv()  # Ensure this is called to load environment variables
 
@@ -24,6 +26,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login_page'
 mail = Mail(app)
+
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -105,15 +108,22 @@ def logout_page():
     logout_user()
     return redirect(url_for('login_page'))
 
-# Chat related routes
+# Fix for the chat_page route in routes.py
 @app.route('/chat')
 @login_required
 def chat_page():
     # Get the most recent 50 messages
-    messages = session.query(ChatMessage).order_by(ChatMessage.created_at.desc()).limit(50).all()
-    messages.reverse()  # Show oldest messages first
+    messages = session.query(ChatMessage).order_by(ChatMessage.created_at.asc()).limit(50).all()
     return render_template('chat.html', messages=messages)
 
+# Add this to make messages available on all pages with the floating chat
+@app.context_processor
+def inject_messages():
+    """Make chat messages available to all templates."""
+    if current_user.is_authenticated:
+        messages = session.query(ChatMessage).order_by(ChatMessage.created_at.asc()).limit(20).all()
+        return {'messages': messages}
+    return {'messages': []}
 # IoT Dashboard
 @app.route('/dashboard')
 @login_required

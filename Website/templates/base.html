@@ -126,7 +126,7 @@
         {% block content %}
         {% endblock %}
     </div>
-    <!-- Add this at the end of the body in base.html -->
+<!-- Add this at the end of the body in base.html, replace the existing floating chat window -->
 <div class="floating-chat-icon" id="floatingChatIcon">
   <span class="material-symbols-rounded">chat</span>
 </div>
@@ -137,7 +137,16 @@
       <span class="chat-window-close" id="chatWindowClose">&times;</span>
   </div>
   <div class="chat-window-messages" id="chatWindowMessages">
-      <!-- Messages will be added here dynamically -->
+      <!-- Messages will be loaded here -->
+      {% if messages %}
+        {% for message in messages %}
+        <div class="message {% if current_user.username == message.username %}my-message{% else %}other-message{% endif %}">
+            <span class="username">{{ message.username }}</span>
+            <p>{{ message.message }}</p>
+            <span class="timestamp">{{ message.timestamp }}</span>
+        </div>
+        {% endfor %}
+      {% endif %}
   </div>
   <div class="chat-window-input">
       <input type="text" id="chatWindowInput" placeholder="Type your message...">
@@ -158,6 +167,9 @@
       // Toggle chat window
       floatingChatIcon.addEventListener('click', function() {
           floatingChatWindow.style.display = floatingChatWindow.style.display === 'flex' ? 'none' : 'flex';
+          if (floatingChatWindow.style.display === 'flex') {
+              chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
+          }
       });
       
       chatWindowClose.addEventListener('click', function() {

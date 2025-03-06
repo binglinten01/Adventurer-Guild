@@ -1,4 +1,3 @@
-<!-- chat.html -->
 {% extends 'base.html' %}
 
 {% block title %}
@@ -12,7 +11,14 @@
         <h2>Adventurer Guild Chat</h2>
     </div>
     <div class="chat-messages" id="chatMessages">
-        <!-- Messages will be added here dynamically -->
+        <!-- Load existing messages -->
+        {% for message in messages %}
+        <div class="message {% if current_user.username == message.username %}my-message{% else %}other-message{% endif %}">
+            <span class="username">{{ message.username }}</span>
+            <p>{{ message.message }}</p>
+            <span class="timestamp">{{ message.timestamp }}</span>
+        </div>
+        {% endfor %}
     </div>
     <div class="chat-input">
         <input type="text" id="messageInput" placeholder="Type your message...">
@@ -30,6 +36,9 @@
         
         // Get the current username
         const currentUsername = "{{ current_user.username }}";
+        
+        // Scroll to bottom of chat on load
+        chatMessages.scrollTop = chatMessages.scrollHeight;
         
         // Send message when button is clicked
         sendBtn.addEventListener('click', function() {
