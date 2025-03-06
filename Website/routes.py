@@ -15,12 +15,18 @@ mail = Mail(app)
 
 @app.after_request
 def set_scp_header(response: Response):
-    response.headers["Content-Security-Policy"] = ("default-src 'self'; script-src 'self' 'strict-dynamic'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+    csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+    response.headers["Content-Security-Policy"] = csp
+    response.headers["X-Frame-Options"] = "DENY"
     return response
 
 @login_manager.user_loader
 def load_user(user_id):
     return session.query(User).get(int(user_id))
+
+@app.route('/favicon.ico')
+def favicon():
+    return redirect(url_for('static/images', filename='webicon.png'))
 
 @app.route('/home')
 @login_required
@@ -65,9 +71,9 @@ def register_page():
         hashed_password = bcrypt.generate_password_hash(form.password.data)
 
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
-        
+
         session.add(new_user)
-        
+
         token = generate_verification_token(new_user.email)
         verification_url = url_for('verify_the_email', token=token, _external=True)
         send_verification_email(new_user.email, verification_url)
@@ -79,7 +85,7 @@ def register_page():
 @app.route('/verify_email/<token>')
 def verify_the_email(token):
     email = verify_email(token)
-    
+
     if email:
         user = session.query(User).filter_by(email=email).first()
         if user:
@@ -87,7 +93,7 @@ def verify_the_email(token):
             session.commit()
             flash("Email verified successfully! You can now log in.", "success")
             return redirect(url_for("login_page"))
-    
+
     flash("Invalid or expired token!", "danger")
     return redirect(url_for("register_page"))
 
