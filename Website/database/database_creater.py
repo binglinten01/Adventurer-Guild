@@ -1,0 +1,66 @@
+from sqlalchemy import Column, Integer, String, create_engine, ForeignKey, DateTime, Float
+from sqlalchemy.orm import declarative_base, sessionmaker
+from flask_wtf import FlaskForm
+from flask_login import UserMixin
+from wtforms import StringField, PasswordField, SubmitField, FloatField
+from wtforms.validators import InputRequired, Length, ValidationError
+from datetime import datetime
+
+# User Authentication Database
+db_url = "sqlite:///Website/database/Username_login.db"
+engine = create_engine(db_url)
+Base = declarative_base()
+Session = sessionmaker(bind=engine)
+session = Session()
+
+class User(Base, UserMixin):
+    __tablename__ = 'users'
+    id = Column(Integer, primary_key=True)
+    email = Column(String(50), nullable=False, unique=True)
+    username = Column(String(20), nullable=False, unique=True)
+    password = Column(String(80), nullable=False)
+
+class RegisterForm(FlaskForm):
+    email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
+    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
+    submit = SubmitField('Register')
+
+class LoginForm(FlaskForm):
+    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=0, max=20)])
+
+    submit = SubmitField('Login')
+
+class ChatMessage(Base):
+    __tablename__ = 'chat_messages'
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    username = Column(String(length=20), nullable=False)
+    message = Column(String(length=500), nullable=False)
+    timestamp = Column(String(length=50), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+Base.metadata.create_all(engine)
+
+# Quest Giver Database
+db_url_quest = "sqlite:///Website/database/QuestGiver.db"
+engine_quest = create_engine(db_url_quest)
+BaseQuest = declarative_base()
+SessionQuest = sessionmaker(bind=engine_quest)
+session_quest = SessionQuest()
+
+class Quest(BaseQuest):
+    __tablename__ = 'quest'
+    id = Column(Integer, primary_key=True)
+    latitude = Column(Float, nullable=False)
+    longitude = Column(Float, nullable=False)
+    description = Column(String(100), nullable=False)
+
+class QuestProvideForm(FlaskForm):
+    latitude = FloatField(validators=[InputRequired()])
+    longitude = FloatField(validators=[InputRequired()])
+    description = StringField(validators=[InputRequired(), Length(min=1)])
+    submit = SubmitField('Create Quest')
+
+BaseQuest.metadata.create_all(engine_quest)

@@ -1,6 +1,13 @@
-./Website/database/*.db
-./Website/__pycache__/
-./Website/database/__pycache__/
-./__pycache__/
+# Ignore all .db files inside Website/database/
+Website/database/*.db
+
+# Ignore all __pycache__ folders
+Website/__pycache__/
+Website/database/__pycache__/
+__pycache__/
+
+# Ignore compiled Python files
 *.pyc
+
+# Ignore virtual environment
 .venv/
