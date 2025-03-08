@@ -5,13 +5,71 @@
 {% endblock %}
 
 {% block content %}
-<link rel="stylesheet" href="../static/css/main.css">
-<div class="map-container">
-    <iframe 
-    class="map"
-    loading="lazy" 
-    allowfullscreen
-    src="https://www.google.com/maps/embed/v1/directions?key=AIzaSyCtuml7DTWiLottH-qvGb9-_J7REH9E69E&origin=Vietnamese-German+University,Binh+Duong,Vietnam&destination=Vietnamese-German+University,Binh+Duong,Vietnam">
-    </iframe>
-</div>
+    <link rel="stylesheet" href="../static/css/map.css">
+
+    <div class="map-container">
+        <div id="map" class="map"></div> <!-- Google Maps Container -->
+    </div>
+
+    <button onclick="getLocation()" class="button">Share Location</button>
+    <button onclick="getQuest()" class="button2">Get Quest</button>
+
+    <script>
+        let map, userMarker;
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: 10.9804, lng: 106.6519 }, // Bình Dương, Vietnam
+                zoom: 12
+            });
+        }
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const userLat = position.coords.latitude;
+                    const userLon = position.coords.longitude;
+
+                    // Add user's marker
+                    userMarker = new google.maps.Marker({
+                        position: { lat: userLat, lng: userLon },
+                        map: map,
+                        title: "Your Location",
+                        icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                    });
+
+                    map.setCenter({ lat: userLat, lng: userLon });
+                }, showError);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function getQuest() {
+            // Random fixed coordinates in Bình Dương, Vietnam
+            const questLocations = [
+                { lat: 10.9804, lng: 106.6519, description: "Fix a bike" },
+                { lat: 10.9734, lng: 106.6602, description: "Deliver food" },
+                { lat: 10.9902, lng: 106.6435, description: "Help move furniture" },
+                { lat: 10.9658, lng: 106.6751, description: "Repair a roof" },
+                { lat: 10.9851, lng: 106.6402, description: "Clean a garden" }
+            ];
+
+            questLocations.forEach(job => {
+                new google.maps.Marker({
+                    position: { lat: job.lat, lng: job.lng },
+                    map: map,
+                    title: job.description
+                });
+            });
+        }
+
+        function showError(error) {
+            alert("Error getting location: " + error.message);
+        }
+    </script>
+
+    <!-- Google Maps API -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=key_2VVsE3oj2uuV2uiECk8gGyUh82Hf&callback=initMap"></script>
+
 {% endblock %}

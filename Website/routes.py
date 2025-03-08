@@ -1,17 +1,16 @@
-from Website import app, bcrypt, serializer
-from flask import render_template, redirect, url_for, flash, request, Response
+from Website import app, bcrypt
+from flask import render_template, redirect, url_for, flash, jsonify, request, Response, jsonify
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from .database.database_creater import session, User, LoginForm, RegisterForm
+from .database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest
+from itsdangerous import URLSafeTimedSerializer
 import os
 from Website.utils import send_verification_email, verify_email, generate_verification_token
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
 from datetime import datetime
-from Website import socketio
 from Website.database.database_creater import ChatMessage
 from Website.iot import IoTManager, iot_manager
-from flask import jsonify
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -109,98 +108,29 @@ def logout_page():
     logout_user()
     return redirect(url_for('login_page'))
 
-# Fix for the chat_page route in routes.py
-@app.route('/chat')
+@app.route('/quest_giver', methods=['GET', 'POST'])
 @login_required
-def chat_page():
-    # Get the most recent 50 messages
-    messages = session.query(ChatMessage).order_by(ChatMessage.created_at.asc()).limit(50).all()
-    return render_template('chat.html', messages=messages)
+def quest_give_page():
+    form = QuestProvideForm()
+    if form.validate_on_submit():
+        new_quest = Quest(
+            latitude=form.latitude.data,
+            longitude=form.longitude.data,
+            description=form.description.data
+        )
+        session_quest.add(new_quest)
+        session_quest.commit()
+        flash("Quest successfully added!", "success")
+        return redirect(url_for('home_page'))
+    return render_template('quest_giver.html', form=form)
 
-# Add this to make messages available on all pages with the floating chat
-@app.context_processor
-def inject_messages():
-    """Make chat messages available to all templates."""
-    if current_user.is_authenticated:
-        messages = session.query(ChatMessage).order_by(ChatMessage.created_at.asc()).limit(20).all()
-        return {'messages': messages}
-    return {'messages': []}
-# IoT Dashboard
-@app.route('/dashboard')
+@app.route('/get_quests')
 @login_required
-def dashboard_page():
-    devices = iot_manager.get_all_devices()
-    return render_template('dashboard.html', devices=devices)
+def get_quests():
+    quests = session_quest.query(Quest).all()
+    quest_list = [
+        {"latitude": q.latitude, "longitude": q.longitude, "description": q.description}
+        for q in quests
+    ]
+    return jsonify(quest_list)
 
-# API routes for IoT devices
-@app.route('/api/devices', methods=['GET'])
-@login_required
-def get_devices():
-    return jsonify(iot_manager.get_all_devices())
-
-@app.route('/api/devices/<device_id>', methods=['GET'])
-@login_required
-def get_device(device_id):
-    device = iot_manager.get_device(device_id)
-    if device:
-        return jsonify(device.to_dict())
-    return jsonify({"error": "Device not found"}), 404
-
-@app.route('/api/devices/<device_id>/status', methods=['POST'])
-@login_required
-def update_device_status(device_id):
-    data = request.json
-    if not data or 'status' not in data:
-        return jsonify({"error": "Missing status parameter"}), 400
-
-    status = data['status']
-    if status not in ['online', 'offline']:
-        return jsonify({"error": "Status must be 'online' or 'offline'"}), 400
-
-    success = iot_manager.update_device_status(device_id, status)
-    if success:
-        # Emit a socket event to notify clients
-        socketio.emit('iot_status_change', {
-            'device_id': device_id,
-            'status': status
-        })
-        return jsonify({"success": True})
-    return jsonify({"error": "Device not found"}), 404
-
-# Socket.IO event handlers
-@socketio.on('connect')
-def handle_connect():
-    print('Client connected')
-
-    # Start the IoT simulation if it's not already running
-    if not iot_manager.simulation_running:
-        iot_manager.start_simulation(socketio)
-
-@socketio.on('disconnect')
-def handle_disconnect():
-    print('Client disconnected')
-
-@socketio.on('send_message')
-def handle_send_message(data):
-    if not current_user.is_authenticated:
-        return
-
-    timestamp = datetime.now().strftime('%H:%M:%S')
-
-    # Create and save the message
-    message = ChatMessage(
-        user_id=current_user.id,
-        username=data['username'],
-        message=data['message'],
-        timestamp=timestamp,
-        created_at=datetime.utcnow()
-    )
-    session.add(message)
-    session.commit()
-
-    # Emit the message to all connected clients
-    socketio.emit('receive_message', {
-        'username': data['username'],
-        'message': data['message'],
-        'timestamp': timestamp
-    })
