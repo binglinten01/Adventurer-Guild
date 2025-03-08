@@ -1,4 +1,4 @@
-from Website import app, bcrypt
+from Website import app, bcrypt, db
 from flask import render_template, redirect, url_for, flash, jsonify, request, Response, jsonify
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest
@@ -11,6 +11,7 @@ from itsdangerous import BadSignature, SignatureExpired
 from datetime import datetime
 from Website.database.database_creater import ChatMessage
 from Website.iot import IoTManager, iot_manager
+from flask_sqlalchemy import commit
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -19,7 +20,7 @@ mail = Mail(app)
 
 @app.after_request
 def set_scp_header(response: Response):
-    csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+    csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://cdnjs.cloudf https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
     response.headers["Content-Security-Policy"] = csp
     response.headers["X-Frame-Options"] = "DENY"
     return response
@@ -50,7 +51,7 @@ def welcome_page():
 def login_page():
     form = LoginForm()
     if form.validate_on_submit():
-        user = session.query(User).filter_by(username=form.username.data).first()
+        user = db.query(User).filter_by(username=form.username.data).first()
         if user and bcrypt.check_password_hash(user.password, form.password.data):
             login_user(user)
             return redirect(url_for('home_page'))
@@ -62,7 +63,7 @@ def login_page():
 def register_page():
     form = RegisterForm()
     if form.validate_on_submit():
-        existing_user = session.query(User).filter_by(username=form.username.data).first()
+        existing_user = db.query(User).filter_by(username=form.username.data).first()
         if existing_user:
             flash("Username already exists", "error")
             return redirect(url_for('register_page'))
@@ -72,11 +73,12 @@ def register_page():
             flash("Email already exists", "error")
             return redirect(url_for('register_page'))
 
-        hashed_password = bcrypt.generate_password_hash(form.password.data)
+        hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
 
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
 
         session.add(new_user)
+        commit()
 
         token = generate_verification_token(new_user.email)
         verification_url = url_for('verify_the_email', token=token, _external=True)
