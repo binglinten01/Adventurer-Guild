@@ -31,7 +31,7 @@ def load_user(user_id):
 
 @app.route('/favicon.ico')
 def favicon():
-    return redirect(url_for('static/images', filename='webicon.png'))
+    return redirect(url_for('static', filename='images/webicon.png'))
 
 @app.route('/home')
 @login_required
