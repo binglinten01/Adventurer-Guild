@@ -10,7 +10,7 @@ from datetime import datetime
 db_url = "sqlite:///Website/database/Username_login.db"
 engine = create_engine(db_url)
 Base = declarative_base()
-Session = sessionmaker(bind=engine)
+Session = sessionmaker(engine)
 session = Session()
 
 class User(Base, UserMixin):
@@ -41,8 +41,6 @@ class ChatMessage(Base):
     timestamp = Column(String(length=50), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-Base.metadata.create_all(engine)
-
 # Quest Giver Database
 db_url_quest = "sqlite:///Website/database/QuestGiver.db"
 engine_quest = create_engine(db_url_quest)
@@ -63,4 +61,5 @@ class QuestProvideForm(FlaskForm):
     description = StringField(validators=[InputRequired(), Length(min=1)])
     submit = SubmitField('Create Quest')
 
+Base.metadata.create_all(engine)
 BaseQuest.metadata.create_all(engine_quest)

@@ -29,19 +29,22 @@ from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import InputRequired, Length
 from flask_wtf.csrf import CSRFProtect
 from itsdangerous import URLSafeTimedSerializer
+from flask_socketio import SocketIO
+import os
 
 app = Flask(__name__)
 
 # Configuration for the main database
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database/Username_Login.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///Website/database/Username_Login.db'
 app.config['SECRET_KEY'] = "wtfisthisproject"
 
 # Configuration for the second database
 app.config['SQLALCHEMY_BINDS'] = {
-    'questgiver': 'sqlite:///database/QuestGiver.db'
+    'questgiver': 'sqlite:///Website/database/QuestGiver.db'
 }
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False  # Optional, to suppress warnings
 
+socketio = SocketIO(app)
 csrf = CSRFProtect(app)
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
