@@ -18,12 +18,13 @@ login_manager.init_app(app)
 login_manager.login_view = 'login_page'
 mail = Mail(app)
 
-@app.after_request
-def set_scp_header(response: Response):
-    csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
-    response.headers["Content-Security-Policy"] = csp
-    response.headers["X-Frame-Options"] = "DENY"
-    return response
+# # CSP (CONTENT SECURITY POLICY)
+# @app.after_request
+# def set_scp_header(response: Response):
+#     csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+#     response.headers["Content-Security-Policy"] = csp
+#     response.headers["X-Frame-Options"] = "DENY"
+#     return response
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -115,7 +116,7 @@ def register_page():
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
 
         session.add(new_user)
-        
+
         token = generate_token(new_user.email)
         verification_url = url_for('verify_the_email', token=token, _external=True)
         send_verification_email(new_user.email, verification_url)
