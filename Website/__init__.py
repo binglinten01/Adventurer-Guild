@@ -10,6 +10,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_wtf.csrf import CSRFProtect
 from flask_socketio import SocketIO
+
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database/Username_Login.db'
 app.config['SECRET_KEY'] = "wtfisthisproject"
@@ -19,6 +20,7 @@ bcrypt = Bcrypt(app)
 socketio = SocketIO(app)
 SECRET_KEY = "wtfisthisproject"
 serializer = URLSafeTimedSerializer(SECRET_KEY)
+
 #if we import certain file then python is going to execute what is inside that file
 from Website import routes
 from Website import database

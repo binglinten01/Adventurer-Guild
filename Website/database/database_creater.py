@@ -1,10 +1,10 @@
-from sqlalchemy import Column, Integer, String, Boolean, create_engine
+from sqlalchemy import Column, Integer, String, Boolean, create_engine, ForeignKey, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker
 from flask_wtf import FlaskForm
 from flask_login import UserMixin
 from wtforms import StringField, PasswordField, SubmitField, BooleanField
 from wtforms.validators import InputRequired, Length, ValidationError
-
+from datetime import datetime
 db_url = "sqlite:///Website/database/username_login.db"
 
 engine = create_engine(db_url)
@@ -52,5 +52,14 @@ class ResetPasswordForm(FlaskForm):
 class ForgotPasswordForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
     submit = SubmitField('Send Reset Email')
+
+class ChatMessage(Base):
+    __tablename__ = 'chat_messages'
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    username = Column(String(length=20), nullable=False)
+    message = Column(String(length=500), nullable=False)
+    timestamp = Column(String(length=50), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
 
 Base.metadata.create_all(engine)

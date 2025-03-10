@@ -1,5 +1,5 @@
 from Website import app, bcrypt, serializer
-from flask import render_template, redirect, url_for, flash, request
+from flask import render_template, redirect, url_for, flash, request, Response
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from .database.database_creater import session, User, LoginForm, RegisterForm, ResetPasswordForm, ForgotPasswordForm
 import os
@@ -7,24 +7,31 @@ from Website.utils import send_verification_email, verify_email, generate_token,
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
-
-load_dotenv()  # Ensure this is called to load environment variables
-
-app.config["MAIL_SERVER"] = "smtp.gmail.com"
-app.config["MAIL_PORT"] = 587
-app.config["MAIL_USE_TLS"] = True
-app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")  # Load from environment
-app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
-app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_DEFAULT_SENDER", "default@example.com")
+from datetime import datetime
+from Website import socketio
+from Website.database.database_creater import ChatMessage
+from Website.iot import IoTManager, iot_manager
+from flask import jsonify
 
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login_page'
 mail = Mail(app)
 
+@app.after_request
+def set_scp_header(response: Response):
+    csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+    response.headers["Content-Security-Policy"] = csp
+    response.headers["X-Frame-Options"] = "DENY"
+    return response
+
 @login_manager.user_loader
 def load_user(user_id):
     return session.query(User).get(int(user_id))
+
+@app.route('/favicon.ico')
+def favicon():
+    return redirect(url_for('static', filename='images/webicon.png'))
 
 @app.route('/home')
 @login_required
@@ -106,7 +113,7 @@ def register_page():
         hashed_password = bcrypt.generate_password_hash(form.password.data)
 
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
-        
+
         session.add(new_user)
         
         token = generate_token(new_user.email)
@@ -120,7 +127,7 @@ def register_page():
 @app.route('/verify_the_email/<token>')
 def verify_the_email(token):
     email = verify_email(token)
-    
+
     if email:
         user = session.query(User).filter_by(email=email).first()
         if user:
@@ -128,7 +135,7 @@ def verify_the_email(token):
             session.commit()
             flash("Email verified successfully! You can now log in.", "success")
             return redirect(url_for("login_page"))
-    
+
     flash("Invalid or expired token!", "danger")
     return redirect(url_for("register_page"))
 
