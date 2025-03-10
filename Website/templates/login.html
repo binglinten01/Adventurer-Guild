@@ -29,8 +29,8 @@
                 <i class='bx bx-show' id="togglePassword"></i>
             </div>
             <div class="remember-forgot">
-                <label><input type="checkbox">Remember password</label>
-                <a href="#">Forgot password?</a>
+                <label for="remember_password"><input type="checkbox" > Remember password </label>
+                <a href="/forgot_password">Forgot password?</a>
             </div>
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
