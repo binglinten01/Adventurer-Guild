@@ -111,7 +111,7 @@ def register_page():
             flash("Email already exists", "error")
             return redirect(url_for('register_page'))
 
-        hashed_password = bcrypt.generate_password_hash(form.password.data)
+        hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
 
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
 
