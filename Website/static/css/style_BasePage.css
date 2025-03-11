@@ -1,0 +1,185 @@
+/*Import Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background-color: #F5F4F5;
+}
+
+.sidebar{
+    width: 350px; /*how wide the sidebar be*/
+    position: fixed;
+    margin: 30px; /* move the sidebar around the web*/
+    border-radius: 50px; /*border of the sidebar*/
+    background: #FCFCFD;
+    height: calc(93vh - 32px); /*fix the height of the side bar by changing 93vh*/
+}
+
+.sidebar-header{
+    display: flex;
+    padding: 25px 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-header .header-logo{
+    width: 55px; /*width of the logo*/
+    height: 55px; /*height of the logo*/
+    display: block;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.sidebar-nav .nav-list{
+    list-style: none;
+    display: flex;
+    gap:4px;
+    padding: 0 15px;
+    flex-direction: column;
+    transform: translateY(15px);
+}
+
+/**/
+/*This is for categories*/
+.sidebar-nav .nav-link{
+    color:#7D8087;
+    font-size: 20px;
+    font-weight: 450;
+    display: flex;
+    gap: 15px; /*gap between icon and word*/
+    border-radius: 22px; /*border radius of the transition*/
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+/*This is for header logo*/
+.sidebar-header .nav-link{
+    color:#1B1C1F;
+    font-size: 20px;
+    display: flex;
+    font-weight: bold;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 15px;
+    /**/
+    text-decoration: none;
+}
+
+.sidebar-nav .nav-link:hover{
+    color:#151A2D;
+    font-weight: bold;
+    background: #EFEEEE;
+}
+
+/*-----------------------*/
+/* Head Bar Styles */
+.top-navbar {
+    width: 250; /* Full width */
+    background: #FCFCFD; /* Same background as sidebar */
+    padding: 15px 20px; /* Padding for the head bar */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for depth */
+    position: fixed; /* Fixed position at the top */
+    border-radius: 50px;
+    margin: 30px;
+    top: 0; /* Align to the top */
+    right: 0; /* Align to the left */
+    z-index: 1000; /* Ensure it stays above other content */
+    justify-content: flex-end; /* Align items to the right */
+}
+
+.top-navbar .nav-list {
+    list-style: none; /* Remove default list styles */
+    display: flex; /* Flexbox for horizontal layout */
+    gap: 22px; /* Space between items */
+    padding: 0 15px;
+    flex-direction: row;
+}
+
+.nav-link {
+    color: #7D8087; /* Text color */
+    font-size: 20px; /* Font size */
+    font-weight: 450; /* Font weight */
+    display: flex; /* Flexbox for icon and text */
+    gap: 15px; /*gap between icon and word*/
+    border-radius: 22px; /*border radius of the transition*/
+    align-items: center; /* Center items vertically */
+    text-decoration: none; /* Remove underline */
+    padding: 15px 15px; /* Padding for clickable area */
+    transition: background 0.3s ease; /* Smooth background transition */
+}
+
+.nav-link-for-bell {
+    color: #7D8087; /* Text color */
+    font-size: 20px; /* Font size */
+    font-weight: 450; /* Font weight */
+    display: flex; /* Flexbox for icon and text */
+    gap: 15px; /*gap between icon and word*/
+    border-radius: 22px; /*border radius of the transition*/
+    align-items: center; /* Center items vertically */
+    text-decoration: none; /* Remove underline */
+    padding: 15px 15px; /* Padding for clickable area */
+    transition: background 0.3s ease; /* Smooth background transition */
+}
+
+.nav-link:hover {
+    font-weight: bold;
+    background: #EFEEEE; /* Background color on hover */
+    color: #151A2D; /* Change text color on hover */
+}
+
+.nav-link-for-bell:hover {
+    font-weight: bold;
+    background: #EFEEEE; /* Background color on hover */
+    color: #151A2D; /* Change text color on hover */
+}
+
+/*bottom bar*/
+.contact-us-bottom-bar{
+    width: 140; /* Full width */
+    padding: 0px 20px; /* Padding for the head bar */
+    position: fixed; /* Fixed position at the top */
+    border-radius: 50px;
+    margin: 10px;
+    bottom:0px;
+    left:50%;
+    transform: translateX(-50%); /* Adjust to center */
+}
+
+.contact-us-bottom-bar .contact-item{
+    list-style: none; /* Remove default list styles */
+    display: flex; /* Flexbox for horizontal layout */
+    gap: 22px; /* Space between items */
+    padding: 0 15px;
+    margin: 0;
+    flex-direction: row;
+    float: left;
+}
+
+.contact-link{
+    color: #92959b; /* Text color */
+    font-size: 20px; /* Font size */
+    font-weight: 450; /* Font weight */
+    display: flex; /* Flexbox for icon and text */
+    gap: 15px; /*gap between icon and word*/
+    border-radius: 22px; /*border radius of the transition*/
+    align-items: center; /* Center items vertically */
+    text-decoration: none; /* Remove underline */
+    padding: 12px 15px; /* Padding for clickable area */
+    transition: background 0.3s ease; /* Smooth background transition */
+}
+
+.contact-link:hover {
+    color:#151A2D;
+    font-weight: bold;
+    background: rgba(227, 227, 227, 0.796)
+}
+

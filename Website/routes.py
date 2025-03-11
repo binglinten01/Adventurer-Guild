@@ -1,7 +1,8 @@
-from Website import app, bcrypt, serializer
-from flask import render_template, redirect, url_for, flash, request, Response
+from Website import app, bcrypt
+from flask import render_template, redirect, url_for, flash, jsonify, request
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from Website.database.database_creater import session, User, LoginForm, RegisterForm, ResetPasswordForm, ForgotPasswordForm
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest
+from itsdangerous import URLSafeTimedSerializer
 import os
 from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email
 from flask_mail import Mail
@@ -112,7 +113,6 @@ def register_page():
             return redirect(url_for('register_page'))
 
         hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
-
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
 
         session.add(new_user)
@@ -146,3 +146,30 @@ def verify_the_email(token):
 def logout_page():
     logout_user()
     return redirect(url_for('login_page'))
+
+@app.route('/quest_giver', methods=['GET', 'POST'])
+@login_required
+def quest_give_page():
+    form = QuestProvideForm()
+    if form.validate_on_submit():
+        new_quest = Quest(
+            latitude=form.latitude.data,
+            longitude=form.longitude.data,
+            description=form.description.data
+        )
+        session_quest.add(new_quest)
+        session_quest.commit()
+        flash("Quest successfully added!", "success")
+        return redirect(url_for('home_page'))
+    return render_template('quest_giver.html', form=form)
+
+@app.route('/get_quests')
+@login_required
+def get_quests():
+    quests = session_quest.query(Quest).all()
+    quest_list = [
+        {"latitude": q.latitude, "longitude": q.longitude, "description": q.description}
+        for q in quests
+    ]
+    return jsonify(quest_list)
+

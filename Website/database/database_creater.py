@@ -1,57 +1,36 @@
-from sqlalchemy import Column, Integer, String, Boolean, create_engine, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, Float, create_engine, ForeignKey, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker
 from flask_wtf import FlaskForm
 from flask_login import UserMixin
-from wtforms import StringField, PasswordField, SubmitField, BooleanField
-from wtforms.validators import InputRequired, Length, ValidationError
+from wtforms import StringField, PasswordField, SubmitField, FloatField
+from wtforms.validators import InputRequired, Length
 from datetime import datetime
-db_url = "sqlite:///Website/database/username_login.db"
 
+# User Authentication Database
+db_url = "sqlite:///Website/database/Username_login.db"
 engine = create_engine(db_url)
-
 Base = declarative_base()
-
 Session = sessionmaker(bind=engine)
-
 session = Session()
-
-# create a User class that can be imported to create data inside the table
-# class User(Base):
-#     __tablename__ = 'users'
-
-#     id = Column(Integer, primary_key=True)
-#     name = Column(String)
-#     age = Column(Integer)
-
 
 class User(Base, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
-    email = Column(String(length=50), nullable=False, unique=True)
-    username = Column(String(length=20), nullable=False, unique=True)
-    password = Column(String(length=80), nullable=False)
-    is_verified = Column(Boolean, default=False)
+    email = Column(String(50), nullable=False, unique=True)
+    username = Column(String(20), nullable=False, unique=True)
+    password = Column(String(80), nullable=False)
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
     username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )])
-
+    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
     submit = SubmitField('Register')
 
 class LoginForm(FlaskForm):
     username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
     password = PasswordField(validators=[InputRequired(), Length(min=0, max=20)])
-    remember_password = BooleanField('Remember Me')
+
     submit = SubmitField('Login')
-
-class ResetPasswordForm(FlaskForm):
-    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
-    submit = SubmitField('Reset Password')
-
-class ForgotPasswordForm(FlaskForm):
-    email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
-    submit = SubmitField('Send Reset Email')
 
 class ChatMessage(Base):
     __tablename__ = 'chat_messages'
@@ -63,3 +42,25 @@ class ChatMessage(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
 Base.metadata.create_all(engine)
+
+# Quest Giver Database
+db_url_quest = "sqlite:///Website/database/QuestGiver.db"
+engine_quest = create_engine(db_url_quest)
+BaseQuest = declarative_base()
+SessionQuest = sessionmaker(bind=engine_quest)
+session_quest = SessionQuest()
+
+class Quest(BaseQuest):
+    __tablename__ = 'quest'
+    id = Column(Integer, primary_key=True)
+    latitude = Column(Float, nullable=False)
+    longitude = Column(Float, nullable=False)
+    description = Column(String(100), nullable=False)
+
+class QuestProvideForm(FlaskForm):
+    latitude = FloatField(validators=[InputRequired()])
+    longitude = FloatField(validators=[InputRequired()])
+    description = StringField(validators=[InputRequired(), Length(min=1)])
+    submit = SubmitField('Create Quest')
+
+BaseQuest.metadata.create_all(engine_quest)

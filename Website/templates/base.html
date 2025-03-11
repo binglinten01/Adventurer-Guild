@@ -161,7 +161,7 @@
       const chatWindowMessages = document.getElementById('chatWindowMessages');
       const chatWindowInput = document.getElementById('chatWindowInput');
       const chatWindowSendBtn = document.getElementById('chatWindowSendBtn');
-      
+
       // Toggle chat window
       floatingChatIcon.addEventListener('click', function() {
           floatingChatWindow.style.display = floatingChatWindow.style.display === 'flex' ? 'none' : 'flex';
@@ -169,26 +169,26 @@
               chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
           }
       });
-      
+
       chatWindowClose.addEventListener('click', function() {
           floatingChatWindow.style.display = 'none';
       });
-      
+
       // If the user is logged in, set up the chat functionality
       {% if current_user.is_authenticated %}
       const socket = io();
       const currentUsername = "{{ current_user.username }}";
-      
+
       chatWindowSendBtn.addEventListener('click', function() {
           sendMessage();
       });
-      
+
       chatWindowInput.addEventListener('keypress', function(e) {
           if (e.key === 'Enter') {
               sendMessage();
           }
       });
-      
+
       function sendMessage() {
           const message = chatWindowInput.value.trim();
           if (message) {
@@ -199,31 +199,31 @@
               chatWindowInput.value = '';
           }
       }
-      
+
       socket.on('receive_message', function(data) {
           const messageElement = document.createElement('div');
           messageElement.className = data.username === currentUsername ? 'message my-message' : 'message other-message';
-          
+
           const usernameSpan = document.createElement('span');
           usernameSpan.className = 'username';
           usernameSpan.textContent = data.username;
-          
+
           const messageContent = document.createElement('p');
           messageContent.textContent = data.message;
-          
+
           const timestamp = document.createElement('span');
           timestamp.className = 'timestamp';
           timestamp.textContent = data.timestamp;
-          
+
           messageElement.appendChild(usernameSpan);
           messageElement.appendChild(messageContent);
           messageElement.appendChild(timestamp);
-          
+
           chatWindowMessages.appendChild(messageElement);
           chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
       });
       {% endif %}
-  });   
+  });
  </script>
 </body>
 </html>
