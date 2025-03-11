@@ -1,4 +1,7 @@
 /* general setting I think */
+body::-webkit-scrollbar {
+    display: none; /* Hides the scrollbar for WebKit browsers */
+}
 *{
     margin: 0;
     padding: 0;
@@ -9,35 +12,39 @@
 /* the sidebar */
 .sidebar {
     position: fixed;
-    top: 50%;
+    top: 0;
     right: 0;
-    transform: translateY(-50%);
+    height: 100vh; /* Makes the sidebar span the whole screen height */
     background-color: transparent; /* Changed to transparent */
-    padding: 10px;
+    padding: 10px 0;
     border-radius: 0 5px 5px 0;
     z-index: 1000; /* Ensures the sidebar is above other elements */
+    border-left: 2px solid #f3f3f3; /* Adds a line next to the sidebar */
 }
 
 .sidebar ul {
     list-style: none;
     padding: 0;
     margin: 0;
+    height: 100%; /* Makes the ul span the whole sidebar height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the items vertically */
 }
 
 .sidebar ul li {
     margin: 10px 0;
 }
-
 .sidebar ul li a {
     color: white;
     text-decoration: none;
-    font-size: 24px;
+    font-size: 16px; /* Made the font size smaller */
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: #444;
+    width: 30px; /* Made the icon spot smaller */
+    height: 30px; /* Made the icon spot smaller */
+    margin-left: 0px; /* Adds space between the icon and the line */
     border-radius: 50%;
     transition: background-color 0.3s;
 }
