@@ -134,7 +134,8 @@ def verify_the_email(token):
         if user:
             user.is_verified = True
             session.commit()
-            flash("Email verified successfully! You can now log in.", "success")
+            flash("Email verified successfully!", "success")
+            flash("You can now login.", "info")
             return redirect(url_for("login_page"))
 
     flash("Invalid or expired token!", "danger")
