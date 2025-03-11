@@ -1,7 +1,7 @@
 from Website import app, bcrypt
 from flask import render_template, redirect, url_for, flash, jsonify, request
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm
 from itsdangerous import URLSafeTimedSerializer
 import os
 from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email
