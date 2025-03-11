@@ -3,14 +3,129 @@
 {% block title %}
     Quest Giver
 {% endblock %}
-
 {% block content %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_quest_giver.css') }}">
+    <div class="main-content">
+        <main class="container">        
+            <div class="map-placeholder">
+                <div id="map" style="height: 700px;"></div> <!-- Set height for map -->
+                <script>
+                    // Map and key
+                    const key = 'oNadPeTD0zNYEj6uEZwO';
+                    var map = L.map('map').setView([10.7683, 106.6758], 15); // Initial position
 
-    <div class="container">
-        <h1>Submit a Quest</h1>
+                    // OSM layer
+                    var Map_layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    }).addTo(map);
+
+                    // Google Street view (HTTPS URL)
+                    var googleStreets = L.tileLayer('https://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}', {
+                        maxZoom: 20,
+                        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                        attribution: '&copy; Google'
+                    });
+
+                    // Add Google Street layer (optional: add based on user selection)
+                    googleStreets.addTo(map); // Initial layer set to Google
+
+                    // Initialize marker icons
+                    var myIcon = L.icon({
+                        iconUrl:  '../static/images/adventurer_pin_new.png', // Corrected property name
+                        iconSize: [50, 50],
+                    });
+
+                    var Quest = L.icon({
+                        iconUrl: '../static/images/quest.png', // Corrected property name
+                        iconSize: [50, 50],
+                    });
+
+                    // Marker and declare Popup
+                    var my_location = L.marker([10.7683, 106.6758], {icon: myIcon}).addTo(map);
+                    my_location.bindPopup("<b style='color: Red'>Adventurer!</b><br> <a style='color: black'>This is where you are</a>").openPopup(); // Fixed closing tag
+
+                    // Geo-location handling
+                    if (!navigator.geolocation) {
+                        console.log("Your browser doesn't support location feature!")
+                    } else {
+                        // Attempt to get the user's location
+                        navigator.geolocation.getCurrentPosition(getPosition, handleError, {
+                        });
+                    }
+
+                    function getPosition(position) {
+                        if (position.coords.latitude && position.coords.longitude) {
+                            var lat = position.coords.latitude;
+                            var long = position.coords.longitude;
+                            var accuracy = position.coords.accuracy;
+
+                            // Update marker position to the user's location
+                            my_location.setLatLng([lat, long]); // Move marker to new position
+                            map.setView([lat, long], map.getZoom()); // Center map to new position without changing zoom
+
+                            console.log("Your coordinates are: lat: " + lat + " long: " + long);
+                        }
+                    }
+
+                    // Handle geolocation errors
+                    function handleError(error) {
+                        console.error("Geolocation error: ", error);
+                        if (error.code === error.PERMISSION_DENIED) {
+                            alert("Geolocation permission denied. Please allow access to your location.");
+                        } else if (error.code === error.TIMEOUT) {
+                            alert("Geolocation request timed out. Please try again.");
+                        } else {
+                            alert("An error occurred while retrieving your location.");
+                        }
+                    }
+
+                    // Layers control setup
+                    var baseMaps = {
+                        "<span style='color: green'>OSM</span>": Map_layer,
+                        "<span style='color: blue'>Google</span>": googleStreets
+                    };
+
+                    var overlayMaps = {
+                        "<span style='color: red'>My Location</span>": my_location,
+                        "<span style='color: red'>Quest</span>": Quest_Location
+                    };
+
+                    // Add control layers after map initialization
+                    L.control.layers(baseMaps, overlayMaps, {collapsed: false}).addTo(map);
+
+                    //click on map
+                    var popup = L.popup();
+
+                    function onMapClick(e) {
+                        popup
+                            .setLatLng(e.latlng)
+                            .setContent("You clicked the map at " + e.latlng.toString())
+                            .openOn(map);
+                    }
+
+                    map.on('click', onMapClick);
+
+                    //search bar 
+                    L.Control.geocoder().addTo(map);
+
+                    // Make sure Quest_Location marker is added (no need to remove)
+                    Quest_Location.addTo(map);
+                </script>
+            </div>
+        </main>
+    </div>
+
+
+    <!--  -->
+    <<div class="container">
         <form method="POST">
             {{ form.hidden_tag() }}
+            <div>
+                {{ form.job_name.label }} {{ form.job_name(class="form-control") }}
+            </div>
+            <div>
+                {{ form.description.label }} {{ form.description(class="form-control") }}
+            </div>
             <div>
                 {{ form.latitude.label }} {{ form.latitude(class="form-control") }}
             </div>
@@ -18,9 +133,21 @@
                 {{ form.longitude.label }} {{ form.longitude(class="form-control") }}
             </div>
             <div>
-                {{ form.description.label }} {{ form.description(class="form-control") }}
+                {{ form.salary.label }} {{ form.salary(class="form-control") }}
             </div>
             <button type="submit" class="btn">Submit Quest</button>
         </form>
     </div>
+
+    <footer>
+        <div class="footer-buttons">
+            <button class="icon-button">📘</button>
+            <button class="icon-button">🔗</button>
+            <button class="icon-button">✉️</button>
+        </div>
+    </footer>
+    <div class="button-container">
+        <a href="" class="button">Add quest</a>
+    </div>
 {% endblock %}
+

@@ -1,75 +1,127 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Home Page
+    Quest Giver
 {% endblock %}
 
 {% block content %}
-    <link rel="stylesheet" href="../static/css/map.css">
+    <div class="main-content">
+        <main class="container">
+            <div class="map-placeholder">
+                <div id="map" style="height: 600px;"></div> <!-- Set height for map -->
+                <script>
+                    const key = 'oNadPeTD0zNYEj6uEZwO';
+                    var map = L.map('map').setView([10.7683, 106.6758], 15); // Initial position
 
-    <div class="map-container">
-        <div id="map" class="map"></div> <!-- Google Maps Container -->
-    </div>
+                    // OSM layer
+                    var Map_layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    }).addTo(map);
 
-    <button onclick="getLocation()" class="button">Share Location</button>
-    <button onclick="getQuest()" class="button2">Get Quest</button>
-
-    <script>
-        let map, userMarker;
-
-        function initMap() {
-            map = new google.maps.Map(document.getElementById("map"), {
-                center: { lat: 10.9804, lng: 106.6519 }, // Bình Dương, Vietnam
-                zoom: 12
-            });
-        }
-
-        function getLocation() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(position => {
-                    const userLat = position.coords.latitude;
-                    const userLon = position.coords.longitude;
-
-                    // Add user's marker
-                    userMarker = new google.maps.Marker({
-                        position: { lat: userLat, lng: userLon },
-                        map: map,
-                        title: "Your Location",
-                        icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                    // Google Street view (HTTPS URL)
+                    var googleStreets = L.tileLayer('https://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}', {
+                        maxZoom: 20,
+                        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                        attribution: '&copy; Google'
                     });
 
-                    map.setCenter({ lat: userLat, lng: userLon });
-                }, showError);
-            } else {
-                alert("Geolocation is not supported by this browser.");
-            }
-        }
+                    // Add Google Street layer (optional: add based on user selection)
+                    googleStreets.addTo(map); // Initial layer set to Google 
 
-        function getQuest() {
-            // Random fixed coordinates in Bình Dương, Vietnam
-            const questLocations = [
-                { lat: 10.9804, lng: 106.6519, description: "Fix a bike" },
-                { lat: 10.9734, lng: 106.6602, description: "Deliver food" },
-                { lat: 10.9902, lng: 106.6435, description: "Help move furniture" },
-                { lat: 10.9658, lng: 106.6751, description: "Repair a roof" },
-                { lat: 10.9851, lng: 106.6402, description: "Clean a garden" }
-            ];
+                    // Initialize marker icons
+                    var myIcon = L.icon({
+                        iconUrl: '../static/images/adventurer_pin_new.png', // Corrected property name
+                        iconSize: [50, 50],
+                    });
 
-            questLocations.forEach(job => {
-                new google.maps.Marker({
-                    position: { lat: job.lat, lng: job.lng },
-                    map: map,
-                    title: job.description
-                });
-            });
-        }
+                    var Quest = L.icon({
+                        iconUrl: '../static/images/quest.png', // Corrected property name
+                        iconSize: [50, 50],
+                    });
 
-        function showError(error) {
-            alert("Error getting location: " + error.message);
-        }
-    </script>
+                    // Marker and declare Popup
+                    var my_location = L.marker([10.7683, 106.6758], {icon: myIcon}).addTo(map);
+                    my_location.bindPopup("<b style='color: Red'>Adventurer!</b><br> <a style='color: black'>This is where you are</a>").openPopup(); // Fixed closing tag
 
-    <!-- Google Maps API -->
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=key_2VVsE3oj2uuV2uiECk8gGyUh82Hf&callback=initMap"></script>
+                    // Geo-location handling
+                    if (!navigator.geolocation) {
+                        console.log("Your browser doesn't support location feature!")
+                    } else {
+                        // Attempt to get the user's location
+                        navigator.geolocation.getCurrentPosition(getPosition, handleError, {
+                        });
+                    }
 
+                    //location will be Wrong if your wifi is bad try to reset wifi to see your exact place again
+
+                    function getPosition(position) {
+                        if (position.coords.latitude && position.coords.longitude) {
+                            var lat = position.coords.latitude;
+                            var long = position.coords.longitude;
+                            var accuracy = position.coords.accuracy;
+                    
+                            // Filter out inaccurate location data
+                            if (accuracy <= 50) {  // Only accept location within 50 meters
+                                my_location.setLatLng([lat, long]); // Move marker to new position
+                                map.setView([lat, long], map.getZoom()); // Center map to new position without changing zoom
+                                console.log("Your coordinates are: lat: " + lat + " long: " + long);
+                            } else {
+                                console.log("Location accuracy is too low: " + accuracy + " meters");
+                            }
+                        }
+                    }
+                    
+
+                    // Handle geolocation errors
+                    function handleError(error) {
+                        console.error("Geolocation error: ", error);
+                        if (error.code === error.PERMISSION_DENIED) {
+                            alert("Geolocation permission denied. Please allow access to your location.");
+                        } else if (error.code === error.TIMEOUT) {
+                            alert("Geolocation request timed out. Please try again.");
+                        } else {
+                            alert("An error occurred while retrieving your location.");
+                        }
+                    }
+
+                    // Layers control setup
+                    var baseMaps = {
+                        "<span style='color: green'>OSM</span>": Map_layer,
+                        "<span style='color: blue'>Google</span>": googleStreets
+                    };
+
+                    var overlayMaps = {
+                        "<span style='color: red'>My Location</span>": my_location,
+                        "<span style='color: red'>Quest</span>": Quest_Location
+                    };
+
+                    // Add control layers after map initialization
+                    L.control.layers(baseMaps, overlayMaps, {collapsed: false}).addTo(map);
+
+                    //click on map
+                    var popup = L.popup();
+
+                    function onMapClick(e) {
+                        popup
+                            .setLatLng(e.latlng)
+                            .setContent("You clicked the map at " + e.latlng.toString())
+                            .openOn(map);
+                    }
+
+                    map.on('click', onMapClick);
+
+                    //search bar 
+                    L.Control.geocoder().addTo(map);
+
+                    // Make sure Quest_Location marker is added (no need to remove)
+                    Quest_Location.addTo(map);
+                </script>
+
+                <!-- Embed the quests data as a JSON script -->
+                <script type="application/json" id="quests_data">
+                </script>
+            </div>
+        </main>
+    </div>
 {% endblock %}
