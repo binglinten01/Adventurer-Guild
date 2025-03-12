@@ -16,7 +16,7 @@
 body {
     color: var(--text-color);
     background: black;
-    background: linear-gradient(45deg, #2c2c2c, var(--bg-color));
+    background: linear-gradient(180deg, #343434, var(--bg-color));
 }
 
 header {
@@ -41,7 +41,6 @@ header {
 .logo img {
     width: 150px; /* Set a specific width for the logo */
     max-width: 100%; /* Ensure it doesn't exceed the container */
-    height: auto; /* Maintain aspect ratio */
 }
 
 .header-home {
@@ -146,8 +145,8 @@ section{
     display: inline-block;
     padding: 13px 32px;
     background: var(--main-color);
-    background: linear-gradient(15deg, var(--main-color), #775528);
-    border: 2px solid transparent;
+    background: linear-gradient(15deg, var(--main-color), #96611d);
+    border: 3px solid transparent;
     border-radius: 7px;
     color: var(--text-color);
     font-size: 23px;
