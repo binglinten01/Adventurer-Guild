@@ -46,3 +46,5 @@
 .button2:hover {
     background-color: #218838; /* Darker shade on hover */
 }
+
+#map { height: 180px; }

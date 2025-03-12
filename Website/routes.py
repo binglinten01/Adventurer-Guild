@@ -1,7 +1,7 @@
 from Website import app, bcrypt
 from flask import render_template, redirect, url_for, flash, jsonify, request
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest
 from itsdangerous import URLSafeTimedSerializer
 import os
 from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email
@@ -13,6 +13,7 @@ from Website import socketio
 from Website.database.database_creater import ChatMessage
 from Website.iot import IoTManager, iot_manager
 from flask import jsonify
+import json
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -38,7 +39,12 @@ def favicon():
 @app.route('/home')
 @login_required
 def home_page():
-    return render_template('base.html')
+    session = SessionQuest()  # Create a new session because if don't may cause error
+    try:
+        quests = session.query(Quest).all()  # Query all quests
+    finally:
+        session.close()  # Ensure the session is closed after use
+    return render_template('index.html', quests=quests)
 
 @app.route('/about')
 def about_page():
@@ -150,27 +156,36 @@ def logout_page():
 
 @app.route('/quest_giver', methods=['GET', 'POST'])
 @login_required
-def quest_give_page():
-    form = QuestProvideForm()
+def quest_giver_page():
+    form = QuestProvideForm()  # Create an instance of the form
     if form.validate_on_submit():
         new_quest = Quest(
             latitude=form.latitude.data,
             longitude=form.longitude.data,
-            description=form.description.data
+            description=form.description.data,
+            job_name = form.job_name.data,
+            salary = form.salary.data
         )
         session_quest.add(new_quest)
         session_quest.commit()
-        flash("Quest successfully added!", "success")
-        return redirect(url_for('home_page'))
-    return render_template('quest_giver.html', form=form)
+    return render_template('quest_giver.html', form=form)  # Pass the form to the template
 
+#miss spell longitude
 @app.route('/get_quests')
 @login_required
 def get_quests():
     quests = session_quest.query(Quest).all()
-    quest_list = [
-        {"latitude": q.latitude, "longitude": q.longitude, "description": q.description}
-        for q in quests
-    ]
-    return jsonify(quest_list)
+    quest_data = [{
+        'latitude': quest.latitude,
+        'longitude': quest.longitude,
+        'job_name': quest.job_name,
+        'description': quest.description,
+        'salary': quest.salary
+    } for quest in quests]
+
+    # Convert list of quests to a JSON string
+    quest_json = json.dumps(quest_data)
+
+    # Pass quest_json to the template
+    return render_template('index.html', quests=quest_json)
 

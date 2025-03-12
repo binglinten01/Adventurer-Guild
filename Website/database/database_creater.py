@@ -65,12 +65,17 @@ class Quest(BaseQuest):
     id = Column(Integer, primary_key=True)
     latitude = Column(Float, nullable=False)
     longitude = Column(Float, nullable=False)
-    description = Column(String(100), nullable=False)
+    description = Column(String(100), nullable=False)  # Keep only one definition
+    job_name = Column(String(100), nullable=False)  # Keep only one definition
+    salary = Column(Float, nullable=False)
+
 
 class QuestProvideForm(FlaskForm):
     latitude = FloatField(validators=[InputRequired()])
     longitude = FloatField(validators=[InputRequired()])
     description = StringField(validators=[InputRequired(), Length(min=1)])
+    job_name = StringField(validators=[InputRequired(), Length(min=1)])
+    salary = FloatField(validators=[InputRequired()])
     submit = SubmitField('Create Quest')
 
 BaseQuest.metadata.create_all(engine_quest)
