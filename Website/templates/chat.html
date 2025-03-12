@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Chat Room
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>Adventurer Guild Chat</h2>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <!-- Load existing messages -->
+        {% for message in messages %}
+        <div class="message {% if current_user.username == message.username %}my-message{% else %}other-message{% endif %}">
+            <span class="username">{{ message.username }}</span>
+            <p>{{ message.message }}</p>
+            <span class="timestamp">{{ message.timestamp }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Type your message...">
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const socket = io();
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        
+        // Get the current username
+        const currentUsername = "{{ current_user.username }}";
+        
+        // Scroll to bottom of chat on load
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        
+        // Send message when button is clicked
+        sendBtn.addEventListener('click', function() {
+            sendMessage();
+        });
+        
+        // Send message when Enter key is pressed
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message) {
+                socket.emit('send_message', {
+                    username: currentUsername,
+                    message: message
+                });
+                messageInput.value = '';
+            }
+        }
+        
+        // Receive messages
+        socket.on('receive_message', function(data) {
+            const messageElement = document.createElement('div');
+            messageElement.className = data.username === currentUsername ? 'message my-message' : 'message other-message';
+            
+            const usernameSpan = document.createElement('span');
+            usernameSpan.className = 'username';
+            usernameSpan.textContent = data.username;
+            
+            const messageContent = document.createElement('p');
+            messageContent.textContent = data.message;
+            
+            const timestamp = document.createElement('span');
+            timestamp.className = 'timestamp';
+            timestamp.textContent = data.timestamp;
+            
+            messageElement.appendChild(usernameSpan);
+            messageElement.appendChild(messageContent);
+            messageElement.appendChild(timestamp);
+            
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+    });
+</script>
+{% endblock %}

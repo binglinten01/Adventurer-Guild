@@ -1,123 +1,63 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta name="viewport" content="with=device-width, initial-scale=1.0">
-        <title>Adventurer Guild</title>
-        <link rel="stylesheet" href="../static/css/welcome.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <section class="header">
-            <nav>
-                <a href="/welcome"><img src="../static/images/webicon.png"> </a>
-                <div class ="nav-links">
-                    <ul>
-                        <li><a href="">FAQ </a></li>
-                        <a href="/login" class="upper-btn">Sign in</a>
-                    </ul>
-                </div>
-            </nav>
-            <div class="text-box">
-                <h1>Adventurer Guild</h1>
-                <p>
-                    Welcome Adventurer, This website is a page where you can find quests, <br>
-                    tasks that are avalable near you. <br>
-                </p>
-                <a href="/register" class="hero-btn"> Sign up to know more </a>
-            </div>
-        </section>
-        <section class ="contributor-header">
-            <h1>
-                Contributor
-            </h1>
-            <p> This work is possible thanks to</p>
-        <div class = "row">
-            <div class ="contributor">
-                <img src="../static/images/nguyen.jpg">
-                <div>
-                    <p>
-                        Nguyen Duc Manh
-                    </p>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Adventurer Guild!</title>
+    <link rel="stylesheet" href="../static/css/welcome.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- boxicons link -->
+    <link rel="stylesheet"href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
 
-                </div>
-            </div>
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
+    <!-- remix icon link -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
 
+    <!-- google font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
 
-                </div>
-            </div>
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
+<body>
+    <!-- header -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <img src="../static/images/logo-name.png">
+        </a>
+        <div class="header-home">
+            <a href="/">HOME</a>
+        </div>
+        <div class="container-header">
+            <a href="#">CONTACT US</a>
+            <a href="#">MEMBERSHIP</a>
+            <a href="#">EVENT</a>
+        </div>
 
+        <div class="right-content">
+            <li>
+                <a href="/register">
+                    <span class="nav-item">Sign In</span>
+                </a>
+            </li>
+        </div>
+    </header>
 
-                </div>
-                </div>
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
+    <!-- content for adventurer -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1> Welcome Adventurer</h1>
+            <p>This website is a page where you can find quests, tasks that are avalable near you and make money, increase your rank in our Guild</p>
 
-
-                </div>
+            <div class="main-hero">
+                <a href="/login" class="btn">Let's Get Started</a>
             </div>
         </div>
-        <div class = "row">
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
 
-
-                </div>
-            </div>
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
-
-
-                </div>
-            </div>
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
-
-
-                </div>
-                </div>
-            <div class ="contributor">
-                <img src="../static/images/webicon.png">
-                <div>
-                    <p>
-                        Insert your name here
-                    </p>
-
-
-                </div>
-            </div>
+        <div class="hero-img">
+            <img src="../static/images/map.png">
         </div>
-        </section>
-
-    </body>
+    </section>
+</body>
 </html>

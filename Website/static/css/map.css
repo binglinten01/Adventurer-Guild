@@ -1,0 +1,50 @@
+.map-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full viewport height */
+}
+
+.map {
+    width: 50%; 
+    height: 85%; 
+    margin-left: 5%;
+    border-radius: 60px; /* Changed to 50% for a perfect circle */
+    border: 2px solid black;
+}
+
+.button {
+    position: absolute; /* Position the button absolutely */
+    bottom: 20px; /* Distance from the bottom */
+    right: 20px; /* Distance from the right */
+    padding: 10px 25px; /* Padding for the button */
+    background-color: #007BFF; /* Button color */
+    color: white; /* Text color */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 16px; /* Font size */
+}
+
+.button2 {
+    position: absolute; /* Position the button absolutely */
+    bottom: 70px; /* Distance from the bottom (adjust as needed) */
+    right: 20px; /* Same distance from the right as button */
+    padding: 10px 20px; /* Padding for the button */
+    background-color: #28a745; /* Different button color (green) */
+    color: white; /* Text color */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 16px; /* Font size */
+}
+
+.button:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+}
+
+.button2:hover {
+    background-color: #218838; /* Darker shade on hover */
+}
+
+#map { height: 180px; }

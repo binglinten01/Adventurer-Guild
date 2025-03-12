@@ -1,29 +1,35 @@
 from Website import app, bcrypt, serializer
-from flask import render_template, redirect, url_for, flash, request, Response
+from flask import render_template, redirect, url_for, flash, request
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from .database.database_creater import session, User, LoginForm, RegisterForm, ResetPasswordForm, ForgotPasswordForm
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest
+from itsdangerous import URLSafeTimedSerializer
 import os
 from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
-from datetime import datetime
-from Website import socketio
-from Website.database.database_creater import ChatMessage
-from Website.iot import IoTManager, iot_manager
-from flask import jsonify
+
+load_dotenv()  # Ensure this is called to load environment variables
+
+app.config["MAIL_SERVER"] = "smtp.gmail.com"
+app.config["MAIL_PORT"] = 587
+app.config["MAIL_USE_TLS"] = True
+app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")  # Load from environment
+app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
+app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_DEFAULT_SENDER", "default@example.com")
 
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login_page'
 mail = Mail(app)
 
-@app.after_request
-def set_scp_header(response: Response):
-    csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
-    response.headers["Content-Security-Policy"] = csp
-    response.headers["X-Frame-Options"] = "DENY"
-    return response
+# # CSP (CONTENT SECURITY POLICY)
+# @app.after_request
+# def set_scp_header(response: Response):
+#     csp = ("default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://unpkg.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' data:")
+#     response.headers["Content-Security-Policy"] = csp
+#     response.headers["X-Frame-Options"] = "DENY"
+#     return response
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -36,7 +42,12 @@ def favicon():
 @app.route('/home')
 @login_required
 def home_page():
-    return render_template('base.html')
+    session = SessionQuest()  # Create a new session because if don't may cause error
+    try:
+        quests = session.query(Quest).all()  # Query all quests
+    finally:
+        session.close()  # Ensure the session is closed after use
+    return render_template('index.html', quests=quests)
 
 @app.route('/about')
 def about_page():
@@ -53,7 +64,8 @@ def decision_page():
 def welcome_page():
     if current_user.is_authenticated:
         return redirect(url_for('home_page'))
-    return render_template('welcome.html')
+    else:
+        return render_template('welcome.html')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login_page():
@@ -118,12 +130,11 @@ def register_page():
             flash("Email already exists", "error")
             return redirect(url_for('register_page'))
 
-        hashed_password = bcrypt.generate_password_hash(form.password.data)
-
+        hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
         new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
 
         session.add(new_user)
-        
+
         token = generate_token(new_user.email)
         verification_url = url_for('verify_the_email', token=token, _external=True)
         send_verification_email(new_user.email, verification_url)
@@ -141,7 +152,8 @@ def verify_the_email(token):
         if user:
             user.is_verified = True
             session.commit()
-            flash("Email verified successfully! You can now log in.", "success")
+            flash("Email verified successfully!", "success")
+            flash("You can now login.", "info")
             return redirect(url_for("login_page"))
 
     flash("Invalid or expired token!", "danger")
