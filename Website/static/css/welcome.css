@@ -15,7 +15,8 @@
 
 body {
     color: var(--text-color);
-    background: url(../images/background.png);
+    background: black;
+    background: linear-gradient(45deg, #2c2c2c, var(--bg-color));
 }
 
 header {
@@ -145,7 +146,7 @@ section{
     display: inline-block;
     padding: 13px 32px;
     background: var(--main-color);
-    background: radial-gradient(circle, var(--main-color), #775528);
+    background: linear-gradient(15deg, var(--main-color), #775528);
     border: 2px solid transparent;
     border-radius: 7px;
     color: var(--text-color);
@@ -159,4 +160,13 @@ section{
     font-weight: 1000;
     background: var(--text-color);
     color: #e09a3e;
+}
+
+
+
+@media screen and(max-width: 480px) {
+body {
+    color: var(--text-color);
+    background: wh;
+}
 }
