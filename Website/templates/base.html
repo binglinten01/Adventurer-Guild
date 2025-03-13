@@ -1,68 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        {% block title %}
+<html lang="en" dir = "ltr">
+    <head>
+        <meta charset ="UTF-8">
+        <title>
+            {% block title %}
 
-        {% endblock%}
-    </title>
-    <link rel="stylesheet" href="../static/css/index.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <!-- using web icons -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
-    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
-</head>
+            {% endblock%}
+        </title>
+        <link rel="stylesheet" href="/static/css/style.css">
+        <!-- using web icons -->
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
+        <!-- using web icons -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    </head>
+    <body>
+      <!-- head bar-->
+         <nav class= "top-navbar">
+          <ul class="nav-list top-nav">
 
-<body>
-    <!-- nav bar -->
-    <header>
-        <div class="content-fit">
-            <div class="nav-links">
-                <ul>
-                    <li>
-                        <a href="/quest_giver" class="link-quest">▼ Questgiver</a>
-                        <ul class="dropdown"><li><a href="/home" class="link-quest">Adventurer</a></li></ul>
-                        <li><a href="/get_quests" class="link-quest">View Quest</a></li></ul>
+            <ul class = "nav-item">
+              <a href="#" class="nav-link-for-bell">
+                <span class="material-symbols-rounded">notifications</span>
+              </a>
+            </ul>
 
-                    </li>
-                </ul>
-                <ul>
-                    <li><a href="/" class="home-page">Home Page</a></li>
-                </ul>
-            </div>
-            <nav class="nav-links">
-                <ul>
-                    <li><a href="" class="middle-icon">Status</a></li>
-                    <li><a href="" class="middle-icon">Tavern</a></li>
-                    <li><a href="" class="middle-icon">Settings</a></li>
-                </ul>
-            </nav>
-            <div class="header-buttons" style="margin-right: 20px;">
-                <li class="icon-button">
+            <li class = "nav-item">
+              <a href="#" class="nav-link">
+                <img src="../static/images/user-default-icon.svg" alt="Profile picture" class="user-icon">
+              </a>
+            </li>
+
+            <li class = "nav-item">
+              <a href="/logout" class="nav-link">
+                <img src="../static/images/user-default-icon.svg" alt="Profile picture" class="user-icon">
+              </a>
+            </li>
+         </nav>
+
+      <!-- side bar of page -->
+          <aside class="sidebar">
+              <!-- logo -->
+              <header class="sidebar-header">
+                <a href="/" class="nav-link"> <!-- Link to the homepage -->
+                  <img src="{{ url_for('static', filename='/images/webicon.png') }}" alt="Your Image" class="header-logo">
+                  <span class="nav-label">Adventurer Guild</span>
+                </a>
+              </header>
+
+              <nav class="sidebar-nav">
+                <!-- Stats, Message, Home -->
+                <ul class="nav-list primary-nav">
+                  <!-- Home -->
+                  <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">notifications</span>
+                      <span class="material-symbols-rounded">home</span>
+                      <span class="nav-label">Home</span>
                     </a>
+                  </li>
 
-                </li>
-                <li class="icon-button">
+                  <!-- Tavern -->
+                  <li class="nav-item">
+                    <a href="/chat" class="nav-link">
+                      <span class="material-symbols-rounded">sports_bar</span>
+                      <span class="nav-label">Tavern</span>
+                    </a>
+                  </li>
+
+                  <!-- Stats -->
+                  <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <span class="material-symbols-rounded">account_circle</span>
+                      <span class="material-symbols-rounded">favorite</span>
+                      <span class="nav-label">Stats</span>
                     </a>
-                </li>
+                  </li>
 
-            </div>
-        </div>
-    </header>
+                  <!-- Questgiver -->
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <span class="material-symbols-rounded">crown</span>
+                      <span class="nav-label">Questgiver</span>
+                    </a>
+                  </li>
 
-            <!-- content of a page -->
-    <div class="content">
-            {% block content %}
-            {% endblock %}
+                  <!-- Setting -->
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <span class="material-symbols-rounded">settings</span>
+                      <span class="nav-label">Settings</span>
+                    </a>
+                  </li>
+
+                </ul>
+              </nav>
+            </aside>
+
+      <!-- Bottom information about us -->
+      <nav class="contact-us-bottom-bar">
+
+        <li class = "contact-item">
+          <a href="#" class="contact-link">
+            <i class='bx bxl-facebook-circle'></i>
+          </a>
+        </li>
+
+        <li class = "contact-item">
+          <a href="#" class="contact-link">
+            <i class='bx bxl-linkedin-square' ></i>
+          </a>
+        </li>
+
+        <li class = "contact-item">
+          <a href="#" class="contact-link">
+            <i class='bx bx-envelope' ></i>
+          </a>
+        </li>
+
+      </nav>
+
+      <!-- content of a page -->
+      <div class="content">
+        {% block content %}
+        {% endblock %}
     </div>
 <!-- Add this at the end of the body in base.html, replace the existing floating chat window -->
 <div class="floating-chat-icon" id="floatingChatIcon">
@@ -101,7 +161,7 @@
       const chatWindowMessages = document.getElementById('chatWindowMessages');
       const chatWindowInput = document.getElementById('chatWindowInput');
       const chatWindowSendBtn = document.getElementById('chatWindowSendBtn');
-
+      
       // Toggle chat window
       floatingChatIcon.addEventListener('click', function() {
           floatingChatWindow.style.display = floatingChatWindow.style.display === 'flex' ? 'none' : 'flex';
@@ -109,26 +169,26 @@
               chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
           }
       });
-
+      
       chatWindowClose.addEventListener('click', function() {
           floatingChatWindow.style.display = 'none';
       });
-
+      
       // If the user is logged in, set up the chat functionality
       {% if current_user.is_authenticated %}
       const socket = io();
       const currentUsername = "{{ current_user.username }}";
-
+      
       chatWindowSendBtn.addEventListener('click', function() {
           sendMessage();
       });
-
+      
       chatWindowInput.addEventListener('keypress', function(e) {
           if (e.key === 'Enter') {
               sendMessage();
           }
       });
-
+      
       function sendMessage() {
           const message = chatWindowInput.value.trim();
           if (message) {
@@ -139,31 +199,31 @@
               chatWindowInput.value = '';
           }
       }
-
+      
       socket.on('receive_message', function(data) {
           const messageElement = document.createElement('div');
           messageElement.className = data.username === currentUsername ? 'message my-message' : 'message other-message';
-
+          
           const usernameSpan = document.createElement('span');
           usernameSpan.className = 'username';
           usernameSpan.textContent = data.username;
-
+          
           const messageContent = document.createElement('p');
           messageContent.textContent = data.message;
-
+          
           const timestamp = document.createElement('span');
           timestamp.className = 'timestamp';
           timestamp.textContent = data.timestamp;
-
+          
           messageElement.appendChild(usernameSpan);
           messageElement.appendChild(messageContent);
           messageElement.appendChild(timestamp);
-
+          
           chatWindowMessages.appendChild(messageElement);
           chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
       });
       {% endif %}
-  });
+  });   
  </script>
 </body>
 </html>
