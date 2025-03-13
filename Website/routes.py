@@ -105,8 +105,8 @@ def reset_password(token):
     form = ResetPasswordForm()
     if form.validate_on_submit():
         user = session.query(User).filter_by(email=email).first()
-        if user and bcrypt.check_password_hash(user.password, form.old_password.data):
-            user.password = bcrypt.generate_password_hash(form.new_password.data).decode('utf-8')
+        if user:
+            user.password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
             session.commit()
             flash("Your password has been reset successfully!", "success")
             return redirect(url_for("login_page"))
