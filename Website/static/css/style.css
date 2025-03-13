@@ -8,12 +8,12 @@
     font-family: "Poppins", sans-serif;
 }
 
-body{
+body {
     min-height: 100vh;
     background-color: #F5F4F5;
 }
 
-.sidebar{
+.sidebar {
     width: 230px; /*how wide the sidebar be*/
     position: fixed;
     margin: 30px; /* move the sidebar around the web*/
@@ -21,34 +21,34 @@ body{
     background: #000000;
     height: calc(90vh - 30px); /*fix the height of the side bar by changing 93vh*/
 }
-.sidebar-header{
+
+.sidebar-header {
     display: flex;
     padding: 25px 20px;
     align-items: center;
     justify-content: space-between;
 }
 
-.sidebar-header .header-logo{
-    width: 55px; /*width of the logo*/
-    height: 55px; /*height of the logo*/
+.sidebar-header .header-logo {
+    width: 50px; /* Adjust the width of the logo */
+    height: 50px; /* Adjust the height of the logo */
     display: block;
     object-fit: contain;
     border-radius: 50%;
 }
 
-.sidebar-nav .nav-list{
+.sidebar-nav .nav-list {
     list-style: none;
     display: flex;
-    gap:4px;
+    gap: 4px;
     padding: 0 15px;
     flex-direction: column;
     transform: translateY(15px);
 }
 
 /**/
-/*This is for categories*/
-.sidebar-nav .nav-link{
-    color:#7D8087;
+.sidebar-nav .nav-link {
+    color: #7D8087;
     font-size: 14px;
     font-weight: 450;
     display: flex;
@@ -61,20 +61,19 @@ body{
 }
 
 /*This is for header logo*/
-.sidebar-header .nav-link{
-    color:#1B1C1F;
+.sidebar-header .nav-link {
+    color: #1B1C1F;
     font-size: 15px;
     display: flex;
     font-weight: bold;
     gap: 12px;
     align-items: center;
     padding: 12px 15px;
-    /**/
     text-decoration: none;
 }
 
-.sidebar-nav .nav-link:hover{
-    color:#151A2D;
+.sidebar-nav .nav-link:hover {
+    color: #151A2D;
     font-weight: bold;
     background: #EFEEEE;
 }
@@ -82,7 +81,7 @@ body{
 /*-----------------------*/
 /* Head Bar Styles */
 .top-navbar {
-    width: 250; /* Full width */
+    width: 250px; /* Full width */
     background: #FCFCFD; /* Same background as sidebar */
     padding: 15px 20px; /* Padding for the head bar */
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for depth */
@@ -116,7 +115,7 @@ body{
     transition: background 0.3s ease; /* Smooth background transition */
 }
 
-.nav-link-for-bell{
+.nav-link-for-bell {
     color: #7D8087; /* Text color */
     font-size: 20px; /* Font size */
     font-weight: 450; /* Font weight */
@@ -129,6 +128,11 @@ body{
     transition: background 0.3s ease; /* Smooth background transition */
 }
 
+.nav-link:hover {
+    font: weight 10px;
+    color: #151A2D;
+    background: #EFEEEE; /* Background color on hover */
+}
 .nav-link:hover {
     font-weight: bold;
     background: #EFEEEE; /* Background color on hover */
@@ -264,4 +268,13 @@ body{
     padding: 10px 15px;
     border-radius: 4px;
     cursor: pointer;
+}
+.logo {
+    display: inline-block; /* Ensure the logo link only takes up the space of the logo */
+}
+
+.logo img {
+    width: 50px; /* Set a specific width for the logo */
+    max-width: 100%; /* Ensure it doesn't exceed the container */
+    height: auto; /* Maintain aspect ratio */
 }

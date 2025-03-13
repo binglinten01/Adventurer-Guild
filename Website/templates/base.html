@@ -20,24 +20,21 @@
 
 <body>
     <!-- nav bar -->
-    <header>
+    <!-- <header>
         <div class="content-fit">
             <div class="nav-links">
                 <ul>
                     <li>
-                        <a href="/quest_giver" class="link-quest">▼ Questgiver</a>
-                        <ul class="dropdown"><li><a href="/home" class="link-quest">Adventurer</a></li></ul>
-                        <li><a href="/get_quests" class="link-quest">View Quest</a></li></ul>
-
+                        <a href="/" class="logo">
+                            <img src="../static/images/logo-name.png">
+                        </a>
                     </li>
-                </ul>
-                <ul>
-                    <li><a href="/" class="home-page">Home Page</a></li>
                 </ul>
             </div>
             <nav class="nav-links">
                 <ul>
-                    <li><a href="" class="middle-icon">Status</a></li>
+                    <li><a href="/quest_giver" class="link-quest">Questgiver</a></li>
+                    <li><a href="/get_quests" class="link-quest">View Quest</a></li>
                     <li><a href="" class="middle-icon">Tavern</a></li>
                     <li><a href="" class="middle-icon">Settings</a></li>
                 </ul>
@@ -57,6 +54,42 @@
 
             </div>
         </div>
+    </header> -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <img src="../static/images/logo-name.png">
+        </a>
+        <div class="header-home">
+            <a href="/" class="main-page">Quest On</a>
+            <div class="arrow"></div>
+        </div>
+        <div class="header-home">
+            <a href="#" class="other-page">Quest Up</a>
+        </div>
+        <div class="header-home">
+            <a href="#" class="other-page">TAVERN</a>
+        </div>
+        <div class="header-home">
+            <a href="#"class="other-page">EVENT</a>
+        </div>
+
+
+
+        <div class="right-content">
+            <li>
+                <a href="/register">
+                    <span class="nav-item">Sign In</span>
+                </a>
+            </li>
+        </div>
+
+            <!-- sidebar -->
+        <div class="place-holder-status">
+        </div>
+
+        <div class="quest-near-holder">
+        </div>
+
     </header>
 
             <!-- content of a page -->
@@ -165,5 +198,6 @@
       {% endif %}
   });
  </script>
+    <!-- content for adventurer -->
 </body>
 </html>
