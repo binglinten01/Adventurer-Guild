@@ -35,8 +35,7 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Login')
 
 class ResetPasswordForm(FlaskForm):
-    old_password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
-    new_password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
+    password = PasswordField(validators=[InputRequired(), Length(min=4, max=20)])
     submit = SubmitField('Reset Password')
 
 class ForgotPasswordForm(FlaskForm):
