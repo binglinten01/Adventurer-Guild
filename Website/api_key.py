@@ -1,0 +1,2 @@
+GOOGLE_CLIENT_ID = "762655346472-cnh11nr4eur2fcn4rdg8g9qt26vso76s.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET ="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"

@@ -60,25 +60,26 @@
             <img src="../static/images/logo-name.png">
         </a>
         <div class="header-home">
-            <a href="/" class="main-page">Quest On</a>
+            <a href="/home" class="main-page">Quest On</a>
             <div class="arrow"></div>
         </div>
         <div class="header-home">
             <a href="#" class="other-page">Quest Up</a>
         </div>
         <div class="header-home">
-            <a href="#" class="other-page">TAVERN</a>
+            <a href="#" class="other-page">Tavern</a>
         </div>
-        <div class="header-home">
-            <a href="#"class="other-page">EVENT</a>
-        </div>
-
-
 
         <div class="right-content">
             <li>
                 <a href="/register">
-                    <span class="nav-item">Sign In</span>
+                    <span class="nav-item">
+                        {% if user and user.profile_pic %}
+                            <img src="{{ user.profile_pic }}" alt="Profile Picture" class="profile-pic">
+                        {% elif user and user.username %}
+                            <span class="nav-item">{{ user.username }}</span>
+                        {% endif %}
+                    </span>
                 </a>
             </li>
         </div>
