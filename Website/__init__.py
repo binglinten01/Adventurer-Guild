@@ -12,11 +12,6 @@ from flask_login import UserMixin
 from flask_wtf.csrf import CSRFProtect
 from flask_socketio import SocketIO
 
-
-# Import Flask-Session with alias
-from flask_session import Session as FlaskSession
-import os
-
 app = Flask(__name__)
 
 # Configuration for the main database
@@ -36,24 +31,6 @@ app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")  # Load from environmen
 app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
 app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_DEFAULT_SENDER", "default@example.com")
 
-# Fix Flask session configuration
-app.config['SESSION_TYPE'] = 'filesystem'
-app.config['SESSION_PERMANENT'] = False
-app.config['SESSION_FILE_DIR'] = "./flask_session"
-app.config['SESSION_USE_SIGNER'] = True
-app.config['SESSION_KEY_PREFIX'] = 'oauth_'
-# Clear any existing session files before initializing
-import shutil
-if os.path.exists("./flask_session"):
-    try:
-        shutil.rmtree("./flask_session")
-        os.makedirs("./flask_session", exist_ok=True)
-    except:
-        pass
-
-FlaskSession(app)  # Initialize Flask-Session with the correct alias name
-
-# Enable CSRF protection
 csrf = CSRFProtect(app)
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
