@@ -1,5 +1,5 @@
-from Website import app, bcrypt
-from flask import render_template, redirect, url_for, flash, jsonify, request
+from Website import app, bcrypt, api_key
+from flask import render_template, redirect, url_for, flash, jsonify, request, session as flask_session
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest
 from itsdangerous import URLSafeTimedSerializer
@@ -14,6 +14,24 @@ from Website.database.database_creater import ChatMessage
 from Website.iot import IoTManager, iot_manager
 from flask import jsonify
 import json
+from authlib.integrations.flask_client import OAuth
+from Website.api_key import GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+
+load_dotenv()  # Ensure this is called to load environment variables
+
+
+# Oath
+oauth = OAuth(app)
+
+google = oauth.register(
+    name='google',
+    client_id=GOOGLE_CLIENT_ID,
+    client_secret=GOOGLE_CLIENT_SECRET,
+    access_token_url='https://oauth2.googleapis.com/token',
+    authorize_url='https://accounts.google.com/o/oauth2/auth',
+    server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
+    client_kwargs={'scope': 'openid email profile'}
+)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -153,6 +171,57 @@ def verify_the_email(token):
 def logout_page():
     logout_user()
     return redirect(url_for('login_page'))
+
+# Google login route
+@app.route('/login/google')
+def google_login():
+    try:
+        redirect_uri = url_for('authorize_google', _external=True)
+        return google.authorize_redirect(redirect_uri)
+    except Exception as e:
+        app.logger.error(f"Error during login: {str(e)}")
+        return "Error during login", 500
+
+# Google authorization callback
+@app.route('/authorize/google')
+def authorize_google():
+    try:
+        # Get OAuth token
+        token = google.authorize_access_token()
+
+        # Fetch user info from Google's API
+        userinfo_endpoint = google.server_metadata.get("userinfo_endpoint", "https://www.googleapis.com/oauth2/v1/userinfo")
+        resp = google.get(userinfo_endpoint)
+        user_info = resp.json()
+
+        # Extract user details
+        username = user_info.get("name")
+        email = user_info.get("email")
+        profile_pic = user_info.get("picture")
+
+        # Find user in the database
+        user = session.query(User).filter_by(email=email).first()
+        if not user:
+            flash("User not found, please register first.", "error")
+            return redirect(url_for('login_page'))
+
+        # Log the user in
+        login_user(user)
+
+        # Store user session
+        flask_session['user_info'] = {
+            "username": username,
+            "email": email,
+            "profile_pic": profile_pic
+        }
+        flask_session['oauth_token'] = token
+
+        return redirect(url_for('home_page'))
+
+    except Exception as e:
+        app.logger.error(f"Error during authorization: {str(e)}")
+        return "Error during authorization", 500
+
 
 @app.route('/quest_giver', methods=['GET', 'POST'])
 @login_required

@@ -20,6 +20,7 @@ body {
 }
 
 header {
+    border-top: 2px solid var(--main-color);
     position: fixed;
     width: 100%;
     top: 0;
@@ -39,24 +40,47 @@ header {
 }
 
 .logo img {
-    width: 150px; /* Set a specific width for the logo */
+    width: 170px; /* Set a specific width for the logo */
     max-width: 100%; /* Ensure it doesn't exceed the container */
 }
 
 .header-home {
+    position: relative;
+    display: inline-block;
     margin-left: 90px; /* Space between logo and HOME link */
     font-size: 24px;
     font-weight: 450;
 }
 .header-home a {
+    position: relative; /* Ensure the pseudo-element is positioned relative to the link */
     color: var(--text-color);
     font-size: var(--p-font);
     transition: all 0.2s ease;
+    background: linear-gradient(135deg, #c88e09, #ffba43, #fb9c4ede, #e7b286); /* Add a multi-color gradient background */
+    background-size: 400% 400%; /* Increase the background size for animation */
+    animation: gradientAnimation 10s ease infinite; /* Add animation for a cooler effect */
+    padding: 10px 20px; /* Increase padding to make the background bigger */
+    border-radius: 5px; /* Optional: Add border-radius for rounded corners */
 }
 
-.header-home a:hover {
-    color: #e09a3e; /* Change color on hover */
-    font-weight: 540;
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.arrow {
+    position: absolute;
+    top: -42px; /* Position it above the HOME link */
+    left: 50%; /* Center it horizontally */
+    margin-left: -13px; /* Adjust to center the arrow */
+    width: 0;
+    height: 0;
+    border-left: 13px solid transparent; /* Left side of the triangle */
+    border-right: 13px solid transparent; /* Right side of the triangle */
+    border-top: 13px solid transparent; /* Make the top transparent */
+    border-bottom: none; /* Ensure the inside is transparent */
+    border-top-color: var(--main-color); /* Set the border color */
 }
 
 .container-header {
@@ -68,7 +92,7 @@ header {
 }
 
 .container-header a {
-    margin: 0 30px; /* Add some space between the links */
+    margin: 0 40px; /* Add some space between the links */
     color: var(--text-color);
     font-size: var(--p-font);
 }
@@ -96,7 +120,7 @@ header {
 }
 
 .right-content a:hover {
-    background:#cea670;
+    background: linear-gradient(7deg, #9e5d09, var(--main-color));
     color: var(--text-color);
 }
 
@@ -145,7 +169,7 @@ section{
     display: inline-block;
     padding: 13px 32px;
     background: var(--main-color);
-    background: linear-gradient(15deg, var(--main-color), #96611d);
+    background: linear-gradient(15deg, var(--main-color), #775528);
     border: 3px solid transparent;
     border-radius: 7px;
     color: var(--text-color);
@@ -159,6 +183,32 @@ section{
     font-weight: 1000;
     background: var(--text-color);
     color: #e09a3e;
+    transition: 0.5s ease;
+}
+.btn:focus {
+    color: red;
+    transition: 1s ease;
+}
+.btn:focus::after {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    animation: delay 0.6s forwards;
+}
+
+@keyframes delay {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
 }
 
 

@@ -60,7 +60,11 @@
     <div class="chat-main">
         <div class="chat-header">
             <div class="chat-avatar">
-                <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Avatar">
+                {% if current_user.profile_pic %}
+                    <img src="{{ current_user.profile_pic }}" alt="Avatar">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Avatar">
+                {% endif %}
             </div>
             <h2>Adventurer Guild Tavern</h2>
             
