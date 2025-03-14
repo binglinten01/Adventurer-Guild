@@ -50,6 +50,11 @@ class ChatMessage(Base):
     message = Column(String(length=500), nullable=False)
     timestamp = Column(String(length=50), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
+    edited = Column(Boolean, default=False)
+
+# Add this line after Base.metadata.create_all(engine)
+# Uncomment this line to drop and recreate all tables (WARNING: DELETES ALL DATA)
+# Base.metadata.drop_all(engine)
 
 Base.metadata.create_all(engine)
 
