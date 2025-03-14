@@ -258,7 +258,7 @@ def handle_typing(data):
     username = data['username']
     socketio.emit('user_typing', {
         'username': username
-    }, broadcast=True, include_self=False)  # Changed to include_self=False
+    }, to=None)  # Changed from broadcast=True to to=None
 
 # Fix for the stop typing event handler
 @socketio.on('stop_typing')
