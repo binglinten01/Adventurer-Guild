@@ -800,11 +800,13 @@
         overflow-x: auto;
         overflow-y: hidden;
         padding
+    }
+}
 
 /* Read Receipts Styling */
 .message-status {
     display: flex;
-    align-items: center;
+    align-items: centerd;
     justify-content: flex-end;
     margin-top: 4px;
     font-size: 11px;
