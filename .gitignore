@@ -2,3 +2,6 @@
 __pycache__
 *.pyc
 .venv
+
+# Add Flask session files to gitignore
+flask_session/

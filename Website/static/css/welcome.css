@@ -212,10 +212,20 @@ section{
 }
 
 
+@media (max-width: 1400px) {
+    header {
+        padding: 20px 5%;
+    }
+    .header-home {
+        font-size: 18px;
+        margin-left: 70px;
+    }
+    logo{
+        width: 140px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 18px;
+    }
+}
 
-@media screen and(max-width: 480px) {
-body {
-    color: var(--text-color);
-    background: wh;
-}
-}
