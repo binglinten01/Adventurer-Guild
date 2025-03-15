@@ -186,6 +186,7 @@ body {
     background: rgba(227, 227, 227, 0.796)
 }
 
+/* Floating chat styles removed */
 .floating-chat-icon {
     position: fixed;
     bottom: 20px;
