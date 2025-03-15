@@ -67,7 +67,7 @@
             <a href="#" class="other-page">Quest Up</a>
         </div>
         <div class="header-home">
-            <a href="#" class="other-page">Tavern</a>
+            <a href="/chat" class="other-page">Tavern</a>
         </div>
 
         <div class="right-content">
@@ -84,12 +84,14 @@
             </li>
         </div>
 
-            <!-- sidebar -->
+        <!-- sidebar - only show on specific pages -->
+        {% if request.path != '/chat' %}
         <div class="place-holder-status">
         </div>
 
         <div class="quest-near-holder">
         </div>
+        {% endif %}
 
     </header>
 
@@ -98,107 +100,6 @@
             {% block content %}
             {% endblock %}
     </div>
-<!-- Add this at the end of the body in base.html, replace the existing floating chat window -->
-<div class="floating-chat-icon" id="floatingChatIcon">
-  <span class="material-symbols-rounded">chat</span>
-</div>
 
-<div class="floating-chat-window" id="floatingChatWindow">
-  <div class="chat-window-header">
-      <h3>Chat</h3>
-      <span class="chat-window-close" id="chatWindowClose">&times;</span>
-  </div>
-  <div class="chat-window-messages" id="chatWindowMessages">
-      <!-- Messages will be loaded here -->
-      {% if messages %}
-        {% for message in messages %}
-        <div class="message {% if current_user.username == message.username %}my-message{% else %}other-message{% endif %}">
-            <span class="username">{{ message.username }}</span>
-            <p>{{ message.message }}</p>
-            <span class="timestamp">{{ message.timestamp }}</span>
-        </div>
-        {% endfor %}
-      {% endif %}
-  </div>
-  <div class="chat-window-input">
-      <input type="text" id="chatWindowInput" placeholder="Type your message...">
-      <button id="chatWindowSendBtn">Send</button>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-      const floatingChatIcon = document.getElementById('floatingChatIcon');
-      const floatingChatWindow = document.getElementById('floatingChatWindow');
-      const chatWindowClose = document.getElementById('chatWindowClose');
-      const chatWindowMessages = document.getElementById('chatWindowMessages');
-      const chatWindowInput = document.getElementById('chatWindowInput');
-      const chatWindowSendBtn = document.getElementById('chatWindowSendBtn');
-
-      // Toggle chat window
-      floatingChatIcon.addEventListener('click', function() {
-          floatingChatWindow.style.display = floatingChatWindow.style.display === 'flex' ? 'none' : 'flex';
-          if (floatingChatWindow.style.display === 'flex') {
-              chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
-          }
-      });
-
-      chatWindowClose.addEventListener('click', function() {
-          floatingChatWindow.style.display = 'none';
-      });
-
-      // If the user is logged in, set up the chat functionality
-      {% if current_user.is_authenticated %}
-      const socket = io();
-      const currentUsername = "{{ current_user.username }}";
-
-      chatWindowSendBtn.addEventListener('click', function() {
-          sendMessage();
-      });
-
-      chatWindowInput.addEventListener('keypress', function(e) {
-          if (e.key === 'Enter') {
-              sendMessage();
-          }
-      });
-
-      function sendMessage() {
-          const message = chatWindowInput.value.trim();
-          if (message) {
-              socket.emit('send_message', {
-                  username: currentUsername,
-                  message: message
-              });
-              chatWindowInput.value = '';
-          }
-      }
-
-      socket.on('receive_message', function(data) {
-          const messageElement = document.createElement('div');
-          messageElement.className = data.username === currentUsername ? 'message my-message' : 'message other-message';
-
-          const usernameSpan = document.createElement('span');
-          usernameSpan.className = 'username';
-          usernameSpan.textContent = data.username;
-
-          const messageContent = document.createElement('p');
-          messageContent.textContent = data.message;
-
-          const timestamp = document.createElement('span');
-          timestamp.className = 'timestamp';
-          timestamp.textContent = data.timestamp;
-
-          messageElement.appendChild(usernameSpan);
-          messageElement.appendChild(messageContent);
-          messageElement.appendChild(timestamp);
-
-          chatWindowMessages.appendChild(messageElement);
-          chatWindowMessages.scrollTop = chatWindowMessages.scrollHeight;
-      });
-      {% endif %}
-  });
- </script>
-    <!-- content for adventurer -->
 </body>
 </html>
