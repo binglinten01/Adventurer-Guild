@@ -67,11 +67,7 @@
             <a href="#" class="other-page">Quest Up</a>
         </div>
         <div class="header-home">
-<<<<<<< HEAD
-            <a href="/chat" class="other-page">Tavern</a>
-=======
             <a href="#" class="other-page">Tavern</a>
->>>>>>> e5832e2e28473d7ea372f7d6980dff1104ac3b88
         </div>
 
         <div class="right-content">
@@ -88,21 +84,12 @@
             </li>
         </div>
 
-<<<<<<< HEAD
-        <!-- sidebar - only show on specific pages -->
-        {% if request.path != '/chat' %}
-=======
             <!-- sidebar -->
->>>>>>> e5832e2e28473d7ea372f7d6980dff1104ac3b88
         <div class="place-holder-status">
         </div>
 
         <div class="quest-near-holder">
         </div>
-<<<<<<< HEAD
-        {% endif %}
-=======
->>>>>>> e5832e2e28473d7ea372f7d6980dff1104ac3b88
 
     </header>
 
@@ -111,9 +98,11 @@
             {% block content %}
             {% endblock %}
     </div>
+<!-- Add this at the end of the body in base.html, replace the existing floating chat window -->
+<div class="floating-chat-icon" id="floatingChatIcon">
+  <span class="material-symbols-rounded">chat</span>
+</div>
 
-<<<<<<< HEAD
-=======
 <div class="floating-chat-window" id="floatingChatWindow">
   <div class="chat-window-header">
       <h3>Chat</h3>
@@ -211,6 +200,5 @@
   });
  </script>
     <!-- content for adventurer -->
->>>>>>> e5832e2e28473d7ea372f7d6980dff1104ac3b88
 </body>
 </html>
