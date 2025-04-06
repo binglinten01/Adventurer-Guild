@@ -212,7 +212,7 @@ section{
 }
 
 
-@media (max-width: 1400px) {
+@media (max-width: 1500px) {
     header {
         padding: 20px 5%;
     }
@@ -227,5 +227,70 @@ section{
     .container-header {
         font-size: 18px;
     }
+    .container-header a {
+        margin: 0 20px;
+    }
+    .right-content a {
+        padding: 8px 20px;
+        font-size: 18px;
+    }
+    .hero-text h1 {
+        font-size: 50px;
+    }
+    .hero-text h5 {
+        font-size: 18px;
+    }
+    .hero-text p {
+        font-size: 18px;
+    }
+    .btn {
+        font-size: 20px;
+        padding: 10px 25px;
+    }
+    .btn:hover {
+        font-size: 22px;
+    }
 }
+
+@media (max-width: 1200px) {
+    header {
+        padding: 20px 3%;
+    }
+    .header-home {
+        font-size: 16px;
+        margin-left: 50px;
+    }
+    logo{
+        width: 120px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 16px;
+    }
+    .container-header a {
+        margin: 0 15px;
+    }
+    .right-content a {
+        padding: 7px 18px;
+        font-size: 16px;
+    }
+    .hero-text h1 {
+        font-size: 40px;
+    }
+    .hero-text h5 {
+        font-size: 16px;
+    }
+    .hero-text p {
+        font-size: 16px;
+    }
+    .btn {
+        font-size: 18px;
+        padding: 8px 20px;
+    }
+    .btn:hover {
+        font-size: 20px;
+    }
+}
+
+
 

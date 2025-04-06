@@ -17,7 +17,7 @@
                     var Map_layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                         maxZoom: 19,
                         attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                    }).addTo(map);
+                    }).addTo(map);  
 
                     // Google Street view (HTTPS URL)
                     var googleStreets = L.tileLayer('https://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}', {
@@ -48,9 +48,9 @@
                     if (!navigator.geolocation) {
                         console.log("Your browser doesn't support location feature!")
                     } else {
-                        // Attempt to get the user's location
-                        navigator.geolocation.getCurrentPosition(getPosition, handleError, {
-                        });
+                        setInterval(() => {
+                            navigator.geolocation.getCurrentPosition(getPosition, handleError);
+                        }, 1000); // Update every 1 seconds
                     }
 
                     //location will be Wrong if your wifi is bad try to reset wifi to see your exact place again

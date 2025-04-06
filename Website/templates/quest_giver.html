@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'questgiver_base.html' %}
 
 {% block title %}
     Quest Giver
@@ -7,7 +7,7 @@
     <div class="main-content">
         <main class="container">        
             <div class="map-placeholder">
-                <div id="map" style="height: 700px;"></div> <!-- Set height for map -->
+                <div id="map" style="height: 470px;"></div> <!-- Set height for map -->
                 <script>
                     // Map and key
                     const key = 'oNadPeTD0zNYEj6uEZwO';
@@ -117,7 +117,7 @@
 
 
     <!--  -->
-    <<div class="container">
+    <<div class="task-form">
         <form method="POST">
             {{ form.hidden_tag() }}
             <div>
@@ -137,17 +137,6 @@
             </div>
             <button type="submit" class="btn">Submit Quest</button>
         </form>
-    </div>
-
-    <footer>
-        <div class="footer-buttons">
-            <button class="icon-button">📘</button>
-            <button class="icon-button">🔗</button>
-            <button class="icon-button">✉️</button>
-        </div>
-    </footer>
-    <div class="button-container">
-        <a href="" class="button">Add quest</a>
     </div>
 {% endblock %}
 
