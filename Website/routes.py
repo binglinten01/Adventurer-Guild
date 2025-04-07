@@ -60,9 +60,19 @@ def home_page():
     session = SessionQuest()  # Create a new session because if don't may cause error
     try:
         quests = session.query(Quest).all()  # Query all quests
+        quest_data = [{
+            'latitude': quest.latitude,
+            'longitude': quest.longitude,
+            'job_name': quest.job_name,
+            'description': quest.description,
+            'salary': quest.salary
+        } for quest in quests]
+        
+        # Convert list of quests to a JSON string
+        quest_json = json.dumps(quest_data)
     finally:
         session.close()  # Ensure the session is closed after use
-    return render_template('index.html', quests=quests)
+    return render_template('index.html', quests=quest_json)
 
 @app.route('/about')
 def about_page():
