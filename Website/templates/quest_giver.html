@@ -86,7 +86,7 @@
                     };
 
                     // Define Quest_Location marker
-                    var Quest_Location = L.marker([10.7683, 106.6758], {icon: Quest}).addTo(map);
+                    var Quest_Location = L.marker([10.7683, 106.6758], {icon: Quest})
                     
                     var overlayMaps = {
                         "<span style='color: red; font-size: 13px;'>Location</span>": my_location,
@@ -125,8 +125,6 @@
                     //search bar 
                     L.Control.geocoder().addTo(map);
 
-                    // Make sure Quest_Location marker is added (no need to remove)
-                    Quest_Location.addTo(map);
                 </script>
             </div>
         </main>
