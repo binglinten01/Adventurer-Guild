@@ -81,16 +81,16 @@
 
                     // Layers control setup
                     var baseMaps = {
-                        "<span style='color: green'>OSM</span>": Map_layer,
-                        "<span style='color: blue'>Google</span>": googleStreets
+                        "<span style='color: green; font-size: 16px;'>OSM</span>": Map_layer,
+                        "<span style='color: blue; font-size: 15px;'>Google</span>": googleStreets
                     };
 
                     // Define Quest_Location marker
                     var Quest_Location = L.marker([10.7683, 106.6758], {icon: Quest}).addTo(map);
                     
                     var overlayMaps = {
-                        "<span style='color: red'>My Location</span>": my_location,
-                        "<span style='color: red'>Quest</span>": Quest_Location
+                        "<span style='color: red; font-size: 13px;'>Location</span>": my_location,
+                        "<span style='color: red; font-size: 16px;'>Quest</span>": Quest_Location
                     };
 
                     // Add control layers after map initialization
@@ -156,4 +156,3 @@
         </form>
     </div>
 {% endblock %}
-
