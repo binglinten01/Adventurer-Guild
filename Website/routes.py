@@ -179,8 +179,16 @@ def verify_the_email(token):
 @app.route('/logout')
 @login_required
 def logout_page():
+    # Clear the session
+    flask_session.clear()
     logout_user()
-    return redirect(url_for('login_page'))
+    
+    # Redirect to login page with cache-control headers to prevent back button access
+    response = redirect(url_for('login_page'))
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 # Google login route
 @app.route('/login/google')

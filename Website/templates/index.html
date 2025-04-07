@@ -97,7 +97,7 @@
                             }).addTo(map);
                             
                             // Bind a popup with quest details
-                            questLocation.bindPopup("<b>" + quest.job_name + "</b><br><p>" + quest.description + "</p><br><b>Salary:</b> " + quest.salary);
+                            questLocation.bindPopup("<span style='color: red; font-size: 13px;'>Quest: </span><b>" + quest.job_name + "</b>" + "<br><span style='color: blue; font-size: 13px;'>Description: </span><b>" + quest.description + "<br></b><span style='color: green; font-size: 13px;'>Salary</span> " + quest.salary + "$");
                             
                             // Extend the bounds to include this marker's position
                             bounds.extend(questLocation.getLatLng());

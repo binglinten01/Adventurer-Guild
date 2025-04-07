@@ -36,14 +36,8 @@
 
         <div class="right-content">
             <li>
-                <a href="/register">
-                    <span class="nav-item">
-                        {% if user and user.profile_pic %}
-                            <img src="{{ user.profile_pic }}" alt="Profile Picture" class="profile-pic">
-                        {% elif user and user.username %}
-                            <span class="nav-item">{{ user.username }}</span>
-                        {% endif %}
-                    </span>
+                <a href="/logout">
+                    <span class="nav-item">Log Out</span>
                 </a>
             </li>
         </div>
