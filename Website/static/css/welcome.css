@@ -211,50 +211,86 @@ section{
     }
 }
 
-@media screen and (min-width: 481px) {
-    .menu-btn {
-        display: none;
+
+@media (max-width: 1500px) {
+    header {
+        padding: 20px 5%;
+    }
+    .header-home {
+        font-size: 18px;
+        margin-left: 70px;
+    }
+    logo{
+        width: 140px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 18px;
+    }
+    .container-header a {
+        margin: 0 20px;
+    }
+    .right-content a {
+        padding: 8px 20px;
+        font-size: 18px;
+    }
+    .hero-text h1 {
+        font-size: 50px;
+    }
+    .hero-text h5 {
+        font-size: 18px;
+    }
+    .hero-text p {
+        font-size: 18px;
+    }
+    .btn {
+        font-size: 20px;
+        padding: 10px 25px;
+    }
+    .btn:hover {
+        font-size: 22px;
     }
 }
 
-@media screen and (max-width: 480px) {
-    body {
-        color: var(--text-color);
-        background: linear-gradient(180deg, #343434, var(--bg-color));
+@media (max-width: 1200px) {
+    header {
+        padding: 20px 3%;
     }
-
-    .logo {
-        display: inline-block;
+    .header-home {
+        font-size: 16px;
+        margin-left: 50px;
     }
-
-    .logo img {
-        max-width: 90vw;
-        height: auto;
+    logo{
+        width: 120px;
+        margin-left: 0;
     }
-
-    .menu-btn {
-        font-size: 12px;
-        cursor: pointer;
-        background: none;
-        border: none;
-        display: block;
+    .container-header {
+        font-size: 16px;
     }
-
-    #sidebar {
-        position: fixed;
-        left: -250px;
-        width: 250px;
-        height: 100vh;
-        background: var(--bg-color);
-        color: var(--text-color);
-        transition: left 0.5s ease-in-out;
-        top: 0;
-        z-index: 1000;
-        padding: 20px;
+    .container-header a {
+        margin: 0 15px;
     }
-
-    #sidebar a {
-        display: block;
-        cursor: pointer;
+    .right-content a {
+        padding: 7px 18px;
+        font-size: 16px;
+    }
+    .hero-text h1 {
+        font-size: 40px;
+    }
+    .hero-text h5 {
+        font-size: 16px;
+    }
+    .hero-text p {
+        font-size: 16px;
+    }
+    .btn {
+        font-size: 18px;
+        padding: 8px 20px;
+    }
+    .btn:hover {
+        font-size: 20px;
     }
 }
+
+
+

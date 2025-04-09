@@ -1,86 +1,285 @@
-/* Custom Styles for Buttons & Input Fields */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f8f9fa;
-}
-
-.container {
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* Style the input fields */
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"] {
-    width: 100%;
-    padding: 10px;
-    margin: 5px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 16px;
-    transition: border 0.3s ease-in-out;
-}
-
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="email"]:focus,
-input[type="number"]:focus {
-    border-color: #007bff;
-    outline: none;
-}
-
-/* Style the submit button */
-.btn {
-    display: inline-block;
-    width: 100%;
-    padding: 10px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: background 0.3s ease-in-out;
-}
-
-.btn:hover {
-    background-color: #0056b3;
-}
-
-/* Flash Messages */
-.flash-messages {
-    list-style: none;
+* {
     padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: "Roboto", sans-serif;
 }
 
-.flash-messages li {
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 5px;
+:root {
+    --bg-color: #0c0c0c;
+    --text-color: #fff;
+    --main-color: #ae8957;
 }
 
-.flash-messages .success {
-    background-color: #28a745;
+body {
+    color: var(--text-color);
+    background: rgb(31, 30, 30);
+}
+
+header {
+    border-top: 3px solid var(--main-color);
+    border-bottom: #555 solid 1px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center; /* Align items vertically */
+    justify-content: space-between; /* Space between logo and right content */
+    transition: all .50s ease;
+    background: rgb(31, 30, 30);
+}
+
+
+
+.logo {
+    display: inline-block; /* Ensure the logo link only takes up the space of the logo */
+}
+
+.logo img {
+    width: 170px; /* Set a specific width for the logo */
+    max-width: 100%; /* Ensure it doesn't exceed the container */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.header-home {
+    position: relative;
+    display: inline-block;
+    margin-left: 90px; /* Space between logo and HOME link */
+    font-size: 20px;
+    font-weight: 450;
+}
+
+.header-home a {
+    position: relative; /* Ensure the pseudo-element is positioned relative to the link */
+    color: var(--text-color);
+    font-size: var(--p-font);
+    transition: all 0.2s ease;
+}
+
+.header-home .other-page:hover {
+    color: #e09a3e; /* Change color on hover */
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6); /* Add a bigger white shadow with linear gradient effect */
+}
+.main-page {
+    background: linear-gradient(135deg, #c88e09, #ffba43, #fb9c4ede, #e7b286); /* Add a multi-color gradient background */
+    background-size: 400% 400%; /* Increase the background size for animation */
+    animation: gradientAnimation 10s ease infinite; /* Add animation for a cooler effect */
+    padding: 10px 20px; /* Increase padding to make the background bigger */
+    border-radius: 5px; /* Optional: Add border-radius for rounded corners */
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.arrow {
+    position: absolute;
+    top: -44px; /* Position it above the HOME link */
+    left: 50%; /* Center it horizontally */
+    margin-left: -13px; /* Adjust to center the arrow */
+    width: 0;
+    height: 0;
+    border-left: 13px solid transparent; /* Left side of the triangle */
+    border-right: 13px solid transparent; /* Right side of the triangle */
+    border-top: 13px solid transparent; /* Make the top transparent */
+    border-bottom: none; /* Ensure the inside is transparent */
+    border-top-color: var(--main-color); /* Set the border color */
+}
+
+.container-header {
+    display: flex; /* Use flexbox for centering */
+    justify-content: center; /* Center the links */
+    flex-grow: 1; /* Allow the container to grow and take available space */
+    font-size: 24px;
+    font-weight: 450;
+}
+
+.container-header a {
+    margin: 0 40px; /* Add some space between the links */
+    color: var(--text-color);
+    font-size: var(--p-font);
+}
+
+.container-header a:hover {
+    color: #e09a3e; /* Change color on hover */
+}
+
+.right-content {
+    display: flex;
+    align-items: center; /* Align items vertically in the right content */
+    margin-left: 160px;
+}
+
+.right-content a {
+    display: inline-block;
+    padding: 9px 24px;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    border-radius: 20px;
+    font-size: 24px;
+    font-weight: 450;
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+.right-content a:hover {
+    background: linear-gradient(7deg, #9e5d09, var(--main-color));
+    color: var(--text-color);
+}
+
+section{
+    padding: 0 11%;
+}
+
+.hero{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 2rem;
+}
+
+.hero-img{
+    width: 100%;
+    height: auto;
+}
+
+.hero-text h1{
+    font-size: 60px;
+    font-weight: 1000;
+    margin: 15px 0;
+}
+
+.hero-text h5{
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.hero-text p{
+    width: 100%;
+    max-width: 620px;
+    font-size: var(--p-font);
+    font-weight: 400;
+    line-height: 32px;
+    color: var(--text-color);
+    margin-bottom: 30px;
+}
+
+.map-placeholder {
+    width: 1020px;
+    max-width: 1020px;
+    height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    color: #fff;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    /* CENTERING */
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#map {
+    width: 1020px;
+    flex-shrink: 0;
+    border-radius: 20px;
+}
+
+.place-holder-status {
+    width: 380px; /* Adjust the width as needed */
+    height: 300px; /* Match the height of the map */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    color: #555;
+    background-color: #343434; /* Same background color as .map-placeholder */
+    margin-top: 165px; /* Add some space at the top */
+    margin-right: 120px;
+    position: absolute; /* Position it absolutely */
+    right: 0; /* Align it to the right */
+    top: 0; /* Align it to the top */
+}
+
+.quest-near-holder {
+    width: 380px; /* Adjust the width as needed */
+    height: 375px; /* Match the height of the map */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    color: #555;
+    background-color: #343434; /* Same background color as .map-placeholder */
+    margin-right: 120px;
+    margin-top: 490px;
+    position: absolute; /* Position it absolutely */
+    right: 0; /* Align it to the right */
+    top: 0; /* Align it to the top */
+}
+
+.task-form {
+    width: 1020px;
+    margin: 630px auto 80px auto; /* Center it and give spacing below and above */
+    padding: 30px 40px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.task-form form div {
+    margin-bottom: 20px;
+
+}
+
+.task-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.task-form .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.task-form .form-control:focus {
+    outline: none;
+    border-color: #4285f4;
+    box-shadow: 0 0 3px rgba(66, 133, 244, 0.5);
+}
+
+.task-form .btn {
+    background-color: #4285f4;
     color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-.flash-messages .warning {
-    background-color: #ffc107;
-    color: black;
-}
-
-.flash-messages .danger {
-    background-color: #dc3545;
-    color: white;
-}
-
-.flash-messages .info {
-    background-color: #17a2b8;
-    color: white;
+.task-form .btn:hover {
+    background-color: #3367d6;
 }

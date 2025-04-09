@@ -60,9 +60,19 @@ def home_page():
     session = SessionQuest()  # Create a new session because if don't may cause error
     try:
         quests = session.query(Quest).all()  # Query all quests
+        quest_data = [{
+            'latitude': quest.latitude,
+            'longitude': quest.longitude,
+            'job_name': quest.job_name,
+            'description': quest.description,
+            'salary': quest.salary
+        } for quest in quests]
+        
+        # Convert list of quests to a JSON string
+        quest_json = json.dumps(quest_data)
     finally:
         session.close()  # Ensure the session is closed after use
-    return render_template('index.html', quests=quests)
+    return render_template('index.html', quests=quest_json)
 
 @app.route('/about')
 def about_page():
@@ -169,8 +179,16 @@ def verify_the_email(token):
 @app.route('/logout')
 @login_required
 def logout_page():
+    # Clear the session
+    flask_session.clear()
     logout_user()
-    return redirect(url_for('login_page'))
+    
+    # Redirect to login page with cache-control headers to prevent back button access
+    response = redirect(url_for('login_page'))
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 # Google login route
 @app.route('/login/google')
@@ -258,3 +276,129 @@ def get_quests():
     # Pass quest_json to the template
     return render_template('index.html', quests=quest_json)
 
+
+@app.route('/chat')
+@login_required
+def chat_page():
+    # Get all chat messages from the database
+    messages = session.query(ChatMessage).order_by(ChatMessage.created_at).all()
+    
+    # Get a list of users for the chat sidebar
+    users = session.query(User).filter(User.id != current_user.id).all()
+    
+    return render_template('chat.html', messages=messages, users=users)
+
+# Add this to the existing socketio event handler or create one if it doesn't exist
+@socketio.on('send_message')
+def handle_message(data):
+    username = data['username']
+    message_text = data['message']
+    timestamp = datetime.now().strftime('%H:%M')
+    
+    # Get the user ID
+    user = session.query(User).filter_by(username=username).first()
+    if user:
+        # Create a new chat message
+        new_message = ChatMessage(
+            user_id=user.id,
+            username=username,
+            message=message_text,
+            timestamp=timestamp
+        )
+        session.add(new_message)
+        session.commit()
+        
+        # Emit the message to all connected clients
+        data['timestamp'] = timestamp
+        socketio.emit('receive_message', data)
+
+@socketio.on('pin_message')
+def handle_pin_message(data):
+    username = data['username']
+    message_id = data['messageId']
+    
+    socketio.emit('message_pinned', {
+        'username': username,
+        'messageId': message_id
+    }, to=None)
+
+@socketio.on('thread_reply')
+def handle_thread_reply(data):
+    username = data['username']
+    message_id = data['messageId']
+    reply = data['reply']
+    
+    # Get current timestamp
+    now = datetime.now()
+    timestamp = now.strftime("%H:%M")
+    
+    socketio.emit('thread_reply_received', {
+        'username': username,
+        'messageId': message_id,
+        'reply': reply,
+        'timestamp': timestamp
+    }, to=None)
+
+# Fix for the typing event handler
+@socketio.on('typing')
+def handle_typing(data):
+    username = data['username']
+    socketio.emit('user_typing', {
+        'username': username
+    }, to=None)  # Changed from broadcast=True to to=None
+
+# Fix for the stop typing event handler
+@socketio.on('stop_typing')
+def handle_stop_typing(data):
+    username = data['username']
+    socketio.emit('user_stop_typing', {
+        'username': username
+    }, to=None)  # Changed to to=None instead of broadcast=True
+
+# Fix for the read receipt event handler
+@socketio.on('read_receipt')
+def handle_read_receipt(data):
+    username = data['username']
+    to_user = data['to']
+    message_id = data.get('messageId')
+    
+    socketio.emit('message_read', {
+        'username': username,
+        'to': to_user,
+        'messageId': message_id
+    }, to=None)  # Changed to to=None instead of broadcast=True
+
+# Fix for the message reaction event handler
+@socketio.on('message_reaction')
+def handle_message_reaction(data):
+    username = data['username']
+    message_id = data['messageId']
+    emoji = data['emoji']
+    
+    socketio.emit('message_reacted', {
+        'username': username,
+        'messageId': message_id,
+        'emoji': emoji
+    }, to=None)
+
+
+# Add this after the other socketio event handlers
+@socketio.on('edit_message')
+def handle_edit_message(data):
+    username = data['username']
+    message_id = data['messageId']
+    new_text = data['newText']
+    
+    # Update the message in the database
+    message = session.query(ChatMessage).filter_by(id=message_id).first()
+    if message and message.username == username:
+        message.message = new_text
+        message.edited = True
+        session.commit()
+    
+    # Broadcast the edited message to all clients
+    socketio.emit('message_edited', {
+        'username': username,
+        'messageId': message_id,
+        'newText': new_text
+    }, to=None)
