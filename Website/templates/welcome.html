@@ -21,6 +21,18 @@
 </head>
 
 <body>
+    <!-- header on mobile -->
+    <header>
+        <button class="menu-btn" onlcick=toggleSidebar()>☰</button>
+    </header>
+
+    <nav id='sidebar'>
+        <button class="close-btn" onclick=toggleSidebar()>✖</button>
+        <a href="/">HOME</a>
+        <a href="#">CONTACT US</a>
+        <a href="#">MEMBERSHIP</a>
+        <a href="#">EVENT</a>
+    </nav>
     <!-- header -->
     <header class="navbar">
         <a href="/" class="logo">
@@ -70,5 +82,6 @@
             <img src="../static/images/map.png">
         </div>
     </section>
+    <script src="../static/js/menu-open.js"></script>
 </body>
 </html>
