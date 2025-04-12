@@ -31,8 +31,13 @@
         <div class="chat-list">
             {% for user in users %}
             <div class="chat-item {% if loop.first %}active{% endif %}">
+                <!-- Update the avatar display in chat.html -->
                 <div class="chat-avatar">
-                    <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Avatar">
+                    {% if current_user.avatar %}
+                        <img src="{{ current_user.avatar }}" alt="Avatar">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Avatar">
+                    {% endif %}
                 </div>
                 <div class="chat-info">
                     <div class="chat-name">{{ user.username }}</div>
@@ -60,13 +65,20 @@
     <div class="chat-main">
         <div class="chat-header">
             <div class="chat-avatar">
-                {% if current_user.profile_pic %}
-                    <img src="{{ current_user.profile_pic }}" alt="Avatar">
+                {% if current_user.avatar %}
+                    <img src="{{ current_user.avatar }}" alt="Avatar">
                 {% else %}
                     <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Avatar">
                 {% endif %}
             </div>
             <h2>Adventurer Guild Tavern</h2>
+            
+            <!-- Add profile link -->
+            <div class="profile-link">
+                <a href="{{ url_for('profile') }}" title="View Profile">
+                    <span class="material-symbols-rounded">account_circle</span>
+                </a>
+            </div>
             
             <!-- Search container -->
             <div class="search-container">

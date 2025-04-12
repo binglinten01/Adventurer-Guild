@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Upload Avatar</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="moving-text">
+            <span>Welcome to the Adventurer Guild!.</span>
+        </div>
+        <div class="moving-text">
+            <span>Welcome to the Adventurer Guild!.</span>
+        </div>
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <h1>Upload Avatar</h1>
+            
+            <div class="avatar-preview">
+                {% if current_user.avatar %}
+                    <img src="{{ current_user.avatar }}" alt="Current Avatar" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Default Avatar" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+                {% endif %}
+            </div>
+            
+            <div class="input-box">
+                {{ form.avatar(class="form-control") }}
+            </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            {{ form.submit(class="btn") }}
+            
+            <div class="register-link">
+                <p><a href="/profile">Back to Profile</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
