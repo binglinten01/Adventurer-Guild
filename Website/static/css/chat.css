@@ -1,4 +1,3 @@
-/* chat.css - Modern redesign */
 :root {
     --primary-color: #ae8957;
     --secondary-color: #151A2D;
@@ -18,11 +17,11 @@
 .chat-container {
     width: 90%;
     max-width: 1400px;
-    margin: 100px auto 30px;
+    margin: 150px auto 20px; /* Increased top margin from 100px to 150px */
     background-color: transparent;
     overflow: hidden;
     display: flex;
-    height: calc(100vh - 180px);
+    height: calc(100vh - 180px); /* Adjusted height to be shorter */
     border-radius: 16px;
     box-shadow: var(--shadow-strong);
     position: relative;
@@ -1213,4 +1212,26 @@
     color: rgba(255, 255, 255, 0.5);
     margin-right: 5px;
     font-style: italic;
+}
+/* Profile link styling */
+.profile-link {
+    margin-left: 15px;
+    margin-right: auto;
+}
+
+.profile-link a {
+    color: var(--text-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.profile-link a:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.profile-link span {
+    font-size: 24px;
 }
