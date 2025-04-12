@@ -112,6 +112,7 @@ def two_fa_auth_page():
         flask_session['2fa_code'] = code
         flask_session['2fa_code_time'] = time()
         send_2fa_email(current_user.email, code)
+        flash("A 2FA code has been sent to your email.", "info")
         
     if form.validate_on_submit():
         entered_code = form.otp.data
