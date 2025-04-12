@@ -41,3 +41,8 @@ def send_reset_email(email):
     msg = Message('Reset your Password', recipients=[email], sender=current_app.config["MAIL_DEFAULT_SENDER"])
     msg.body = f"Click the link to reset your password: {reset_url}"
     mail.send(msg)
+    
+def send_2fa_email(email, code):
+    msg = Message('Your 2FA Code', recipients=[email], sender=current_app.config["MAIL_DEFAULT_SENDER"])
+    msg.body = f"Your 2FA code is: {code}"
+    mail.send(msg)

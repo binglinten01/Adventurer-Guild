@@ -15,8 +15,7 @@
 
 body {
     color: var(--text-color);
-    background: black;
-    background: linear-gradient(45deg, #2c2c2c, var(--bg-color));
+    background: rgb(31, 30, 30);
 }
 
 header {
@@ -188,6 +187,8 @@ section{
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Add a subtle shadow */
     margin: 0 -65px; /* Center the map */
     margin-top: 100px; /* Add some space at the top */
+    left: 160px; /* Position from the left */
+    top: 70px; /* Position from the top */
     position: relative; /* Position relative for absolute children */
 }
 
@@ -195,8 +196,6 @@ section{
     width: 1000px;
     flex-shrink: 0;
     border-radius: 20px;
-    left: 0px; /* Position from the left */
-    top: 0; /* Position from the top */
 }
 
 .place-holder-status {

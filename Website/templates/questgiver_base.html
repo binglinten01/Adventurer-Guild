@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+
+        {% endblock%}
+    </title>
+    <link rel="stylesheet" href="../static/css/style_quest_giver.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- using web icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">
+            <img src="../static/images/logo-name.png">
+        </a>
+        <div class="header-home">
+            <a href="/home" class="other-page">Quest On</a>
+        </div>
+        <div class="header-home">
+            <a href="/quest_giver" class="main-page">Quest Up</a>
+            <div class="arrow"></div>
+        </div>
+        <div class="header-home">
+            <a href="/chat" class="other-page">Tavern</a>
+        </div>
+
+        <div class="right-content">
+            <li>
+                <a href="/logout">
+                    <span class="nav-item">Log Out</span>
+                </a>
+            </li>
+        </div>
+
+    </header>
+
+    <div class="content">
+            {% block content %}
+            {% endblock %}
+    </div>
+
+</body> 
+</html>

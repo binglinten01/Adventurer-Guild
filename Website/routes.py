@@ -1,10 +1,10 @@
 from Website import app, bcrypt, api_key
 from flask import render_template, redirect, url_for, flash, jsonify, request, session as flask_session
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest, TwoFAForm
 from itsdangerous import URLSafeTimedSerializer
 import os
-from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email
+from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email, send_2fa_email
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
@@ -16,6 +16,8 @@ from flask import jsonify
 import json
 from authlib.integrations.flask_client import OAuth
 from Website.api_key import GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+from random import randint
+from time import time
 
 load_dotenv()  # Ensure this is called to load environment variables
 
@@ -60,9 +62,19 @@ def home_page():
     session = SessionQuest()  # Create a new session because if don't may cause error
     try:
         quests = session.query(Quest).all()  # Query all quests
+        quest_data = [{
+            'latitude': quest.latitude,
+            'longitude': quest.longitude,
+            'job_name': quest.job_name,
+            'description': quest.description,
+            'salary': quest.salary
+        } for quest in quests]
+        
+        # Convert list of quests to a JSON string
+        quest_json = json.dumps(quest_data)
     finally:
         session.close()  # Ensure the session is closed after use
-    return render_template('index.html', quests=quests)
+    return render_template('index.html', quests=quest_json)
 
 @app.route('/about')
 def about_page():
@@ -83,10 +95,39 @@ def login_page():
                 flash("Please verify your email before logging in.", "warning")
                 return redirect(url_for('login_page'))
             if bcrypt.check_password_hash(user.password, form.password.data):
+                if user.two_fa_auth:
+                    login_user(user, remember=form.remember_password.data)
+                    return redirect(url_for('two_fa_auth_page'))
                 login_user(user, remember=form.remember_password.data)
                 return redirect(url_for('home_page'))
         flash("Incorrect Username or Password", "error")
     return render_template('login.html', form=form)
+
+@app.route('/2fa_auth', methods=['GET', 'POST'])
+def two_fa_auth_page():
+    form = TwoFAForm()
+    
+    if request.method == 'GET':
+        code = str(randint(100000, 999999))
+        flask_session['2fa_code'] = code
+        flask_session['2fa_code_time'] = time()
+        send_2fa_email(current_user.email, code)
+        
+    if form.validate_on_submit():
+        entered_code = form.otp.data
+        stored_code = flask_session.get('2fa_code')
+        code_time = flask_session.get('2fa_code_time')
+        
+        if time() - code_time > 300:  # 5 minutes expiration
+            flash("2FA code expired. Please request a new one.", "error")
+            return redirect(url_for('two_fa_auth_page'))
+        
+        if entered_code == flask_session.get('2fa_code'):
+            flask_session.pop('2fa_code', None)  # Remove the code afer use
+            return redirect(url_for('home_page'))
+        else:
+            flash("Invalid 2FA code. Please try again.", "error")
+    return render_template('2fa_auth.html', form=form)
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
@@ -169,8 +210,16 @@ def verify_the_email(token):
 @app.route('/logout')
 @login_required
 def logout_page():
+    # Clear the session
+    flask_session.clear()
     logout_user()
-    return redirect(url_for('login_page'))
+    
+    # Redirect to login page with cache-control headers to prevent back button access
+    response = redirect(url_for('login_page'))
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 # Google login route
 @app.route('/login/google')
