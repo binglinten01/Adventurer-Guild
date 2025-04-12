@@ -1,3 +1,4 @@
+
 * {
     padding: 0;
     margin: 0;
@@ -6,17 +7,29 @@
     text-decoration: none;
     font-family: "Roboto", sans-serif;
 }
-
-:root {
-    --bg-color: #0c0c0c;
-    --text-color: #fff;
+:root { 
+    width: 100%;
+    height: auto;
+    --p-font: 18px;
+    --bg-color: #000000;
+    --text-color: #ffffff;
     --main-color: #ae8957;
 }
 
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base font size */
+}
+
 body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
     color: var(--text-color);
-    background: black;
-    background: linear-gradient(180deg, #343434, var(--bg-color));
+    background: rgb(36, 33, 33);
+    background: linear-gradient(0deg, rgba(36, 33, 33, 1) 0%, rgba(0, 0, 0, 1) 100%);
+    background-attachment: fixed;
 }
 
 header {
@@ -130,16 +143,16 @@ section{
 
 .hero{
     position: relative;
-    width: 100%;
+    max-width: 100%;
     height: 100vh;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     align-items: center;
     gap: 2rem;
 }
-
 .hero-img{
-    width: 100%;
+    position: relative;
+    max-width: 90%;
     height: auto;
 }
 
@@ -213,6 +226,15 @@ section{
 
 
 @media (max-width: 1500px) {
+    .hero-img {
+        max-width: 80%; /* Reduce the width to 80% of its container */
+        height: auto; /* Maintain aspect ratio */
+    }
+    .arrow {
+        top: -45px; /* Adjust position for smaller screens */
+        left: 50%;
+        margin-left: -10px; /* Center the arrow */
+    }
     header {
         padding: 20px 5%;
     }
@@ -289,6 +311,39 @@ section{
     }
     .btn:hover {
         font-size: 20px;
+    }
+}
+@media (max-width: 768px) { /* Target mobile devices */
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 10px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 36px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 14px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
     }
 }
 
