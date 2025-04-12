@@ -20,6 +20,7 @@ class User(Base, UserMixin):
     username = Column(String(length=20), nullable=False, unique=True)
     password = Column(String(length=80), nullable=False)
     is_verified = Column(Boolean, default=False)
+    two_fa_auth = Column(Boolean, default=True)
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
@@ -55,6 +56,10 @@ class ChatMessage(Base):
 # Add this line after Base.metadata.create_all(engine)
 # Uncomment this line to drop and recreate all tables (WARNING: DELETES ALL DATA)
 # Base.metadata.drop_all(engine)
+
+class TwoFAForm(FlaskForm):
+    otp = StringField(validators=[InputRequired(), Length(min=6, max=6)])
+    submit = SubmitField('Verify Code')
 
 Base.metadata.create_all(engine)
 
