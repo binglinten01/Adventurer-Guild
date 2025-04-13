@@ -56,7 +56,10 @@ header {
     width: 170px; /* Set a specific width for the logo */
     max-width: 100%; /* Ensure it doesn't exceed the container */
 }
-
+.image_web{
+    height: 100%;
+    width: 100%;
+}
 .header-home {
     position: relative;
     display: inline-block;
@@ -226,10 +229,7 @@ section{
 
 
 @media (max-width: 1500px) {
-    .image_web{
-        height: 400px;
-        width: 504px;
-    }
+
     .arrow {
         top: -45px; /* Adjust position for smaller screens */
         left: 50%;
@@ -274,7 +274,143 @@ section{
     }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1450px) {
+
+    .arrow {
+        top: -45px; /* Adjust position for smaller screens */
+        left: 50%;
+        margin-left: -10px; /* Center the arrow */
+    }
+    header {
+        padding: 20px 5%;
+    }
+    .header-home {
+        font-size: 17px;
+        margin-left: 70px;
+    }
+    logo{
+        width: 140px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 18px;
+    }
+    .container-header a {
+        margin: 0 20px;
+    }
+    .right-content a {
+        padding: 8px 20px;
+        font-size: 18px;
+    }
+    .hero-text h1 {
+        font-size: 48px;
+    }
+    .hero-text h5 {
+        font-size: 16px;
+    }
+    .hero-text p {
+        font-size: 16px;
+    }
+    .btn {
+        font-size: 19px;
+        padding: 10px 25px;
+    }
+    .btn:hover {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 1300px) {
+    .arrow {
+        top: -45px; /* Adjust position for smaller screens */
+        left: 50%;
+        margin-left: -10px; /* Center the arrow */
+    }
+    header {
+        padding: 20px 5%;
+    }
+    .header-home {
+        font-size: 16px;
+        margin-left: 60px;
+    }
+    logo{
+        width: 130px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 17px;
+    }
+    .container-header a {
+        margin: 0 15px;
+    }
+    .right-content a {
+        padding: 8px 18px;
+        font-size: 17px;
+    }
+    .hero-text h1 {
+        font-size: 45px;
+    }
+    .hero-text h5 {
+        font-size: 16px;
+    }
+    .hero-text p {
+        font-size: 16px;
+    }
+    .btn {
+        font-size: 19px;
+        padding: 9px 22px;
+    }
+    .btn:hover {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 1250px) {
+    .arrow {
+        top: -45px; /* Adjust position for smaller screens */
+        left: 50%;
+        margin-left: -10px; /* Center the arrow */
+    }
+    header {
+        padding: 20px 5%;
+    }
+    .header-home {
+        font-size: 16px;
+        margin-left: 60px;
+    }
+    logo{
+        width: 130px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 17px;
+    }
+    .container-header a {
+        margin: 0 15px;
+    }
+    .right-content a {
+        padding: 8px 18px;
+        font-size: 17px;
+    }
+    .hero-text h1 {
+        font-size: 43px;
+    }
+    .hero-text h5 {
+        font-size: 15px;
+    }
+    .hero-text p {
+        font-size: 15px;
+    }
+    .btn {
+        font-size: 18px;
+        padding: 9px 22px;
+    }
+    .btn:hover {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 1202px) {
     header {
         padding: 20px 3%;
     }
@@ -297,13 +433,13 @@ section{
         font-size: 16px;
     }
     .hero-text h1 {
-        font-size: 40px;
+        font-size: 39px;
     }
     .hero-text h5 {
-        font-size: 16px;
+        font-size: 15px;
     }
     .hero-text p {
-        font-size: 16px;
+        font-size: 15px;
     }
     .btn {
         font-size: 18px;
@@ -313,7 +449,130 @@ section{
         font-size: 20px;
     }
 }
-@media (max-width: 768px) { /* Target mobile devices */
+
+@media (max-width: 1180px) {
+    header {
+        padding: 20px 3%;
+    }
+    .header-home {
+        font-size: 16px;
+        margin-left: 50px;
+    }
+    logo{
+        width: 120px;
+        margin-left: 0;
+    }
+    .container-header {
+        font-size: 16px;
+    }
+    .container-header a {
+        margin: 0 15px;
+    }
+    .right-content a {
+        padding: 7px 18px;
+        font-size: 16px;
+    }
+    .hero-text h1 {
+        font-size: 35px;
+    }
+    .hero-text h5 {
+        font-size: 12px;
+    }
+    .hero-text p {
+        font-size: 12px;
+    }
+    .btn {
+        font-size: 17px;
+        padding: 8px 20px;
+    }
+    .btn:hover {
+        font-size: 18px;
+    }
+}
+
+/* Mobile Sidebar */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Initially hidden */
+    width: 70%; /* Sidebar width */
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.mobile-sidebar.active {
+    left: 0; /* Slide in the sidebar */
+}
+
+.mobile-sidebar a {
+    color: var(--text-color);
+    font-size: 18px;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-sidebar a:hover {
+    color: var(--main-color);
+}
+
+.mobile-sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+}
+/* Blur Effect for Main Content */
+#main-content.blurred {
+    filter: blur(5px); /* Apply blur effect */
+    pointer-events: none; /* Disable interactions with the blurred content */
+    transition: filter 0.3s ease; /* Smooth transition for the blur effect */
+}
+/* Mobile Menu Button */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1100;
+    display: none; /* Hidden by default */
+}
+
+/* Show menu button on mobile */
+@media (max-width: 1020px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
     .hero {
         display: flex; /* Use flexbox for stacking */
         flex-direction: column; /* Stack items vertically */
@@ -347,5 +606,532 @@ section{
     }
 }
 
+@media (max-width: 800px) {
+    .menu-btn {
+        display: block;
+    }
 
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
 
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 50px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 36px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 14px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 60px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 36px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 14px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 70px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 34px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 12px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 70px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 34px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 11px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 70px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 34px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 10px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 85px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 33px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 10px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 16px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 469px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 85px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 30px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 9px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 10px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 424px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 100px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 28px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 8px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 10px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 100px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 27px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 7px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 9px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 369px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
+    .hero {
+        display: flex; /* Use flexbox for stacking */
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center items horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .hero-img {
+        order: -1; /* Move the image to the top */
+        margin-top: 100px;
+        max-width: 80%; /* Ensure the image fits within the container */
+        margin-bottom: 20px; /* Add spacing below the image */
+    }
+    .hero-text {
+        margin: 0 auto; /* Center the text horizontally */
+        padding: 0 5%; /* Adjust padding for better spacing */
+        text-align: center; /* Center-align the text */
+    }
+
+    .hero-text h1 {
+        font-size: 25px; /* Adjust font size for smaller screens */
+    }
+
+    .hero-text p {
+        font-size: 6px; /* Adjust font size for smaller screens */
+    }
+
+    .btn {
+        font-size: 9px; /* Adjust button size */
+        padding: 10px 20px;
+    }
+}

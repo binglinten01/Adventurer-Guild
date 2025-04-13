@@ -1,10 +1,10 @@
 from Website import app, bcrypt, api_key
 from flask import render_template, redirect, url_for, flash, jsonify, request, session as flask_session
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest, TwoFAForm,AvatarUploadForm
 from itsdangerous import URLSafeTimedSerializer
 import os
-from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email
+from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email, send_2fa_email
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
@@ -16,6 +16,8 @@ from flask import jsonify
 import json
 from authlib.integrations.flask_client import OAuth
 from Website.api_key import GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+from random import randint
+from time import time
 
 load_dotenv()  # Ensure this is called to load environment variables
 
@@ -93,10 +95,40 @@ def login_page():
                 flash("Please verify your email before logging in.", "warning")
                 return redirect(url_for('login_page'))
             if bcrypt.check_password_hash(user.password, form.password.data):
+                if user.two_fa_auth:
+                    login_user(user, remember=form.remember_password.data)
+                    return redirect(url_for('two_fa_auth_page'))
                 login_user(user, remember=form.remember_password.data)
                 return redirect(url_for('home_page'))
         flash("Incorrect Username or Password", "error")
     return render_template('login.html', form=form)
+
+@app.route('/2fa_auth', methods=['GET', 'POST'])
+def two_fa_auth_page():
+    form = TwoFAForm()
+    
+    if request.method == 'GET':
+        code = str(randint(100000, 999999))
+        flask_session['2fa_code'] = code
+        flask_session['2fa_code_time'] = time()
+        send_2fa_email(current_user.email, code)
+        flash("A 2FA code has been sent to your email.", "info")
+        
+    if form.validate_on_submit():
+        entered_code = form.otp.data
+        stored_code = flask_session.get('2fa_code')
+        code_time = flask_session.get('2fa_code_time')
+        
+        if time() - code_time > 300:  # 5 minutes expiration
+            flash("2FA code expired. Please request a new one.", "error")
+            return redirect(url_for('two_fa_auth_page'))
+        
+        if entered_code == flask_session.get('2fa_code'):
+            flask_session.pop('2fa_code', None)  # Remove the code afer use
+            return redirect(url_for('home_page'))
+        else:
+            flash("Invalid 2FA code. Please try again.", "error")
+    return render_template('2fa_auth.html', form=form)
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
@@ -405,3 +437,45 @@ def handle_edit_message(data):
         'messageId': message_id,
         'newText': new_text
     }, to=None)
+
+
+# Add these imports if they're not already present
+import os
+from werkzeug.utils import secure_filename
+from flask import current_app
+
+# Add this route to handle avatar uploads
+@app.route('/upload_avatar', methods=['GET', 'POST'])
+@login_required
+def upload_avatar():
+    form = AvatarUploadForm()
+    
+    if form.validate_on_submit():
+        if form.avatar.data:
+            # Create uploads directory if it doesn't exist
+            uploads_dir = os.path.join(app.static_folder, 'uploads')
+            if not os.path.exists(uploads_dir):
+                os.makedirs(uploads_dir)
+            
+            # Save the file with a secure filename
+            filename = secure_filename(f"avatar_{current_user.id}_{form.avatar.data.filename}")
+            filepath = os.path.join(uploads_dir, filename)
+            form.avatar.data.save(filepath)
+            
+            # Update the user's avatar in the database
+            relative_path = f"/static/uploads/{filename}"
+            user = session.query(User).filter_by(id=current_user.id).first()
+            user.avatar = relative_path
+            session.commit()
+            
+            flash("Avatar updated successfully!", "success")
+            return redirect(url_for('profile'))
+    
+    # Add this return statement for GET requests or when form validation fails
+    return render_template('upload_avatar.html', form=form)
+
+# Add a profile route
+@app.route('/profile', methods=['GET'])
+@login_required
+def profile():
+    return render_template('profile.html')

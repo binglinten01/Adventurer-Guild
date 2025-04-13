@@ -5,6 +5,9 @@ from flask_login import UserMixin
 from wtforms import StringField, PasswordField, SubmitField, FloatField, BooleanField
 from wtforms.validators import InputRequired, Length
 from datetime import datetime
+# Add these imports at the top of the file
+from wtforms import FileField
+from flask_wtf.file import FileField, FileAllowed
 
 # User Authentication Database
 db_url = "sqlite:///Website/database/Username_login.db"
@@ -20,6 +23,8 @@ class User(Base, UserMixin):
     username = Column(String(length=20), nullable=False, unique=True)
     password = Column(String(length=80), nullable=False)
     is_verified = Column(Boolean, default=False)
+    two_fa_auth = Column(Boolean, default=True)
+    avatar = Column(String(length=200), nullable=True)  # Add this line
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
@@ -56,6 +61,10 @@ class ChatMessage(Base):
 # Uncomment this line to drop and recreate all tables (WARNING: DELETES ALL DATA)
 # Base.metadata.drop_all(engine)
 
+class TwoFAForm(FlaskForm):
+    otp = StringField(validators=[InputRequired(), Length(min=6, max=6)])
+    submit = SubmitField('Verify Code')
+
 Base.metadata.create_all(engine)
 
 # Quest Giver Database
@@ -84,3 +93,12 @@ class QuestProvideForm(FlaskForm):
     submit = SubmitField('Create Quest')
 
 BaseQuest.metadata.create_all(engine_quest)
+
+
+# Add this to your existing forms in database_creater.py
+
+class AvatarUploadForm(FlaskForm):
+    avatar = FileField('Upload Avatar', validators=[
+        FileAllowed(['jpg', 'png', 'jpeg', 'gif'], 'Images only!')
+    ])
+    submit = SubmitField('Upload')
