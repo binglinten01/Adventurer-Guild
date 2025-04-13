@@ -21,68 +21,59 @@
 </head>
 
 <body>
-    <!-- header on mobile -->
-    <!--
-    <header>
-        <button class="menu-btn" onlcick=toggleSidebar()>☰</button>
-    </header>
-
-    <nav id='sidebar'>
-        <button class="close-btn" onclick=toggleSidebar()>✖</button>
+    <!-- Mobile Sidebar -->
+    <div id="mobile-sidebar" class="mobile-sidebar">
+        <button class="close-btn" onclick="toggleSidebar()">✖</button>
         <a href="/">HOME</a>
         <a href="#">CONTACT US</a>
-        <a href="#">MEMBERSHIP</a>
         <a href="#">EVENT</a>
-    </nav>
-    -->
-    <!-- header -->
-    <header class="navbar">
-        <a href="/" class="logo">
-            <img src="../static/images/logo-name.png">
-        </a>
-        <div class="header-home">
-            <a href="/">HOME</a>
-            <div class="arrow"></div>
-        </div>
-        <div class="container-header">
-            <a href="#">CONTACT US</a>
-            <a href="#">EVENT</a>
-        </div>
+        <a href="/login">SIGN IN</a>
+    </div>
 
-
-
-        <div class="right-content">
-            <li>
-                <a href="/login">
-                    <span class="nav-item">Sign In</span>
-                </a>
-            </li>
-        </div>
-    </header>
-
-    <!-- content for adventurer -->
-    <section class="hero">
-        <div class="hero-text">
-            <h1> Welcome Adventurer</h1>
-            <p>This website is a page where you can find quests, tasks that are avalable near you and make money, increase your rank in our Guild</p>
-
-            <div class="main-hero">
-                <a href="/login" class="btn" onclick="delayNewTab(event, '/login')">Let's Get Started</a>
+    <!-- Mobile Menu Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- header -->
+        <header class="navbar">
+            <a href="/" class="logo">
+                <img src="../static/images/logo-name.png">
+            </a>
+            <div class="header-home">
+                <a href="/">HOME</a>
+                <div class="arrow"></div>
             </div>
-            <script>
-                function delayNewTab(event, url) {
-                    event.preventDefault();
-                    setTimeout(() => {
-                        window.location.href = url;
-                    }, 500);
-                }
-            </script>
-        </div>
+            <div class="container-header">
+                <a href="#">CONTACT US</a>
+                <a href="#">EVENT</a>
+            </div>
+        
+            <div class="right-content">
+                <li>
+                    <a href="/login">
+                        <span class="nav-item">Sign In</span>
+                    </a>
+                </li>
+            </div>
+        </header>
 
-        <div class="hero-img">
-            <img src="../static/images/map.png" alt="Hero" class="image_web">
-        </div>
-    </section>
+        <!-- content for adventurer -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1> Welcome Adventurer</h1>
+                <p>This website is a page where you can find quests, tasks that are available near you and make money, increase your rank in our Guild</p>
+
+                <div class="main-hero">
+                    <a href="/login" class="btn" onclick="delayNewTab(event, '/login')">Let's Get Started</a>
+                </div>
+            </div>
+
+            <div class="hero-img">
+                <img src="../static/images/map.png" alt="Hero" class="image_web">
+            </div>
+        </section>
+    </div>
     <script src="../static/js/menu-open.js"></script>
 </body>
 </html>

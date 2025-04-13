@@ -56,7 +56,10 @@ header {
     width: 170px; /* Set a specific width for the logo */
     max-width: 100%; /* Ensure it doesn't exceed the container */
 }
-
+.image_web{
+    height: 100%;
+    width: 100%;
+}
 .header-home {
     position: relative;
     display: inline-block;
@@ -226,10 +229,7 @@ section{
 
 
 @media (max-width: 1500px) {
-    .image_web{
-        height: 400px;
-        width: 504px;
-    }
+
     .arrow {
         top: -45px; /* Adjust position for smaller screens */
         left: 50%;
@@ -313,7 +313,89 @@ section{
         font-size: 20px;
     }
 }
-@media (max-width: 768px) { /* Target mobile devices */
+/* Mobile Sidebar */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Initially hidden */
+    width: 70%; /* Sidebar width */
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.mobile-sidebar.active {
+    left: 0; /* Slide in the sidebar */
+}
+
+.mobile-sidebar a {
+    color: var(--text-color);
+    font-size: 18px;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-sidebar a:hover {
+    color: var(--main-color);
+}
+
+.mobile-sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+}
+/* Blur Effect for Main Content */
+#main-content.blurred {
+    filter: blur(5px); /* Apply blur effect */
+    pointer-events: none; /* Disable interactions with the blurred content */
+    transition: filter 0.3s ease; /* Smooth transition for the blur effect */
+}
+/* Mobile Menu Button */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1100;
+    display: none; /* Hidden by default */
+}
+
+/* Show menu button on mobile */
+@media (max-width: 900px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    body {
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    header {
+        padding: 20px 2%;
+    }
     .hero {
         display: flex; /* Use flexbox for stacking */
         flex-direction: column; /* Stack items vertically */
