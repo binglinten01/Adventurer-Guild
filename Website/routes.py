@@ -240,6 +240,9 @@ def authorize_google():
         app.logger.error(f"Error during authorization: {str(e)}")
         return "Error during authorization", 500
 
+@app.route('/contact')
+def contact_page():
+    return render_template('contact.html')
 
 @app.route('/quest_giver', methods=['GET', 'POST'])
 @login_required
