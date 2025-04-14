@@ -178,7 +178,7 @@ section{
 .map-placeholder {
     width: 1020px;
     max-width: 1020px;
-    max-height: 470px;
+    height: 470px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -195,7 +195,8 @@ section{
 
 #map {
     max-width: 1020px;
-    flex-shrink: 0;
+    max-height: 470px;  /* Set a smaller height */
+    width: 100%;
     border-radius: 20px;
 }
 .task-form {
@@ -207,7 +208,6 @@ section{
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    postiion: absolute;
 }
 
 .task-form form div {
@@ -257,7 +257,6 @@ section{
         max-height: 50%;
         margin-top: 40px; /* Adjust top margin */
     }
-
     #map {
         margin-top: 10px;
         max-width: 95%; /* Reduce width */ 
