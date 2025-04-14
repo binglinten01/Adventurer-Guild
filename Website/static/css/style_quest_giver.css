@@ -178,7 +178,7 @@ section{
 .map-placeholder {
     width: 1020px;
     max-width: 1020px;
-    height: 470px;
+    max-height: 470px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -186,8 +186,7 @@ section{
     color: #fff;
     background: #ffffff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-
-    /* CENTERING */
+        /* CENTERING */
     position: absolute;
     top: 43%;
     left: 50%;
@@ -195,51 +194,20 @@ section{
 }
 
 #map {
-    width: 1020px;
+    max-width: 1020px;
     flex-shrink: 0;
     border-radius: 20px;
 }
-
-.place-holder-status {
-    width: 380px; /* Adjust the width as needed */
-    height: 300px; /* Match the height of the map */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    color: #555;
-    background-color: #343434; /* Same background color as .map-placeholder */
-    margin-top: 165px; /* Add some space at the top */
-    margin-right: 120px;
-    position: absolute; /* Position it absolutely */
-    right: 0; /* Align it to the right */
-    top: 0; /* Align it to the top */
-}
-
-.quest-near-holder {
-    width: 380px; /* Adjust the width as needed */
-    height: 375px; /* Match the height of the map */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    color: #555;
-    background-color: #343434; /* Same background color as .map-placeholder */
-    margin-right: 120px;
-    margin-top: 490px;
-    position: absolute; /* Position it absolutely */
-    right: 0; /* Align it to the right */
-    top: 0; /* Align it to the top */
-}
-
 .task-form {
-    width: 1020px;
-    margin: 630px auto 80px auto; /* Center it and give spacing below and above */
-    padding: 30px 40px;
+    max-width: 1020px;
+    max-height: 100%;
+    margin: 630px auto 100px auto; /* Center it and give spacing below and above */
+    padding: 20px 40px;
     background-color: #ffffff;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    postiion: absolute;
 }
 
 .task-form form div {
@@ -282,4 +250,22 @@ section{
 
 .task-form .btn:hover {
     background-color: #3367d6;
+}
+@media (max-width: 1500px) {
+    .map-placeholder {
+        max-width: 60%;
+        max-height: 50%;
+        margin-top: 40px; /* Adjust top margin */
+    }
+
+    #map {
+        margin-top: 10px;
+        max-width: 95%; /* Reduce width */ 
+        max-height: 90%; /* Reduce height */
+        border-radius: 15px; /* Adjust border radius */
+    }
+    .task-form{
+    margin: 470px auto 100px auto;
+    max-width: 60%;
+    }
 }

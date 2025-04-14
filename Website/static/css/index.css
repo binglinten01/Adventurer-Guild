@@ -14,6 +14,7 @@
 }
 
 body {
+    overflow: hidden;
     color: var(--text-color);
     background: rgb(31, 30, 30);
 }
@@ -174,7 +175,7 @@ section{
     margin-bottom: 30px;
 }
 
-.map-placeholder {
+.map-placeholder { 
     width: 1050px; /* Set a smaller width */
     max-width: 1050px; /* Set a maximum width for larger screens */
     height: 700px; /* Set a smaller height */
@@ -228,4 +229,41 @@ section{
     position: absolute; /* Position it absolutely */
     right: 0; /* Align it to the right */
     top: 0; /* Align it to the top */
+}
+/* Responsive styles for screens 1500px or smaller */
+@media (max-width: 1500px) {
+    .map-placeholder {
+        max-width: 60%; /* Adjust maximum width */
+        max-height: 470px; /* Reduce height */
+        margin: 0 -50px; /* Adjust horizontal margin */
+        margin-top: 180px; /* Adjust top margin */
+        left: 100px; /* Adjust left position */ 
+        top: -40px; /* Adjust top position */
+    }
+
+    #map {
+        max-width: 90%; /* Reduce width */ 
+        max-height: 85%; /* Reduce height */
+        border-radius: 15px; /* Adjust border radius */
+    }
+
+    .place-holder-status {
+        max-width: 25%; /* Reduce width */
+        max-height: 200%; /* Reduce height */
+        margin-top: 137px; /* Adjust top margin */
+        margin-right: 100px; /* Adjust right margin */
+        position: absolute; /* Keep absolute positioning */
+        right: 0; /* Align to the right */
+        top: 0; /* Align to the top */
+    }
+
+    .quest-near-holder {
+        max-width: 25%; /* Reduce width */
+        max-height: 200%; /* Reduce height */
+        margin-right: 100px; /* Adjust right margin */
+        margin-top: 390px; /* Adjust top margin */
+        position: absolute; /* Keep absolute positioning */
+        right: 0; /* Align to the right */
+        top: 0; /* Align to the top */
+    }
 }
