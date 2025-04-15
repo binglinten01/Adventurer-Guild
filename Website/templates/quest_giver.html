@@ -4,6 +4,7 @@
     Quest Giver
 {% endblock %}
 {% block content %}
+<div class="map-task-wrapper"></div>
     <div class="main-content">
         <main class="container">        
             <div class="map-placeholder">
@@ -132,7 +133,7 @@
 
 
     <!--  -->
-    <<div class="task-form">
+    <div class="task-form">
         <form method="POST">
             {{ form.hidden_tag() }}
             <div>
@@ -153,4 +154,5 @@
             <button type="submit" class="btn">Submit Quest</button>
         </form>
     </div>
+</div>
 {% endblock %}

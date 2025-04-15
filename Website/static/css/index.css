@@ -59,6 +59,9 @@ header {
     color: var(--text-color);
     font-size: var(--p-font);
     transition: all 0.2s ease;
+    white-space: nowrap; /* Prevent text from breaking into multiple lines */
+    overflow: hidden; /* Hide any overflow content */
+    text-overflow: ellipsis; /* Add ellipsis if the text overflows */
 }
 
 .header-home .other-page:hover {
@@ -66,7 +69,7 @@ header {
     text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6); /* Add a bigger white shadow with linear gradient effect */
 }
 .main-page {
-    background: linear-gradient(135deg, #c88e09, #ffba43, #fb9c4ede, #e7b286); /* Add a multi-color gradient background */
+    background: linear-gradient(135deg, #c88e09, #a96b00, #fb9c4ede, #e7b286); /* Add a multi-color gradient background */
     background-size: 400% 400%; /* Increase the background size for animation */
     animation: gradientAnimation 10s ease infinite; /* Add animation for a cooler effect */
     padding: 10px 20px; /* Increase padding to make the background bigger */
@@ -127,6 +130,9 @@ header {
     font-weight: 450;
     color: var(--text-color);
     transition: 0.3s;
+    white-space: nowrap; /* Prevent text from breaking into multiple lines */
+    overflow: hidden; /* Hide overflow content */
+    text-overflow: ellipsis; /* Add ellipsis if the text overflows */
 }
 
 .right-content a:hover {
@@ -178,6 +184,7 @@ section{
 .map-placeholder { 
     width: 1050px; /* Set a smaller width */
     max-width: 1050px; /* Set a maximum width for larger screens */
+    max-height: 100%;
     height: 700px; /* Set a smaller height */
     display: flex;
     align-items: center;
@@ -195,12 +202,16 @@ section{
 
 #map {
     width: 1000px;
+    max-width: 100%;
+    max-height: 100%;
     flex-shrink: 0;
     border-radius: 20px;
 }
 
 .place-holder-status {
     width: 380px; /* Adjust the width as needed */
+    max-width: 380px; /* Set a maximum width for larger screens */
+    max-height: 300px; /* Set a maximum height for larger screens */
     height: 300px; /* Match the height of the map */
     display: flex;
     align-items: center;
@@ -217,6 +228,8 @@ section{
 
 .quest-near-holder {
     width: 380px; /* Adjust the width as needed */
+    max-width: 380px; /* Set a maximum width for larger screens */
+    max-height: 375px; /* Set a maximum height for larger screens */
     height: 375px; /* Match the height of the map */
     display: flex;
     align-items: center;
@@ -265,5 +278,113 @@ section{
         position: absolute; /* Keep absolute positioning */
         right: 0; /* Align to the right */
         top: 0; /* Align to the top */
+    }
+}
+/* Responsive styles for smaller screens */
+@media (max-width: 768px) {
+    header.navbar {
+        padding: 10px 5%; /* Reduce padding for smaller screens */
+    }
+
+    .logo img {
+        width: 120px; /* Reduce the logo size */
+    }
+
+    .header-home {
+        margin-left: 20px; /* Reduce spacing between links */
+        font-size: 16px; /* Reduce font size */
+    }
+
+    .header-home a {
+        font-size: 14px; /* Reduce font size for links */
+        padding: 5px 10px; /* Reduce padding for links */
+    }
+
+    .right-content a {
+        padding: 5px 15px; /* Reduce padding for the right content button */
+        font-size: 14px; /* Reduce font size */
+    }
+
+    .arrow {
+        top: -30px; /* Adjust arrow position */
+        border-left: 10px solid transparent; /* Adjust arrow size */
+        border-right: 10px solid transparent;
+        border-top: 10px solid var(--main-color);
+    }
+}
+/* Mobile Sidebar */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Initially hidden */
+    width: 70%; /* Sidebar width */
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.mobile-sidebar.active {
+    left: 0; /* Slide in the sidebar */
+}
+
+.mobile-sidebar a {
+    color: var(--text-color);
+    font-size: 18px;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-sidebar a:hover {
+    color: var(--main-color);
+}
+
+.mobile-sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+}
+/* Blur Effect for Main Content */
+#main-content.blurred {
+    filter: blur(5px); /* Apply blur effect */
+    pointer-events: none; /* Disable interactions with the blurred content */
+    transition: filter 0.3s ease; /* Smooth transition for the blur effect */
+}
+/* Mobile Menu Button */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1100;
+    display: none; /* Hidden by default */
+}
+@media (max-width: 1020px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
     }
 }
