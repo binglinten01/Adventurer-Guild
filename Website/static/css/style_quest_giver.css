@@ -6,7 +6,9 @@
     text-decoration: none;
     font-family: "Roboto", sans-serif;
 }
-
+.navbar{
+    z-index: 9999; 
+}
 :root {
     --bg-color: #0c0c0c;
     --text-color: #fff;
