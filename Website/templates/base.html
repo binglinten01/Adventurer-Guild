@@ -19,46 +19,60 @@
 </head>
 
 <body>
-    <header class="navbar">
-        <a href="/" class="logo">
-            <img src="../static/images/logo-name.png">
-        </a>
-        <div class="header-home">
-            <a href="/home" class="main-page">Quest On</a>
-            <div class="arrow"></div>
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="mobile-sidebar">
+            <button class="close-btn" onclick="toggleSidebar()">✖</button>
+            <a href="/home">Quest On</a>
+            <a href="/quest_giver">Quest Up</a>
+            <a href="/chat">Tavern</a>
+            <a href="/logout">Log Out</a>
         </div>
-        <div class="header-home">
-            <a href="/quest_giver" class="other-page">Quest Up</a>
-        </div>
-        <div class="header-home">
-            <a href="/chat" class="other-page">Tavern</a>
-        </div>
-
-        <div class="right-content">
-            <li>
-                <a href="/logout">
-                    <span class="nav-item">Log Out</span>
+    
+        <!-- Mobile Menu Button -->
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div id="main-content" class="content">
+            <header class="navbar">
+                <a href="/" class="logo">
+                    <img src="../static/images/logo-name.png">
                 </a>
-            </li>
+                <div class="header-home">
+                    <a href="/home" class="main-page">Quest On</a>
+                    <div class="arrow"></div>
+                </div>
+                <div class="header-home">
+                    <a href="/quest_giver" class="other-page">Quest Up</a>
+                </div>
+                <div class="header-home">
+                    <a href="/chat" class="other-page">Tavern</a>
+                </div>
+        
+                <div class="right-content">
+                    <li>
+                        <a href="/logout">
+                            <span class="nav-item">Log Out</span>
+                        </a>
+                    </li>
+                </div>
+        
+                <!-- sidebar - only show on specific pages -->
+                {% if request.path != '/chat' %}
+                <div class="place-holder-status">
+                </div>
+        
+                <div class="quest-near-holder">
+                </div>
+                {% endif %}
+        
+            </header>
+        
+                    <!-- content of a page -->
+            <div class="content">
+                    {% block content %}
+                    {% endblock %}
+            </div>
         </div>
 
-        <!-- sidebar - only show on specific pages -->
-        {% if request.path != '/chat' %}
-        <div class="place-holder-status">
-        </div>
-
-        <div class="quest-near-holder">
-        </div>
-        {% endif %}
-
-    </header>
-
-            <!-- content of a page -->
-    <div class="content">
-            {% block content %}
-            {% endblock %}
-    </div>
-
+    <script src="../static/js/sidebar.js"></script>
 </body>
 </html>
 

@@ -59,6 +59,9 @@ header {
     color: var(--text-color);
     font-size: var(--p-font);
     transition: all 0.2s ease;
+    white-space: nowrap; /* Prevent text from breaking into multiple lines */
+    overflow: hidden; /* Hide any overflow content */
+    text-overflow: ellipsis; /* Add ellipsis if the text overflows */
 }
 
 .header-home .other-page:hover {
@@ -174,7 +177,13 @@ section{
     color: var(--text-color);
     margin-bottom: 30px;
 }
-
+.map-task-wrapper {
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items horizontally */
+    gap: 20px; /* Add spacing between the map and the task form */
+    margin-top: 20px; /* Add spacing from the top of the page */
+}
 .map-placeholder {
     width: 1020px;
     max-width: 1020px;
@@ -184,74 +193,42 @@ section{
     justify-content: center;
     border-radius: 20px;
     color: #fff;
-    background: #ffffff;
+    background: #ffffff2b;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-
-    /* CENTERING */
+        /* CENTERING */
     position: absolute;
-    top: 43%;
+    top: 40%;
     left: 50%;
     transform: translate(-50%, -50%);
 }
 
 #map {
-    width: 1020px;
-    flex-shrink: 0;
+    max-width: 1020px;
+    max-height: 470px;  /* Set a smaller height */
+    width: 100%;
     border-radius: 20px;
 }
-
-.place-holder-status {
-    width: 380px; /* Adjust the width as needed */
-    height: 300px; /* Match the height of the map */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    color: #555;
-    background-color: #343434; /* Same background color as .map-placeholder */
-    margin-top: 165px; /* Add some space at the top */
-    margin-right: 120px;
-    position: absolute; /* Position it absolutely */
-    right: 0; /* Align it to the right */
-    top: 0; /* Align it to the top */
-}
-
-.quest-near-holder {
-    width: 380px; /* Adjust the width as needed */
-    height: 375px; /* Match the height of the map */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    color: #555;
-    background-color: #343434; /* Same background color as .map-placeholder */
-    margin-right: 120px;
-    margin-top: 490px;
-    position: absolute; /* Position it absolutely */
-    right: 0; /* Align it to the right */
-    top: 0; /* Align it to the top */
-}
-
 .task-form {
-    width: 1020px;
-    margin: 630px auto 80px auto; /* Center it and give spacing below and above */
-    padding: 30px 40px;
-    background-color: #ffffff;
+    max-width: 1020px;
+    max-height: 100vh;
+    margin: 630px auto 100px auto; /* Center it and give spacing below and above */
+    padding: 20px 40px;
+    background-color: #ffffff2b;;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
 }
 
 .task-form form div {
     margin-bottom: 20px;
 
 }
-
 .task-form label {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #333;
+    color: #ffffff;
 }
 
 .task-form .form-control {
@@ -282,4 +259,121 @@ section{
 
 .task-form .btn:hover {
     background-color: #3367d6;
+}
+@media (max-width: 1500px) {
+    .map-placeholder {
+        max-width: 60%;
+        max-height: 50%;
+        margin-top: 40px; /* Adjust top margin */
+    }
+    #map {
+        margin-top: 10px;
+        max-width: 95%; /* Reduce width */ 
+        max-height: 90%; /* Reduce height */
+        border-radius: 15px; /* Adjust border radius */
+    }
+    .task-form{
+    margin: 470px auto 100px auto;
+    max-width: 60%;
+    }
+}
+/* Mobile Sidebar */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Initially hidden */
+    width: 70%; /* Sidebar width */
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.mobile-sidebar.active {
+    left: 0; /* Slide in the sidebar */
+}
+
+.mobile-sidebar a {
+    color: var(--text-color);
+    font-size: 18px;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-sidebar a:hover {
+    color: var(--main-color);
+}
+
+.mobile-sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+}
+/* Blur Effect for Main Content */
+#main-content.blurred {
+    filter: blur(5px); /* Apply blur effect */
+    pointer-events: none; /* Disable interactions with the blurred content */
+    transition: filter 0.3s ease; /* Smooth transition for the blur effect */
+}
+/* Mobile Menu Button */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1100;
+    display: none; /* Hidden by default */
+}
+@media (max-width: 1020px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+    .mobile-sidebar {
+        left: -100%; /* Initially hidden */
+    }
+    .mobile-sidebar.active {
+        left: 0; /* Slide in the sidebar */
+    }
+    .map-placeholder {
+        top: 30%;
+        max-width: 100%;
+        max-height: 25%;
+        margin-top: -60px;
+    }
+    #map {
+        margin-top: 10px;
+        max-width: 100%; /* Reduce width */ 
+        max-height: 110%; /* Reduce height */
+        border-radius: 0px; /* Adjust border radius */
+    }
+    .task-form{
+    margin:  250px auto 100px auto;
+    max-width: 100%;
+    border-radius: 0px;
+    border: none;
+    background-color:  rgb(31, 30, 30);
+    box-shadow:none;
+    }
+    
+    .task-form label {
+    color: var(--text-color);
+     }
 }
