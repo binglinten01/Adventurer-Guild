@@ -17,20 +17,19 @@ body {
     color: var(--text-color);
     background: rgb(31, 30, 30);
 }
-
 header {
     border-top: 3px solid var(--main-color);
     border-bottom: #555 solid 1px;
     position: fixed;
     width: 100%;
     top: 0;
-    right: 0;
-    z-index: 1000;
+    left: 0; /* Ensure it starts from the left edge */
+    z-index: 1100; /* Increase z-index to ensure it's on top of everything */
     padding: 20px 7%;
     display: flex;
     align-items: center; /* Align items vertically */
     justify-content: space-between; /* Space between logo and right content */
-    transition: all .50s ease;
+    transition: all 0.50s ease;
     background: rgb(31, 30, 30);
 }
 
@@ -44,6 +43,18 @@ header {
     width: 170px; /* Set a specific width for the logo */
     max-width: 100%; /* Ensure it doesn't exceed the container */
     height: auto; /* Maintain aspect ratio */
+}
+
+@media (max-width: 1150px) {
+    .logo img {
+        width: 120px; /* Reduce the width for smaller screens */
+    }
+}
+
+@media (max-width: 1050px) {
+    .logo img {
+        width: 110px; /* Reduce the width for smaller screens */
+    }
 }
 
 .header-home {
@@ -62,6 +73,18 @@ header {
     white-space: nowrap; /* Prevent text from breaking into multiple lines */
     overflow: hidden; /* Hide any overflow content */
     text-overflow: ellipsis; /* Add ellipsis if the text overflows */
+}
+
+@media (max-width: 1150px) {
+    .header-home a {
+        font-size: 17px; /* Reduce font size for smaller screens */
+    }
+}
+
+@media (max-width: 1050px) {
+    .header-home a {
+        font-size: 16px; /* Reduce font size for smaller screens */
+    }
 }
 
 .header-home .other-page:hover {
@@ -259,6 +282,9 @@ section{
 .task-form .btn:hover {
     background-color: #3367d6;
 }
+
+
+
 @media (max-width: 1500px) {
     .map-placeholder {
         max-width: 100%;
@@ -383,4 +409,22 @@ section{
         width: 100%; /* Further reduce width */
         height: 300px; /* Adjust height */
     }
+}
+
+@media (max-width: 1200px) {    
+    .right-content a {
+        display: inline-block;
+        padding: 9px 24px;
+        background: transparent;
+        border: 2px solid var(--main-color);
+        border-radius: 20px;
+        font-size: 15px;
+        font-weight: 450;
+        color: var(--text-color);
+        transition: 0.3s;
+    }
+}
+
+@media( max-width: 1150){
+
 }
