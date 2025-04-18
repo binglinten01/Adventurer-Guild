@@ -262,7 +262,7 @@ section{
 
     .place-holder-status {
         max-width: 25%; /* Reduce width */
-        max-height: 200%; /* Reduce height */
+        max-height: 35%; /* Reduce height */
         margin-top: 137px; /* Adjust top margin */
         margin-right: 100px; /* Adjust right margin */
         position: absolute; /* Keep absolute positioning */
@@ -272,7 +272,7 @@ section{
 
     .quest-near-holder {
         max-width: 25%; /* Reduce width */
-        max-height: 200%; /* Reduce height */
+        max-height: 35%; /* Reduce height */
         margin-right: 100px; /* Adjust right margin */
         margin-top: 390px; /* Adjust top margin */
         position: absolute; /* Keep absolute positioning */
@@ -374,6 +374,9 @@ section{
     display: none; /* Hidden by default */
 }
 @media (max-width: 1020px) {
+    body{
+        overflow: scroll;
+    }
     .menu-btn {
         display: block;
     }
@@ -387,4 +390,39 @@ section{
     .mobile-sidebar.active {
         left: 0; /* Slide in the sidebar */
     }
+    .map-placeholder {
+        max-width: 100%; /* Adjust maximum width */ 
+        max-height: 400px;
+        margin: 0 -100px; /* Adjust horizontal margin */
+        margin-top: 180px; /* Adjust top margin */
+        left: 100px; /* Adjust left position */ 
+        top: -120px; /* Adjust top position */
+    }
+
+    #map {
+        max-width: 95%; /* Reduce width */ 
+        max-height: 95%; /* Reduce height */
+        border-radius: 5px; /* Adjust border radius */
+    }
+
+    .place-holder-status {
+        max-width: 47%; /* Reduce width */
+        max-height: 25%; /* Reduce height */
+        margin-top: 470px; /* Adjust top margin */
+        margin-right: 10px; /* Adjust right margin */
+        position: absolute; /* Keep absolute positioning */
+        right: 0; /* Align to the right */
+        top: 0; /* Align to the top */
+    }
+
+    .quest-near-holder {
+        max-width: 47%; /* Reduce width */
+        max-height: 25%; /* Reduce height */
+        margin-left: 10px; /* Adjust right margin */
+        margin-top: 470px; /* Adjust top margin */
+        position: absolute; /* Keep absolute positioning */
+        left: 0; /* Align to the left */
+        top: 0; /* Align to the top */
+    }
+
 }

@@ -64,6 +64,15 @@
                 {% endif %}
         
             </header>
+                <!-- sidebar - only show on specific pages -->
+                {% if request.path != '/chat' %}
+                <div class="place-holder-status">
+                </div>
+        
+                <div class="quest-near-holder">
+                </div>
+                {% endif %}
+           
         
                     <!-- content of a page -->
             <div class="content">
