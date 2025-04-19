@@ -20,7 +20,8 @@ class User(Base, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
     email = Column(String(length=50), nullable=False, unique=True)
-    username = Column(String(length=20), nullable=False, unique=True)
+    first_name = Column(String(length=20), nullable=False, unique=True)
+    second_name = Column(String(length=20), nullable=False, unique=True)
     password = Column(String(length=80), nullable=False)
     is_verified = Column(Boolean, default=False)
     two_fa_auth = Column(Boolean, default=True)
@@ -28,13 +29,15 @@ class User(Base, UserMixin):
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
-    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    first_name = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    second_name = StringField(validators=[InputRequired(), Length(min=4, max=20)])
     password = PasswordField(validators=[InputRequired(), Length(min=4, max=20 )])
 
     submit = SubmitField('Register')
 
 class LoginForm(FlaskForm):
-    username = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    first_name = StringField(validators=[InputRequired(), Length(min=4, max=20)])
+    second_name = StringField(validators=[InputRequired(), Length(min=4, max=20)])
     password = PasswordField(validators=[InputRequired(), Length(min=0, max=20)])
     remember_password = BooleanField('Remember Me')
     submit = SubmitField('Login')
@@ -51,7 +54,8 @@ class ChatMessage(Base):
     __tablename__ = 'chat_messages'
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
-    username = Column(String(length=20), nullable=False)
+    first_name = Column(String(length=20), nullable=False)
+    second_name = Column(String(length=20), nullable=False)
     message = Column(String(length=500), nullable=False)
     timestamp = Column(String(length=50), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)

@@ -17,7 +17,11 @@
             {{ form.hidden_tag() }}
             <h1>Register</h1>
             <div class="input-box">
-                {{ form.username(placeholder="Username", class="form-control", id="Username") }}
+                {{ form.first_name(placeholder="First Name", class="form-control", id="FirstName") }}
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                {{ form.second_name(placeholder="Second Name", class="form-control", id="SecondName") }}
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">

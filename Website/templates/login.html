@@ -20,17 +20,17 @@
             {{ form.hidden_tag() }}
             <h1>Login</h1>
             <div class="input-box">
-                {{ form.username(placeholder="Username", class="form-control", id="Username") }}
+                {{ form.first_name(placeholder="First Name", class="form-control", id="FirstName") }}
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                {{ form.second_name(placeholder="Second Name", class="form-control", id="SecondName") }}
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
                 {{ form.password(placeholder="Password", class="form-control", id="Password") }}
-                <i class='bx bxs-lock-alt'></i>
+                <i class='bx bxs-lock-alt' id="icons"></i>
                 <i class='bx bx-show' id="togglePassword"></i>
-            </div>
-            <div class="remember-forgot">
-                <label for="remember_password"><input type="checkbox" > Remember password </label>
-                <a href="/forgot_password">Forgot password?</a>
             </div>
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}

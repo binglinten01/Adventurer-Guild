@@ -1,5 +1,8 @@
-from Website import app, socketio
+import sys
 import os
+sys.path.append(os.path.abspath(os.path.dirname(__file__)))
+
+from Website import app, socketio
 
 if __name__ == '__main__':
     port = 5000
