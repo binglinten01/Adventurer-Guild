@@ -312,10 +312,20 @@ def update_quest_page(quest_id):
         quest.job_name = form.job_name.data
         quest.salary = form.salary.data
         session_quest.commit()
-        return redirect(url_for('quest_tracker_page'))
-    return render_template('update_quest.html', form=form, quest=quest)
+        return redirect(url_for('quest_giver_page'))
+    return render_template('quest_update.html', form=form, quest=quest)
 
-
+@app.route('/delete_quest/<int:quest_id>', methods=['POST'])
+@login_required
+def delete_quest_page(quest_id):
+    quest = session_quest.query(Quest).filter_by(id=quest_id).first()
+    if quest:
+        session_quest.delete(quest)
+        session_quest.commit()
+        flash("Quest deleted successfully!", "success")
+    else:
+        flash("Quest not found.", "error")
+    return redirect(url_for('quest_giver_page'))
 
 @app.route('/chat')
 @login_required
