@@ -74,7 +74,7 @@ def home_page():
         quest_json = json.dumps(quest_data)
     finally:
         session.close()  # Ensure the session is closed after use
-    return render_template('index.html', quests=quest_json)
+    return render_template('quest_up.html', quests=quest_json)
 
 @app.route('/about')
 def about_page():
@@ -285,31 +285,36 @@ def quest_giver_page():
             latitude=form.latitude.data,
             longitude=form.longitude.data,
             description=form.description.data,
-            job_name = form.job_name.data,
-            salary = form.salary.data
+            job_name=form.job_name.data,
+            salary=form.salary.data
         )
         session_quest.add(new_quest)
         session_quest.commit()
-    return render_template('quest_giver.html', form=form)  # Pass the form to the template
+        return redirect('/quest_giver')  # Redirect after POST (important best practice)
 
-#miss spell longitude
-@app.route('/get_quests')
+    quests = session_quest.query(Quest).all()  # Fetch all quests (both for GET and POST after saving)
+    return render_template('quest_giver.html', form=form, quests=quests)
+
+@app.route('/dashboard', methods=['GET'])
 @login_required
-def get_quests():
-    quests = session_quest.query(Quest).all()
-    quest_data = [{
-        'latitude': quest.latitude,
-        'longitude': quest.longitude,
-        'job_name': quest.job_name,
-        'description': quest.description,
-        'salary': quest.salary
-    } for quest in quests]
+def dashboard_page():
+    return render_template('dashboard.html')
 
-    # Convert list of quests to a JSON string
-    quest_json = json.dumps(quest_data)
+@app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
+@login_required
+def update_quest_page(quest_id):
+    form = QuestProvideForm()
+    quest = session_quest.query(Quest).filter_by(id=quest_id).first()
+    if form.validate_on_submit():
+        quest.latitude = form.latitude.data
+        quest.longitude = form.longitude.data
+        quest.description = form.description.data
+        quest.job_name = form.job_name.data
+        quest.salary = form.salary.data
+        session_quest.commit()
+        return redirect(url_for('quest_tracker_page'))
+    return render_template('update_quest.html', form=form, quest=quest)
 
-    # Pass quest_json to the template
-    return render_template('index.html', quests=quest_json)
 
 
 @app.route('/chat')

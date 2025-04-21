@@ -26,6 +26,7 @@
             <a href="/quest_giver">Quest Up</a>
             <a href="/chat">Tavern</a>
             <a href="/logout">Log Out</a>
+            <a href="/quest_tracker" class="other-page">Quest Tracker</a>
         </div>
     
         <!-- Mobile Menu Button -->
@@ -44,6 +45,9 @@
                 </div>
                 <div class="header-home">
                     <a href="/chat" class="other-page">Tavern</a>
+                </div>
+                <div class="header-home">
+                    <a href="/quest_tracker" class="other-page">Quest Tracker</a>
                 </div>
         
                 <div class="right-content">
@@ -64,15 +68,6 @@
                 {% endif %}
         
             </header>
-                <!-- sidebar - only show on specific pages -->
-                {% if request.path != '/chat' %}
-                <div class="place-holder-status">
-                </div>
-        
-                <div class="quest-near-holder">
-                </div>
-                {% endif %}
-           
         
                     <!-- content of a page -->
             <div class="content">
@@ -81,8 +76,23 @@
             </div>
         </div>
 
-    <script src="../static/js/sidebar.js"></script>
+        <div class="right-content">
+            <li>
+                <a href="/logout">
+                    <span class="nav-item">Log Out</span>
+                </a>
+            </li>
+        </div>
+
+        <!-- sidebar - only show on specific pages -->
+        {% if request.path != '/chat' %}
+        <div class="place-holder-status">
+        </div>
+
+        <div class="quest-near-holder">
+        </div>
+        {% endif %}
+
+
 </body>
 </html>
-
-
