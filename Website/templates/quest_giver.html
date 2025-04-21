@@ -25,7 +25,7 @@
     }
 
     .sidebar {
-        height: 100vh;
+        height: 120vh;
         background-color: #f0f0f0;
         padding-top: 1rem;
         border-right: 1px solid #dee2e6;
@@ -100,7 +100,7 @@
 </head>
 <body>
   <nav class="navbar navbar-light bg-white px-3">
-    <span class="navbar-brand mb-0 h1">LogiTrack</span>
+    <span class="navbar-brand mb-0 h1">Adventurer Guild</span>
     <div class="d-flex align-items-center">
       <span class="me-3">Provider</span>
       <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
@@ -111,42 +111,52 @@
     <div class="row">
       <div class="col-md-2 sidebar">
         <a href="#"><i class='bx bx-home-alt'></i> Dashboard</a>
-        <a href="#"><i class='bx bx-cog'></i> Settings</a>
-        <a href="#"><i class='bx bx-box'></i> Products</a>
-        <a href="#"><i class='bx bx-cart'></i> Orders</a>
-        <a href="#" class="active"><i class='bx bx-map-pin'></i> Address Form</a>
-        <a href="#"><i class='bx bx-archive'></i> Stock Form</a>
+        <a href="/quest_giver" class="active"><i class='bx bx-map-pin'></i> Quest Form</a>
         <hr />
-        <a href="#"><i class='bx bx-log-out'></i> Log Out</a>
+        <a href="/logout"><i class='bx bx-log-out'></i> Log Out</a>
       </div>
 
       <div class="col-md-10 py-4 px-5">
-        <div class="form-section-title">Address Information</div>
+        <div class="form-section-title">Quest Creating Information</div>
         <p class="form-description">
-          Set your business location to help with logistics planning and routing.
+          Set your quest location, and add details on it for adventurers to find it easily.
+          <br>Make sure to set the location correctly, as it will be used for quest tracking.
         </p>
 
         <div class="form-container">
           <div class="form-section-title">Location Details</div>
           <p class="form-description">
-            Enter your business name and location coordinates. You can also set your location by clicking on the map.
+            Enter your name and location coordinates. You can also set your location by clicking on the map.
           </p>
 
-          <form>
-            <div class="mb-3">
-              <label for="businessName" class="form-label">Business/User Name *</label>
-              <input type="text" class="form-control" id="businessName" placeholder="Business Name"/>
-            </div>
+          <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                  {{ form.job_name.label(class="form-label") }}
+                  {{ form.job_name(class="form-control") }}
+                </div>
+              </div>
 
             <div class="row">
               <div class="col-md-6 mb-3">
-                <label for="latitude" class="form-label">Latitude *</label>
-                <input type="text" class="form-control" id="latitude" value="10.768753"/>
+                {{ form.latitude.label(class="form-label") }}
+                {{ form.latitude(class="form-control") }}
               </div>
               <div class="col-md-6 mb-3">
-                <label for="longitude" class="form-label">Longitude *</label>
-                <input type="text" class="form-control" id="longitude" value="106.683483"/>
+                {{ form.longitude.label(class="form-label") }}
+                {{ form.longitude(class="form-control") }}
               </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.salary.label(class="form-label") }}
+                {{ form.salary(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control") }}
             </div>
 
             <div id="map" class="leaflet-container"></div>
@@ -160,29 +170,127 @@
       </div>
     </div>
   </div>
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+<script>
+    // Map and key
+    const key = 'oNadPeTD0zNYEj6uEZwO';
+    var map = L.map('map').setView([10.7683, 106.6758], 15); // Initial position
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-  <script>
-    const map = L.map("map").setView([10.768753, 106.683483], 13);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors",
+    // OSM layer
+    var Map_layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
 
+    // Google Street view (HTTPS URL)
+    var googleStreets = L.tileLayer('https://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+            attribution: '&copy; Google'
+    });
+
+    // Add Google Street layer (optional: add based on user selection)
+    googleStreets.addTo(map); // Initial layer set to Google
+
+    // Initialize marker icons
+    var myIcon = L.icon({
+            iconUrl:  '../static/images/adventurer_pin_new.png',
+            iconSize: [50, 50],
+    });
+
+    var Quest = L.icon({
+            iconUrl: '../static/images/quest.png',
+            iconSize: [50, 50],
+    });
+
+    // Marker and declare Popup
+    var my_location = L.marker([10.7683, 106.6758], {icon: myIcon}).addTo(map);
+    my_location.bindPopup("<b style='color: Red'>Adventurer!</b><br> <a style='color: black'>This is where you are</a>").openPopup();
+
+    // Geo-location handling
+    if (!navigator.geolocation) {
+            console.log("Your browser doesn't support location feature!")
+    } else {
+            navigator.geolocation.getCurrentPosition(getPosition, handleError, {});
+    }
+
+    function getPosition(position) {
+            if (position.coords.latitude && position.coords.longitude) {
+                    var lat = position.coords.latitude;
+                    var long = position.coords.longitude;
+
+                    my_location.setLatLng([lat, long]);
+                    map.setView([lat, long], map.getZoom());
+            }
+    }
+
+    function handleError(error) {
+            console.error("Geolocation error: ", error);
+            if (error.code === error.PERMISSION_DENIED) {
+                    alert("Geolocation permission denied. Please allow access to your location.");
+            }
+    }
+
+    // Layers control setup
+    var baseMaps = {
+            "<span style='color: green; font-size: 16px;'>OSM</span>": Map_layer,
+            "<span style='color: blue; font-size: 15px;'>Google</span>": googleStreets
+    };
+
+    var Quest_Location = L.marker([10.7683, 106.6758], {icon: Quest});
+    var overlayMaps = {
+            "<span style='color: red; font-size: 13px;'>Location</span>": my_location,
+            "<span style='color: red; font-size: 16px;'>Quest</span>": Quest_Location
+    };
+
+    L.control.layers(baseMaps, overlayMaps, {collapsed: false}).addTo(map);
+
+    // Click on map
+    var popup = L.popup();
+    function onMapClick(e) {
+            var coord = e.latlng;
+            var lat = coord.lat;
+            var lng = coord.lng;
+            popup
+                    .setLatLng(e.latlng)
+                    .setContent(
+                            "<h3> Your Location </h3>" +
+                            "Latitude: " +
+                            lat +
+                            "<br> Longitude:  " +
+                            lng +
+                            '<br><a href="https://www.google.com/maps/search/?api=1&query=' +
+                            lat +
+                            "," +
+                            lng +
+                            '" target="_blank">Open in Google Maps</a>'
+                    )
+                    .openOn(map);
+
+            // Update form fields
+            document.getElementById("latitude").value = lat.toFixed(6);
+            document.getElementById("longitude").value = lng.toFixed(6);
+    }
+
+    map.on('click', onMapClick);
+
+    // Draggable marker
     const marker = L.marker([10.768753, 106.683483], { draggable: true }).addTo(map);
 
     marker.on("dragend", function (e) {
-      const latlng = marker.getLatLng();
-      document.getElementById("latitude").value = latlng.lat.toFixed(6);
-      document.getElementById("longitude").value = latlng.lng.toFixed(6);
+            const latlng = marker.getLatLng();
+            document.getElementById("latitude").value = latlng.lat.toFixed(6);
+            document.getElementById("longitude").value = latlng.lng.toFixed(6);
     });
 
     map.on("click", function (e) {
-      marker.setLatLng(e.latlng);
-      document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
-      document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+            marker.setLatLng(e.latlng);
+            document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
+            document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
     });
-  </script>
+</script>
+
+
 </body>
 </html>
