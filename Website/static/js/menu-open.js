@@ -1,8 +1,10 @@
 function toggleSidebar() {
-    let sidebar = document.getElementById("sidebar");
-    if (sidebar.style.left === "-250px") {
-        sidebar.style.left = "0"; // Open sidebar
+    const sidebar = document.getElementById('mobile-sidebar');
+    const mainContent = document.getElementById('main-content');
+    if (sidebar && mainContent) {
+        sidebar.classList.toggle('active');
+        mainContent.classList.toggle('blurred');
     } else {
-        sidebar.style.left = "-250px"; // Close sidebar
+        console.error("Sidebar or Main Content element not found!");
     }
 }
