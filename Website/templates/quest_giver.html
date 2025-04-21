@@ -1,158 +1,188 @@
-{% extends 'questgiver_base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LogiTrack - Address Form</title>
 
-{% block title %}
-    Quest Giver
-{% endblock %}
-{% block content %}
-<div class="map-task-wrapper"></div>
-    <div class="main-content">
-        <main class="container">        
-            <div class="map-placeholder">
-                <div id="map" style="height: 470px;"></div> <!-- Set height for map -->
-                <script>
-                    // Map and key
-                    const key = 'oNadPeTD0zNYEj6uEZwO';
-                    var map = L.map('map').setView([10.7683, 106.6758], 15); // Initial position
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
 
-                    // OSM layer
-                    var Map_layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        maxZoom: 19,
-                        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                    }).addTo(map);
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
 
-                    // Google Street view (HTTPS URL)
-                    var googleStreets = L.tileLayer('https://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}', {
-                        maxZoom: 20,
-                        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
-                        attribution: '&copy; Google'
-                    });
+  <!-- Boxicons for icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
 
-                    // Add Google Street layer (optional: add based on user selection)
-                    googleStreets.addTo(map); // Initial layer set to Google
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
 
-                    // Initialize marker icons
-                    var myIcon = L.icon({
-                        iconUrl:  '../static/images/adventurer_pin_new.png', // Corrected property name
-                        iconSize: [50, 50],
-                    });
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
 
-                    var Quest = L.icon({
-                        iconUrl: '../static/images/quest.png', // Corrected property name
-                        iconSize: [50, 50],
-                    });
+    .sidebar {
+        height: 100vh;
+        background-color: #f0f0f0;
+        padding-top: 1rem;
+        border-right: 1px solid #dee2e6;
+        width: 250px;
+        font-size: 16px;
+      }
+      
+      .sidebar a {
+        position: relative;
+        color: #343a40;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 15px;
+        border-radius: 4px;
+        margin-left: 10px;
+        width: 80%;
+        transition: background-color 0.2s ease;
+      }
 
-                    // Marker and declare Popup
-                    var my_location = L.marker([10.7683, 106.6758], {icon: myIcon}).addTo(map);
-                    my_location.bindPopup("<b style='color: Red'>Adventurer!</b><br> <a style='color: black'>This is where you are</a>").openPopup(); // Fixed closing tag
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #343a40;
+      color: #fff;
+    }
 
-                    // Geo-location handling
-                    if (!navigator.geolocation) {
-                        console.log("Your browser doesn't support location feature!")
-                    } else {
-                        // Attempt to get the user's location
-                        navigator.geolocation.getCurrentPosition(getPosition, handleError, {
-                        });
-                    }
+    .navbar-brand {
+      margin-left: 0.5rem;
+      font-weight: 600;
+    }
 
-                    function getPosition(position) {
-                        if (position.coords.latitude && position.coords.longitude) {
-                            var lat = position.coords.latitude;
-                            var long = position.coords.longitude;
-                            var accuracy = position.coords.accuracy;
+    .navbar {
+      border-bottom: 1px solid #dee2e6;
+    }
 
-                            // Update marker position to the user's location
-                            my_location.setLatLng([lat, long]); // Move marker to new position
-                            map.setView([lat, long], map.getZoom()); // Center map to new position without changing zoom
+    .form-container {
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      max-width: 1000px;
+    }
 
-                            console.log("Your coordinates are: lat: " + lat + " long: " + long);
-                        }
-                    }
+    .leaflet-container {
+      height: 400px;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
 
-                    // Handle geolocation errors
-                    function handleError(error) {
-                        console.error("Geolocation error: ", error);
-                        if (error.code === error.PERMISSION_DENIED) {
-                            alert("Geolocation permission denied. Please allow access to your location.");
-                        } else if (error.code === error.TIMEOUT) {
-                            alert("Geolocation request timed out. Please try again.");
-                        } else {
-                            alert("An error occurred while retrieving your location.");
-                        }
-                    }
+    .form-section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
 
-                    // Layers control setup
-                    var baseMaps = {
-                        "<span style='color: green; font-size: 16px;'>OSM</span>": Map_layer,
-                        "<span style='color: blue; font-size: 15px;'>Google</span>": googleStreets
-                    };
+    .form-description {
+      color: #6c757d;
+      margin-bottom: 1.5rem;
+    }
 
-                    // Define Quest_Location marker
-                    var Quest_Location = L.marker([10.7683, 106.6758], {icon: Quest})
-                    
-                    var overlayMaps = {
-                        "<span style='color: red; font-size: 13px;'>Location</span>": my_location,
-                        "<span style='color: red; font-size: 16px;'>Quest</span>": Quest_Location
-                    };
+    .btn-primary {
+      background-color: #343a40;
+      border: none;
+    }
 
-                    // Add control layers after map initialization
-                    L.control.layers(baseMaps, overlayMaps, {collapsed: false}).addTo(map);
-
-                    //click on map
-                    var popup = L.popup();
-                    function onMapClick(e) {
-                        var coord = e.latlng;
-                        var lat = coord.lat;
-                        var lng = coord.lng;
-                        popup
-                            .setLatLng(e.latlng)
-                            .setContent(
-                                "<h3> Your Location </h3>" +
-                                "Latitude: " +
-                                lat +
-                                "<br> Longitude:  " +
-                                lng +
-                                '<br><a href="https://www.google.com/maps/search/?api=1&query=' +
-                                lat +
-                                "," +
-                                lng +
-                                '" target="_blank">Open in Google Maps</a>'
-                            )
-                            .openOn(map);
-                    }
-                        
-                    map.on('click', onMapClick);
-
-
-                    //search bar 
-                    L.Control.geocoder().addTo(map);
-
-                </script>
-            </div>
-        </main>
+    .btn-primary:hover {
+      background-color: #23272b;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-light bg-white px-3">
+    <span class="navbar-brand mb-0 h1">LogiTrack</span>
+    <div class="d-flex align-items-center">
+      <span class="me-3">Provider</span>
+      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
     </div>
+  </nav>
 
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-2 sidebar">
+        <a href="#"><i class='bx bx-home-alt'></i> Dashboard</a>
+        <a href="#"><i class='bx bx-cog'></i> Settings</a>
+        <a href="#"><i class='bx bx-box'></i> Products</a>
+        <a href="#"><i class='bx bx-cart'></i> Orders</a>
+        <a href="#" class="active"><i class='bx bx-map-pin'></i> Address Form</a>
+        <a href="#"><i class='bx bx-archive'></i> Stock Form</a>
+        <hr />
+        <a href="#"><i class='bx bx-log-out'></i> Log Out</a>
+      </div>
 
-    <!--  -->
-    <div class="task-form">
-        <form method="POST">
-            {{ form.hidden_tag() }}
-            <div>
-                {{ form.job_name.label }} {{ form.job_name(class="form-control") }}
+      <div class="col-md-10 py-4 px-5">
+        <div class="form-section-title">Address Information</div>
+        <p class="form-description">
+          Set your business location to help with logistics planning and routing.
+        </p>
+
+        <div class="form-container">
+          <div class="form-section-title">Location Details</div>
+          <p class="form-description">
+            Enter your business name and location coordinates. You can also set your location by clicking on the map.
+          </p>
+
+          <form>
+            <div class="mb-3">
+              <label for="businessName" class="form-label">Business/User Name *</label>
+              <input type="text" class="form-control" id="businessName" placeholder="Business Name"/>
             </div>
-            <div>
-                {{ form.description.label }} {{ form.description(class="form-control") }}
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="latitude" class="form-label">Latitude *</label>
+                <input type="text" class="form-control" id="latitude" value="10.768753"/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="longitude" class="form-label">Longitude *</label>
+                <input type="text" class="form-control" id="longitude" value="106.683483"/>
+              </div>
             </div>
-            <div>
-                {{ form.latitude.label }} {{ form.latitude(class="form-control") }}
+
+            <div id="map" class="leaflet-container"></div>
+
+            <div class="mt-4 d-flex justify-content-between">
+              <button type="reset" class="btn btn-outline-secondary">Reset Form</button>
+              <button type="submit" class="btn btn-primary">Save Location</button>
             </div>
-            <div>
-                {{ form.longitude.label }} {{ form.longitude(class="form-control") }}
-            </div>
-            <div>
-                {{ form.salary.label }} {{ form.salary(class="form-control") }}
-            </div>
-            <button type="submit" class="btn">Submit Quest</button>
-        </form>
+          </form>
+        </div>
+      </div>
     </div>
-</div>
-{% endblock %}
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("map").setView([10.768753, 106.683483], 13);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
+
+    const marker = L.marker([10.768753, 106.683483], { draggable: true }).addTo(map);
+
+    marker.on("dragend", function (e) {
+      const latlng = marker.getLatLng();
+      document.getElementById("latitude").value = latlng.lat.toFixed(6);
+      document.getElementById("longitude").value = latlng.lng.toFixed(6);
+    });
+
+    map.on("click", function (e) {
+      marker.setLatLng(e.latlng);
+      document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
+      document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+    });
+  </script>
+</body>
+</html>

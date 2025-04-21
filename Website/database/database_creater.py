@@ -8,6 +8,7 @@ from datetime import datetime
 # Add these imports at the top of the file
 from wtforms import FileField
 from flask_wtf.file import FileField, FileAllowed
+from sqlalchemy.orm import relationship
 
 # User Authentication Database
 db_url = "sqlite:///Website/database/Username_login.db"
@@ -25,6 +26,7 @@ class User(Base, UserMixin):
     is_verified = Column(Boolean, default=False)
     two_fa_auth = Column(Boolean, default=True)
     avatar = Column(String(length=200), nullable=True)  # Add this line
+
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
@@ -82,6 +84,7 @@ class Quest(BaseQuest):
     description = Column(String(100), nullable=False)  # Keep only one definition
     job_name = Column(String(100), nullable=False)  # Keep only one definition
     salary = Column(Float, nullable=False)
+
 
 
 class QuestProvideForm(FlaskForm):
