@@ -25,6 +25,7 @@
             <a href="/home">Quest On</a>
             <a href="/quest_giver">Quest Up</a>
             <a href="/chat">Tavern</a>
+            <a href="/quest_tracker" class="other-page">Quest Tracker</a>
             <a href="/logout">Log Out</a>
         </div>
     
@@ -36,14 +37,17 @@
                     <img src="../static/images/logo-name.png">
                 </a>
                 <div class="header-home">
-                    <a href="/home" class="main-page">Quest On</a>
-                    <div class="arrow"></div>
+                    <a href="/home" class="other-page">Quest On</a>
                 </div>
                 <div class="header-home">
                     <a href="/quest_giver" class="other-page">Quest Up</a>
                 </div>
                 <div class="header-home">
-                    <a href="/chat" class="other-page">Tavern</a>
+                    <a href="/chat" class="main-page">Tavern</a>
+                    <div class="arrow"></div>
+                </div>
+                <div class="header-home">
+                    <a href="/quest_tracker" class="other-page">Quest Tracker</a>
                 </div>
         
                 <div class="right-content">
@@ -64,15 +68,6 @@
                 {% endif %}
         
             </header>
-                <!-- sidebar - only show on specific pages -->
-                {% if request.path != '/chat' %}
-                <div class="place-holder-status">
-                </div>
-        
-                <div class="quest-near-holder">
-                </div>
-                {% endif %}
-           
         
                     <!-- content of a page -->
             <div class="content">
