@@ -97,8 +97,10 @@ class QuestProvideForm(FlaskForm):
     salary = FloatField(validators=[InputRequired()])
     submit = SubmitField('Create Quest')
 
-BaseQuest.metadata.create_all(engine_quest)
+class QuestCompleteForm(FlaskForm):
+    pass
 
+BaseQuest.metadata.create_all(engine_quest)
 
 # Add this to your existing forms in database_creater.py
 

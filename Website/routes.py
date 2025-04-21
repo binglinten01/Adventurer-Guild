@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
 from datetime import datetime
 from Website import socketio
-from Website.database.database_creater import ChatMessage
+from Website.database.database_creater import ChatMessage, QuestCompleteForm
 from Website.iot import IoTManager, iot_manager
 from flask import jsonify
 import json
@@ -315,7 +315,35 @@ def update_quest_page(quest_id):
         return redirect(url_for('quest_tracker_page'))
     return render_template('update_quest.html', form=form, quest=quest)
 
-
+@app.route('/quest_completed/<int:quest_id>', methods=['POST'])
+@login_required
+def quest_completed(quest_id):
+    form = QuestCompleteForm()
+    if form.validate_on_submit():
+        quest = session_quest.query(Quest).filter_by(id=quest_id).first()
+        if quest:
+            adventurer = quest.assigned_to
+            user = session.query(User).filter_by(username=adventurer).first()
+            
+            if user:
+                user.balance += quest.salary
+                user.earned += quest.salary
+                user.completed_quests += 1
+                session.commit()
+                flash(f"Quest completed! {quest.salary} has been added to your balance.", "success")
+            else:
+                flash("Adventurer not found.", "error")
+                return redirect(url_for('quest_tracker_page'))
+                
+            session_quest.delete(quest)
+            session_quest.commit()
+            
+        else:
+            flash("Quest not found.", "error")
+    else:
+        flash("Invalid form submission.", "error")
+        
+    return redirect(url_for('quest_tracker_page'))
 
 @app.route('/chat')
 @login_required
