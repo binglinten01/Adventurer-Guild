@@ -285,18 +285,15 @@ def quest_giver_page():
             latitude=form.latitude.data,
             longitude=form.longitude.data,
             description=form.description.data,
-            job_name = form.job_name.data,
-            salary = form.salary.data
+            job_name=form.job_name.data,
+            salary=form.salary.data
         )
         session_quest.add(new_quest)
         session_quest.commit()
-    return render_template('quest_giver.html', form=form)  # Pass the form to the template
+        return redirect('/quest_giver')  # Redirect after POST (important best practice)
 
-@app.route('/quest_tracker', methods=['GET', 'POST'])
-@login_required
-def quest_tracker_page():
-    quests = session_quest.query(Quest).all()  # Query all quests
-    return render_template('quest_tracker.html', quests=quests)
+    quests = session_quest.query(Quest).all()  # Fetch all quests (both for GET and POST after saving)
+    return render_template('quest_giver.html', form=form, quests=quests)
 
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
 @login_required
