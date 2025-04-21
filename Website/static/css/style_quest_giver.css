@@ -212,6 +212,7 @@ section{
 }
 
 .map-placeholder {
+    order: 2;
     width: 1020px;
     max-width: 100%; /* Allow it to scale horizontally */
     height: 500px; /* Fixed height */
@@ -233,6 +234,7 @@ section{
     border-radius: 20px;
 }
 .task-form {
+    order: 1;
     max-width: 1020px;
     max-height: 100vh;
     margin: 50px auto 100px auto; /* Center it and give spacing below and above */
