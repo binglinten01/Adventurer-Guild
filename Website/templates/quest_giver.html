@@ -18,7 +18,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
 
   <style>
+    .row{
+      flex-wrap: nowrap;
+    }
     body {
+      overflow-x:hidden;
       font-family: 'Poppins', sans-serif;
       background-color: #f8f9fa;
       color: #212529;
@@ -30,7 +34,7 @@
       border-right: 1px solid #dee2e6;
       width: 250px;
       font-size: 16px;
-      height: 145vh; /* Adjust height to take up the full viewport height */
+      height: auto; /* Adjust height to take up the full viewport height */
       top: 0;
       left: 0;
       overflow-y: auto; /* Add scroll if content overflows */
@@ -93,10 +97,6 @@
     .btn-primary {
       background-color: #343a40;
       border: none;
-    }
-
-    .btn-primary:hover {
-      background-color: #23272b;
     }
   </style>
 </head>
