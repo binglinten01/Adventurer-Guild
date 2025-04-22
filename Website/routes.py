@@ -302,7 +302,7 @@ def quest_giver_page():
             description=form.description.data,
             job_name=form.job_name.data,
             salary=form.salary.data,
-            name=current_user.username  # Use the logged-in user's username
+            created_by=current_user.username  # Use the logged-in user's username
         )
         session_quest.add(new_quest)  # Add the quest to the session
         session_quest.commit()       # Commit the transaction to save the quest
@@ -322,11 +322,11 @@ def accept_quest_page(quest_id):
     if quest:
         # Update the quest with the adventurer's username
         quest.assigned_to = current_user.username
-        session_quest.commit()        
+        session_quest.commit()
         flash("Quest accepted successfully!", "success")
     else:
         flash("Quest not found.", "error")
-    return redirect(url_for('home_page'))
+    return redirect(url_for('dashboard_page'))
 
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
 @login_required

@@ -26,6 +26,7 @@ class User(Base, UserMixin):
     is_verified = Column(Boolean, default=False)
     two_fa_auth = Column(Boolean, default=True)
     avatar = Column(String(length=200), nullable=True)  # Add this line
+    current_quest_id = Column(Integer, nullable=True)
     balance = Column(Float, default=0.0)
     earned = Column(Float, default=0.0)
     quests_completed = Column(Integer, default=0)
