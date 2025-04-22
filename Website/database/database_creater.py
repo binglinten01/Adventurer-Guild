@@ -33,6 +33,7 @@ class User(Base, UserMixin):
     earned = Column(Float, default=0.0)
     quests_completed = Column(Integer, default=0)
     quests_created = Column(Integer, default=0)
+    quests_accepted = Column(Integer, default=0)
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])

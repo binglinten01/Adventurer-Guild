@@ -18,6 +18,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
 
   <style>
+    .row {
+      flex-wrap: nowrap;
+    }
     body {
       overflow-x: hidden;
       font-family: 'Poppins', sans-serif;
@@ -143,25 +146,11 @@
         <!-- Header Section -->
         <div class="form-section-title">Dashboard ❤️</div>
         <p class="form-description">
-          Welcome back. Here's an overview of your Adeventurer life.
+          Hello, {{user}}! Here's an overview of your Adeventurer life.
         </p>
 
         <!-- Row with four containers -->
         <div class="d-flex justify-content-between gap-3 mb-4">
-          <div class="stat-container">
-            <div>
-              <h5>Quests Finished 🎉</h5>
-              <p>{{quests_completed}}</p>
-            </div>
-            <i class='bx bx-check-circle'></i>
-          </div>
-          <div class="stat-container">
-            <div>
-              <h5>Quests Created 📜</h5>
-              <p>{{quests_created}}</p>
-            </div>
-            <i class='bx bx-bookmark-plus'></i>
-          </div>
           <div class="stat-container">
             <div>
               <h5>Rank 🏆</h5>
@@ -176,6 +165,29 @@
             </div>
             <i class='bx bx-dollar-circle'></i>
           </div>
+          <div class="stat-container">
+            <div>
+              <h5>Quests Finished 🎉</h5>
+              <p>{{quests_completed}}</p>
+            </div>
+            <i class='bx bx-check-circle'></i>
+          </div>
+          <div class="stat-container">
+            <div>
+              <h5>Quests Accepted 📜</h5>
+              <p>{{quests_accepted}}</p>
+            </div>
+            <i class='bx bx-bookmark-check'></i>
+          </div>
+          <div class="stat-container">
+            <div>
+              <h5>Quests Created 📜</h5>
+              <p>{{quests_created}}</p>
+            </div>
+            <i class='bx bx-bookmark-plus'></i>
+          </div>
+          
+          
         </div>
 
         <!-- Map Container -->
@@ -277,17 +289,16 @@
             
             // Bind a popup with quest details
             questLocation.bindPopup(`
-            <span style='color: #c0a650; font-size: 13px;'>Quest Provider: </span><b>${quest.created_by}</b><br>
-              <span style="color: #c0a650; font-size: 13px;">Quest ID: </span><b>${quest.id}</b><br>
+            <span style="color: red; font-size: 13px;">Quest: </span><b>${quest.job_name}</b><br>
             <span style="color: blue; font-size: 13px;">Description: </span><b>${quest.description}</b><br>
-              <span style="color: red; font-size: 13px;">Quest: </span><b>${quest.job_name}</b><br>
-              <span style="color: green; font-size: 13px;">Salary: </span>${quest.salary}$<br>
-              <form method="POST" action="/accept_quest/${quest.id}" style="display:inline;">
-                  <button type="submit" onclick="return confirm('Are you sure you want to accept this quest?');"
-                  style="background-color: green; color: white; border: none; padding: 5px 10px; border-radius: 5px; margin-top: 5px;">
-                  Accept
-                  </button>
-              </form>
+            <span style="color: green; font-size: 13px;">Salary: </span>${quest.salary}$<br>
+            <span style='color: #c0a650; font-size: 13px;'>Quest Provider: </span><b>${quest.created_by}</b><br>
+            <form method="POST" action="/accept_quest/${quest.id}" style="display:inline;">
+                <button type="submit" onclick="return confirm('Are you sure you want to accept this quest?');"
+                style="background-color: green; color: white; border: none; padding: 5px 10px; border-radius: 5px; margin-top: 5px;">
+                Accept
+                </button>
+            </form>
             `);
             // Extend the bounds to include this marker's position
             bounds.extend(questLocation.getLatLng());

@@ -70,7 +70,7 @@ def dashboard_page():
             'job_name': quest.job_name,
             'description': quest.description,
             'salary': quest.salary,
-            'name': quest.created_by,
+            'created_by': quest.created_by,
         } for quest in quests]
         
         # Convert list of quests to a JSON string
@@ -83,7 +83,8 @@ def dashboard_page():
     quests_completed = current_user.quests_completed
     quests_created = current_user.quests_created
     user = current_user.username
-    return render_template('dashboard.html', quests=quest_json, balance=balance, earned=earned, quests_completed=quests_completed, quests_created=quests_created, user=user)
+    quests_accepted = current_user.quests_accepted
+    return render_template('dashboard.html', quests_accepted=quests_accepted, quests=quest_json, balance=balance, earned=earned, quests_completed=quests_completed, quests_created=quests_created, user=user)
 
 @app.route('/about')
 def about_page():
@@ -303,6 +304,9 @@ def quest_giver_page():
         session_quest.add(new_quest)  # Add the quest to the session
         session_quest.commit()       # Commit the transaction to save the quest
 
+        current_user.quests_created += 1  # Increment the user's quest count
+        session.commit()
+
         return redirect('/quest_giver')  # Redirect after POST (important best practice)
 
     # Fetch all quests (both for GET and POST after saving)
@@ -319,6 +323,11 @@ def accept_quest_page(quest_id):
         # Update the quest with the adventurer's username
         quest.assigned_to = current_user.username
         session_quest.commit()
+        
+        current_user.current_quest_id = quest_id
+        current_user.quests_accepted += 1
+        session.commit()
+        
         flash("Quest accepted successfully!", "success")
     else:
         flash("Quest not found.", "error")

@@ -210,6 +210,7 @@
                     <th>Longitude</th>
                     <th>Description</th>
                     <th>Salary</th>
+                    <th>Assigned To</th>
                     <th style="min-width: 200px;">Actions</th>
                   </tr>
                 </thead>
@@ -221,6 +222,7 @@
                       <td>{{ quest.longitude }}</td>
                       <td>{{ quest.description }}</td>
                       <td>{{ quest.salary }}</td>
+                      <td>{{ quest.assigned_to }}</td>
                       <td>
                         <div class="d-flex flex-wrap gap-1">
                           <a href="{{ url_for('update_quest_page', quest_id=quest.id) }}" class="btn btn-success btn-sm">Update</a>
