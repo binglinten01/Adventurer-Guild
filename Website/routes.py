@@ -304,8 +304,9 @@ def dashboard_page():
     earned = current_user.earned
     quests_completed = current_user.quests_completed
     quests_created = current_user.quests_created
+    user = current_user.username
     
-    return render_template('dashboard.html', quests_completed=quests_completed, quests_created=quests_created, balance=balance, earned=earned)
+    return render_template('dashboard.html', user=user, quests_completed=quests_completed, quests_created=quests_created, balance=balance, earned=earned)
 
 @csrf.exempt
 @app.route('/accept_quest/<int:quest_id>', methods=['POST'])
