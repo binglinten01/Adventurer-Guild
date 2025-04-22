@@ -107,8 +107,8 @@
   <nav class="navbar navbar-light bg-white px-3">
     <span class="navbar-brand mb-0 h1"><a href="/" style="text-decoration: none; color: inherit;">Adventurer Guild</a></span>
     <div class="d-flex align-items-center">
-      <span class="me-3">Provider</span>
-      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
+      <span class="me-3">{{current_user.username}}</span>
+      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">{{ current_user.username[:1].upper() }}{{ current_user.username.split(' ')[-1][:1].upper() }}</div>
     </div>
   </nav>
 
