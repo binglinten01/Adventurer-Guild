@@ -1,4 +1,4 @@
-from Website import app, bcrypt, api_key
+from Website import app, bcrypt, api_key, csrf
 from flask import render_template, redirect, url_for, flash, jsonify, request, session as flask_session
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest, TwoFAForm,AvatarUploadForm
@@ -63,6 +63,7 @@ def home_page():
     try:
         quests = session.query(Quest).all()  # Query all quests
         quest_data = [{
+            'id': quest.id,
             'latitude': quest.latitude,
             'longitude': quest.longitude,
             'job_name': quest.job_name,
@@ -298,7 +299,27 @@ def quest_giver_page():
 @app.route('/dashboard', methods=['GET'])
 @login_required
 def dashboard_page():
-    return render_template('dashboard.html')
+    
+    balance = current_user.balance
+    earned = current_user.earned
+    quests_completed = current_user.quests_completed
+    quests_created = current_user.quests_created
+    
+    return render_template('dashboard.html', quests_completed=quests_completed, quests_created=quests_created, balance=balance, earned=earned)
+
+@csrf.exempt
+@app.route('/accept_quest/<int:quest_id>', methods=['POST'])
+@login_required
+def accept_quest_page(quest_id):
+    quest = session_quest.query(Quest).filter_by(id=quest_id).first()
+    if quest:
+        # Update the quest with the adventurer's username
+        quest.assigned_to = current_user.username
+        session_quest.commit()        
+        flash("Quest accepted successfully!", "success")
+    else:
+        flash("Quest not found.", "error")
+    return redirect(url_for('home_page'))
 
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
 @login_required
@@ -333,8 +354,6 @@ def quest_completed_page(quest_id):
             
             session_quest.delete(quest)
             session_quest.commit()
-        else:
-            flash("Adventurer not found.", "error")
     else:
         flash("Quest not found.", "error")
     return redirect(url_for('quest_giver_page'))
