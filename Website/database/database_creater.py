@@ -82,6 +82,7 @@ session_quest = SessionQuest()
 class Quest(BaseQuest):
     __tablename__ = 'quest'
     id = Column(Integer, primary_key=True)
+    created_by = Column(String(100), nullable=False)
     latitude = Column(Float, nullable=False)
     longitude = Column(Float, nullable=False)
     description = Column(String(100), nullable=False)  # Keep only one definition
