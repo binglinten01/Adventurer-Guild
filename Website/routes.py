@@ -312,10 +312,44 @@ def update_quest_page(quest_id):
         quest.job_name = form.job_name.data
         quest.salary = form.salary.data
         session_quest.commit()
+        
         return redirect(url_for('quest_tracker_page'))
     return render_template('update_quest.html', form=form, quest=quest)
 
+@app.route('/quest_completed/<int:quest_id>', methods=['POST'])
+@login_required
+def quest_completed_page(quest_id):
+    quest = session_quest.query(Quest).filter_by(id=quest_id).first()
+    if quest:
+        adventurer_username = quest.assigned_to
+        adventurer = session.query(User).filter_by(username=adventurer_username).first()
+        
+        if adventurer:
+            adventurer.balance += quest.salary
+            adventurer.earned += quest.salary
+            adventurer.quests_completed += 1
+            session.commit()
+            flash(f"Quest completed! {quest.salary} has been added to your balance.", "success")
+            
+            session_quest.delete(quest)
+            session_quest.commit()
+        else:
+            flash("Adventurer not found.", "error")
+    else:
+        flash("Quest not found.", "error")
+    return redirect(url_for('quest_giver_page'))
 
+@app.route('/delete_quest/<int:quest_id>', methods=['POST'])
+@login_required
+def delete_quest_page(quest_id):
+    quest = session_quest.query(Quest).filter_by(id=quest_id).first()
+    if quest:
+        session_quest.delete(quest)
+        session_quest.commit()
+        flash("Quest deleted successfully!", "success")
+    else:
+        flash("Quest not found.", "error")
+    return redirect(url_for('quest_giver_page'))
 
 @app.route('/chat')
 @login_required

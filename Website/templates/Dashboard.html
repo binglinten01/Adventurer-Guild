@@ -19,41 +19,39 @@
       font-family: 'Poppins', sans-serif;
       background-color: #f8f9fa;
       color: #212529;
+      margin: 0;
       overflow-x: hidden;
     }
 
     .navbar {
       border-bottom: 1px solid #dee2e6;
-    }
-
-    .navbar-brand {
-      margin-left: 0.5rem;
-      font-weight: 600;
+      z-index: 1000;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
     }
 
     .sidebar {
-        background-color: #FBFBFB;
-        padding-top: 1rem;
-        border-right: 1px solid #dee2e6;
-        width: 250px;
-        font-size: 16px;
-        height: auto; /* Adjust height to take up the full viewport height */
-        top: 0;
-        left: 0;
-        overflow-y: auto; /* Add scroll if content overflows */
+      background-color: #FBFBFB;
+      border-right: 1px solid #dee2e6;
+      width: 250px;
+      height: 100vh; /* Full height minus navbar */
+      position: fixed;
+      top: 52px;
+      left: 0;
+      overflow-y: auto;
     }
 
     .sidebar a {
-      position: relative;
       color: #6e7174;
       text-decoration: none;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 15px;
+      padding: 10px 15px;
       border-radius: 4px;
-      margin-left: 10px;
-      width: 80%;
+      margin: 5px 10px;
       transition: background-color 0.2s ease;
     }
 
@@ -66,89 +64,83 @@
       color: #090909;
     }
 
-    .content {
-      margin-left: 250px;
+    .sidebar hr {
+      width: 80%;
+      margin: 1rem auto;
+      border-color: #a9a9a9;
+    }
+
+    .content-container {
+      margin-left: 250px; /* Aligns content next to the sidebar */
       padding: 2rem;
+      margin-top: 56px; /* Offset for navbar */
+    }
+
+    .dashboard-header {
+      margin-bottom: 2rem;
+    }
+
+    .dashboard-header h1 {
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    .dashboard-header p {
+      color: #6c757d;
+    }
+
+    .stat-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
     }
 
     .stat-card {
       background-color: #fff;
       border: 1px solid #dee2e6;
       border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      padding: 1rem;
       text-align: center;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
     }
 
     .stat-card h2 {
-      font-size: 2rem;
-      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
     }
 
-    .stat-card p {
-      margin: 0;
-      color: #6c757d;
+    .stat-card .icon {
+      font-size: 2rem;
+      margin-top: 0.5rem;
+      color: #343a40;
     }
 
     .large-container {
+      margin-top: 2rem;
       background-color: #fff;
       border: 1px solid #dee2e6;
       border-radius: 8px;
       padding: 2rem;
-      margin-top: 1.5rem;
       box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-      height: 400px;
+      height: 59vh;
     }
   </style>
 </head>
 <body>
   <nav class="navbar navbar-light bg-white px-3">
-    <span class="navbar-brand mb-0 h1">Dashboard</span>
+    <span class="navbar-brand mb-0 h1">Adventurer Guild</span>
     <div class="d-flex align-items-center">
-      <span class="me-3">Sam Williams</span>
+      <span class="me-3">Provider</span>
       <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
     </div>
   </nav>
 
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-md-2 sidebar">
-        <a href="#" class="active"><i class='bx bx-home-alt'></i> Dashboard</a>
-        <a href="#"><i class='bx bx-cog'></i> Settings</a>
-        <a href="#"><i class='bx bx-package'></i> Products</a>
-        <a href="#"><i class='bx bx-cart'></i> Orders</a>
-        <a href="#"><i class='bx bx-map'></i> Address Form</a>
-        <a href="#"><i class='bx bx-clipboard'></i> Stock Form</a>
-        <hr />
-        <a href="#"><i class='bx bx-log-out'></i> Log Out</a>
-      </div>
-      <div class="col content">
-        <div class="row g-3">
-          <div class="col-md-3">
-            <div class="stat-card">
-              <h2>124</h2>
-              <p>Total Products</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="stat-card">
-              <h2>38</h2>
-              <p>Active Orders</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="stat-card">
-              <h2>17</h2>
-              <p>Pending Shipments</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="stat-card">
-              <h2>5</h2>
-              <p>Low Stock Items</p>
-            </div>
-          </div>
-        </div>
+  <div class="sidebar">
+    <a href="/dashboard" class="active"><i class='bx bx-home-alt'></i> Dashboard</a>
+    <a href="/quest_giver"><i class='bx bx-map-pin'></i> Quest Form</a>
+    <hr />
+    <a href="/logout"><i class='bx bx-log-out'></i> Log Out</a>
+  </div>
 
   <div class="content-container">
     <div class="dashboard-header">
@@ -185,6 +177,7 @@
     </div>
   </div>
 
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

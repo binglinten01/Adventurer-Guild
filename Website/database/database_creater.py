@@ -99,7 +99,6 @@ class QuestProvideForm(FlaskForm):
 
 BaseQuest.metadata.create_all(engine_quest)
 
-
 # Add this to your existing forms in database_creater.py
 
 class AvatarUploadForm(FlaskForm):

@@ -49,7 +49,7 @@
 
                     // Geo-location handling
                     if (!navigator.geolocation) {
-                        console.log("Your browser doesn't support location feature!")
+                        console.log("Your browser doesn't support gps feature!")
                     } else {
                         setInterval(() => {
                             navigator.geolocation.getCurrentPosition(getPosition, handleError);
