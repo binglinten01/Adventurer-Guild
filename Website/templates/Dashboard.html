@@ -18,6 +18,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
 
   <style>
+    .row{
+      flex-wrap: nowrap;
+    }
     body {
       overflow-x: hidden;
       font-family: 'Poppins', sans-serif;
@@ -31,7 +34,7 @@
         border-right: 1px solid #dee2e6;
         width: 250px;
         font-size: 16px;
-        height: 100vh; /* Adjust height to take up the full viewport height */
+        height: auto; /* Adjust height to take up the full viewport height */
         top: 0;
         left: 0;
         overflow-y: auto; /* Add scroll if content overflows */
@@ -87,7 +90,7 @@
       background-color: transparent;
       border: 1px solid #dee2e6;
       border-radius: 8px;
-      padding: 1rem;
+      padding: 16px;
       text-align: left;
       box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
       display: flex;
@@ -97,18 +100,18 @@
     }
 
     .stat-container h5 {
-      font-size: 1rem;
+      font-size: 16px;
       font-weight: bold;
       margin: 0;
     }
 
     .stat-container p {
-      font-size: 1rem;
+      font-size: 16px;
       margin: 0;
     }
 
     .stat-container i {
-      font-size: 1.5rem;
+      font-size: 16px;
       color: #343a40;
     }
 
@@ -117,6 +120,12 @@
       border: 1px solid #c3c3c3;
       border-radius: 8px;
       margin-top: 1rem;
+    }
+    @media screen and (max-width: 1500px) {
+      body {
+        font-size: 90%;
+      }
+      
     }
   </style>
 </head>
