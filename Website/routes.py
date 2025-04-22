@@ -56,12 +56,13 @@ def load_user(user_id):
 def favicon():
     return redirect(url_for('static', filename='images/webicon.png'))
 
-@app.route('/home')
+@app.route('/dashboard')
 @login_required
-def home_page():
-    session = SessionQuest()  # Create a new session because if don't may cause error
+def dashboard_page():
+    local_session = SessionQuest()  # Create a new session to avoid conflicts   
     try:
-        quests = session.query(Quest).all()  # Query all quests
+        # Fetch all quests
+        quests = local_session.query(Quest).all()
         quest_data = [{
             'latitude': quest.latitude,
             'longitude': quest.longitude,
@@ -72,9 +73,20 @@ def home_page():
         
         # Convert list of quests to a JSON string
         quest_json = json.dumps(quest_data)
+
+        # Fetch all users
+        users = session.query(User).all()
+        user_data = [{
+            'id': user.id,
+            'username': user.username
+        } for user in users]
+
+        # Convert list of users to a JSON string
+        user_json = json.dumps(user_data)
     finally:
-        session.close()  # Ensure the session is closed after use
-    return render_template('quest_up.html', quests=quest_json)
+        local_session.close()  # Ensure the session is closed after use
+
+    return render_template('dashboard.html', quests=quest_json, users=user_json)
 
 @app.route('/about')
 def about_page():
@@ -99,7 +111,7 @@ def login_page():
                     login_user(user, remember=form.remember_password.data)
                     return redirect(url_for('two_fa_auth_page'))
                 login_user(user, remember=form.remember_password.data)
-                return redirect(url_for('home_page'))
+                return redirect(url_for('dashboard_page'))
         flash("Incorrect Username or Password", "error")
     return render_template('login.html', form=form)
 
@@ -125,7 +137,7 @@ def two_fa_auth_page():
         
         if entered_code == flask_session.get('2fa_code'):
             flask_session.pop('2fa_code', None)  # Remove the code afer use
-            return redirect(url_for('home_page'))
+            return redirect(url_for('dashboard_page'))
         else:
             flash("Invalid 2FA code. Please try again.", "error")
     return render_template('2fa_auth.html', form=form)
@@ -294,11 +306,6 @@ def quest_giver_page():
 
     quests = session_quest.query(Quest).all()  # Fetch all quests (both for GET and POST after saving)
     return render_template('quest_giver.html', form=form, quests=quests)
-
-@app.route('/dashboard', methods=['GET'])
-@login_required
-def dashboard_page():
-    return render_template('dashboard.html')
 
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
 @login_required
