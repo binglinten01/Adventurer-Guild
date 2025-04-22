@@ -9,6 +9,8 @@ from datetime import datetime
 from wtforms import FileField
 from flask_wtf.file import FileField, FileAllowed
 from sqlalchemy.orm import relationship
+from wtforms.validators import DataRequired, Email, EqualTo
+
 
 # User Authentication Database
 db_url = "sqlite:///Website/database/Username_login.db"
@@ -62,6 +64,20 @@ class ChatMessage(Base):
     timestamp = Column(String(length=50), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
     edited = Column(Boolean, default=False)
+
+class ProfileForm(FlaskForm):
+    fullname = StringField("Full Name", validators=[DataRequired()])
+    email = StringField("Email", validators=[DataRequired(), Email()])
+
+class SecurityForm(FlaskForm):
+    current_password = PasswordField("Current Password", validators=[DataRequired()])
+    new_password = PasswordField("New Password", validators=[DataRequired()])
+    confirm_password = PasswordField("Confirm New Password", validators=[
+        DataRequired(), EqualTo('new_password', message="Passwords must match.")
+    ])
+
+class AvatarUploadForm(FlaskForm):
+    avatar = FileField("Upload Avatar", validators=[DataRequired()])
 
 # Add this line after Base.metadata.create_all(engine)
 # Uncomment this line to drop and recreate all tables (WARNING: DELETES ALL DATA)

@@ -1,7 +1,7 @@
 from Website import app, bcrypt, api_key, csrf
 from flask import render_template, redirect, url_for, flash, jsonify, request, session as flask_session
 from flask_login import LoginManager, login_user, current_user, logout_user, login_required
-from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest, TwoFAForm,AvatarUploadForm
+from Website.database.database_creater import session, User, LoginForm, RegisterForm, Quest, QuestProvideForm, session_quest, ForgotPasswordForm, ResetPasswordForm, ResetPasswordForm, SessionQuest, TwoFAForm,AvatarUploadForm, ProfileForm, SecurityForm 
 from itsdangerous import URLSafeTimedSerializer
 import os
 from Website.utils import send_verification_email, verify_email, generate_token, send_reset_email, verify_reset_email, send_2fa_email
@@ -55,10 +55,6 @@ def load_user(user_id):
 @app.route('/favicon.ico')
 def favicon():
     return redirect(url_for('static', filename='images/webicon.png'))
-
-@app.route('/settings')
-def settings_page():
-    return render_template('settings.html')
 
 @app.route('/dashboard')
 @login_required
@@ -544,3 +540,48 @@ def upload_avatar():
 @login_required
 def profile():
     return render_template('profile.html')
+
+
+
+# Settings:
+@app.route('/settings', methods=['GET'])
+@login_required
+def settings_page():
+    profile_form = ProfileForm()
+    security_form = SecurityForm()
+    avatar_form = AvatarUploadForm()
+    return render_template('settings.html', profile_form=profile_form, security_form=security_form, avatar_form=avatar_form)
+
+@app.route('/update_profile', methods=['POST'])
+@login_required
+def update_profile():
+    form = ProfileForm()
+    if form.validate_on_submit():
+        current_user.username = form.fullname.data
+        current_user.email = form.email.data
+        session.commit()
+        flash("Profile updated!", "success")
+    else:
+        flash("There was an error updating your profile.", "danger")
+    return redirect(url_for('settings_page'))
+
+@app.route('/update_security', methods=['POST'])
+@login_required
+def update_security():
+    form = SecurityForm()
+    if form.validate_on_submit():
+        if bcrypt.check_password_hash(current_user.password, form.current_password.data):
+            current_user.password = bcrypt.generate_password_hash(form.new_password.data).decode('utf-8')
+            session.commit()
+            flash("Password updated!", "success")
+        else:
+            flash("Incorrect current password.", "danger")
+    return redirect(url_for('settings_page'))
+
+@app.route('/toggle_2fa', methods=['POST'])
+@login_required
+def toggle_2fa():
+    current_user.two_fa_auth = not current_user.two_fa_auth
+    session.commit()
+    flash("Two-Factor Authentication updated.", "info")
+    return redirect(url_for('settings_page'))
