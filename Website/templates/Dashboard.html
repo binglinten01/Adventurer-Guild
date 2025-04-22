@@ -122,7 +122,7 @@
 </head>
 <body>
   <nav class="navbar navbar-light bg-white px-3">
-    <span class="navbar-brand mb-0 h1">Adventurer Guild</span>
+    <span class="navbar-brand mb-0 h1"><a href="/" style="text-decoration: none; color: inherit;">Adventurer Guild</a></span>
     <div class="d-flex align-items-center">
       <span class="me-3">Provider</span>
       <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
@@ -132,46 +132,46 @@
   <div class="container-fluid">
     <div class="row">
       <div class="col-md-2 sidebar">
-        <a href="/dashboard" class="active"><i class='bx bx-home-alt'></i> Dashboard</a>
+        <a href="/dashboard" class="active"><i class='bx bxl-graphql'></i></i> Dashboard</a>
         <a href="/quest_giver"><i class='bx bx-map-pin'></i>Quest Form</a>
+        <a href="/settings"><i class='bx bx-cog'></i>Settings</a>
         <hr />
         <a href="/logout"><i class='bx bx-log-out'></i> Log Out</a>
       </div>
 
       <div class="col-md-10 py-4 px-5">
         <!-- Header Section -->
-        <div class="form-section-title">Quest Creating Information📝</div>
+        <div class="form-section-title">Dashboard ❤️</div>
         <p class="form-description">
-          Set your quest location, and add details on it for adventurers to find it easily.
-          <br>Make sure to set the location correctly, as it will be used for quest tracking.
+          Welcome back. Here's an overview of your Adeventurer life.
         </p>
 
         <!-- Row with four containers -->
         <div class="d-flex justify-content-between gap-3 mb-4">
           <div class="stat-container">
             <div>
-              <h5>Quests Finished</h5>
+              <h5>Quests Finished 🎉</h5>
               <p>100</p>
             </div>
             <i class='bx bx-check-circle'></i>
           </div>
           <div class="stat-container">
             <div>
-              <h5>Quests Created</h5>
+              <h5>Quests Created 📜</h5>
               <p>100</p>
             </div>
-            <i class='bx bx-edit-alt'></i>
+            <i class='bx bx-bookmark-plus'></i>
           </div>
           <div class="stat-container">
             <div>
-              <h5>Rank</h5>
+              <h5>Rank 🏆</h5>
               <p>Gold</p>
             </div>
             <i class='bx bx-star'></i>
           </div>
           <div class="stat-container">
             <div>
-              <h5>Earnings</h5>
+              <h5>Earnings 💰</h5>
               <p>$500</p>
             </div>
             <i class='bx bx-dollar-circle'></i>
@@ -191,9 +191,6 @@
   <script>
     // Parse the quest data (which was passed as JSON from Flask)
     var quests = JSON.parse('{{ quests | safe }}');  // Remove tojson filter since it's already JSON
-    var users = JSON.parse('{{ users | safe }}');  // Remove tojson filter since it's already JSON
-
-    
     
     const key = 'oNadPeTD0zNYEj6uEZwO';
     var map = L.map('map').setView([10.7683, 106.6758], 15); // Initial position
@@ -268,7 +265,7 @@
     var bounds = L.latLngBounds();
     
     // Add quest markers to the map
-    console.log("Quests data:", quests, "User data:", users); // Debug: log quests data
+    console.log("Quests data:", quests); // Debug: log quests data
     
     if (quests && quests.length > 0) {
         quests.forEach(function(quest) {
@@ -279,10 +276,7 @@
             }).addTo(map);
             
             // Bind a popup with quest details
-            users.forEach(function(user) {
-                    quest.username = user.username; // Add username to the quest object
-            });
-            questLocation.bindPopup("<span style='color: #c0a650; font-size: 13px;'>Quest Provider: </span><b>" + quest.username + "</b><br>" + "<span style='color: red; font-size: 13px;'>Quest: </span><b>" + quest.job_name + "</b>" + "<br><span style='color: blue; font-size: 13px;'>Description: </span><b>" + quest.description + "<br></b><span style='color: green; font-size: 13px;'>Salary</span> " + quest.salary + "$");
+            questLocation.bindPopup("<span style='color: #c0a650; font-size: 13px;'>Quest Provider: </span><b>" + quest.name + "</b><br>" + "<span style='color: red; font-size: 13px;'>Quest: </span><b>" + quest.job_name + "</b>" + "<br><span style='color: blue; font-size: 13px;'>Description: </span><b>" + quest.description + "<br></b><span style='color: green; font-size: 13px;'>Salary</span> " + quest.salary + "$");
             
             // Extend the bounds to include this marker's position
             bounds.extend(questLocation.getLatLng());
@@ -323,9 +317,6 @@
   <!-- Embed the quests data as a JSON script for debugging -->
   <script type="application/json" id="quests_data">
       {{ quests | safe }}
-  </script>
-  <script type="application/json" id="users_data">
-    {{ users | safe }}
   </script>
 </body>
 </html>

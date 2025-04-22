@@ -68,25 +68,16 @@ def dashboard_page():
             'longitude': quest.longitude,
             'job_name': quest.job_name,
             'description': quest.description,
-            'salary': quest.salary
+            'salary': quest.salary,
+            'name': quest.name,
         } for quest in quests]
         
         # Convert list of quests to a JSON string
         quest_json = json.dumps(quest_data)
-
-        # Fetch all users
-        users = session.query(User).all()
-        user_data = [{
-            'id': user.id,
-            'username': user.username
-        } for user in users]
-
-        # Convert list of users to a JSON string
-        user_json = json.dumps(user_data)
     finally:
         local_session.close()  # Ensure the session is closed after use
 
-    return render_template('dashboard.html', quests=quest_json, users=user_json)
+    return render_template('dashboard.html', quests=quest_json)
 
 @app.route('/about')
 def about_page():
@@ -292,19 +283,25 @@ def contact_page():
 @login_required
 def quest_giver_page():
     form = QuestProvideForm()  # Create an instance of the form
+    
     if form.validate_on_submit():
+        # Create a new quest associated with the current user
         new_quest = Quest(
             latitude=form.latitude.data,
             longitude=form.longitude.data,
             description=form.description.data,
             job_name=form.job_name.data,
-            salary=form.salary.data
+            salary=form.salary.data,
+            name=current_user.username  # Use the logged-in user's username
         )
-        session_quest.add(new_quest)
-        session_quest.commit()
+        session_quest.add(new_quest)  # Add the quest to the session
+        session_quest.commit()       # Commit the transaction to save the quest
+
         return redirect('/quest_giver')  # Redirect after POST (important best practice)
 
-    quests = session_quest.query(Quest).all()  # Fetch all quests (both for GET and POST after saving)
+    # Fetch all quests (both for GET and POST after saving)
+    quests = session_quest.query(Quest).all()
+    
     return render_template('quest_giver.html', form=form, quests=quests)
 
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
