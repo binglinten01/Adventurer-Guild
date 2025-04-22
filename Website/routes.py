@@ -295,6 +295,11 @@ def quest_giver_page():
     quests = session_quest.query(Quest).all()  # Fetch all quests (both for GET and POST after saving)
     return render_template('quest_giver.html', form=form, quests=quests)
 
+@app.route('/dashboard', methods=['GET'])
+@login_required
+def dashboard_page():
+    return render_template('dashboard.html')
+
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
 @login_required
 def update_quest_page(quest_id):
