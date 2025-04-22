@@ -305,7 +305,6 @@ def quest_giver_page():
         session_quest.commit()       # Commit the transaction to save the quest
 
         current_user.quests_created += 1  # Increment the user's quest count
-        session.commit()
 
         return redirect('/quest_giver')  # Redirect after POST (important best practice)
 
