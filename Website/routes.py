@@ -56,6 +56,10 @@ def load_user(user_id):
 def favicon():
     return redirect(url_for('static', filename='images/webicon.png'))
 
+@app.route('/settings')
+def settings_page():
+    return render_template('settings.html')
+
 @app.route('/dashboard')
 @login_required
 def dashboard_page():
