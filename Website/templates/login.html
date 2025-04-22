@@ -45,7 +45,7 @@
             <div class="register-link">
                 <p>Don't have an account? <a href="/register">Register</a></p>
             </div>
-            <input type="button" class="btn login google" value="Login with Google" onclick="window.location.href='{{ url_for('google_login') }}'">
+            <input type="button" class="btn login google" value="Login with Google" onclick="window.location.href='{{ url_for(\'google_login\') }}'">
         </form>
     </div>
     <script src="{{ url_for('static', filename='js/toggle password eye.js') }}"></script>

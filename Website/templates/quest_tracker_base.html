@@ -9,7 +9,7 @@
 
         {% endblock%}
     </title>
-    <link rel="stylesheet" href="../static/css/style_quest_giver.css">
+    <link rel="stylesheet" href="../static/css/style_quest_tracker.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <!-- using web icons -->
@@ -25,6 +25,7 @@
         <a href="/home">Quest On</a>
         <a href="/quest_giver">Quest Up</a>
         <a href="/chat">Tavern</a>
+        <a href="/quest_tracker" class="other-page">Quest Tracker</a>
         <a href="/logout">Log Out</a>
     </div>
     <!-- Mobile Menu Button -->
@@ -38,13 +39,15 @@
                 <a href="/home" class="other-page">Quest On</a>
             </div>
             <div class="header-home">
-                <a href="/quest_giver" class="main-page">Quest Up</a>
-                <div class="arrow"></div>
+                <a href="/quest_giver" class="other-page">Quest Up</a>
             </div>
             <div class="header-home">
                 <a href="/chat" class="other-page">Tavern</a>
             </div>
-    
+            <div class="header-home">
+                <a href="/quest_tracker" class="main-page">Quest Tracker</a>
+                <div class="arrow"></div>
+            </div>
             <div class="right-content">
                 <li>
                     <a href="/logout">
