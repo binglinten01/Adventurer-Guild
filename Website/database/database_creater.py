@@ -56,16 +56,6 @@ class ForgotPasswordForm(FlaskForm):
     email = StringField(validators=[InputRequired(), Length(min=4, max=50)])
     submit = SubmitField('Send Reset Email')
 
-class ChatMessage(Base):
-    __tablename__ = 'chat_messages'
-    id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
-    username = Column(String(length=20), nullable=False)
-    message = Column(String(length=500), nullable=False)
-    timestamp = Column(String(length=50), nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    edited = Column(Boolean, default=False)
-
 class ProfileForm(FlaskForm):
     fullname = StringField("Full Name", validators=[DataRequired()])
     email = StringField("Email", validators=[DataRequired(), Email()])
