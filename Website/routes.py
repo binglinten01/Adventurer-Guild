@@ -8,15 +8,12 @@ from Website.utils import send_verification_email, verify_email, generate_token,
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
-from datetime import datetime
-from Website import socketio
-from Website.iot import IoTManager, iot_manager
 from flask import jsonify
 import json
 from authlib.integrations.flask_client import OAuth
 from Website.api_key import GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 from random import randint
-from time import time
+from Website import routes 
 
 load_dotenv()  # Ensure this is called to load environment variables
 
