@@ -319,6 +319,14 @@ def quest_giver_page():
 def accept_quest_page(quest_id):
     quest = session_quest.query(Quest).filter_by(id=quest_id).first()
     if quest:
+        if quest.created_by == current_user.username:
+            flash("You cannot accept your own quest.", "error")
+            return redirect(url_for('dashboard_page'))
+        
+        if quest.assigned_to != "0":
+            flash("Quest already accepted by another adventurer.", "error")
+            return redirect(url_for('dashboard_page'))
+        
         # Update the quest with the adventurer's username
         quest.assigned_to = current_user.username
         session_quest.commit()
