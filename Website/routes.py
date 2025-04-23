@@ -10,7 +10,6 @@ from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
 from datetime import datetime
 from Website import socketio
-from Website.iot import IoTManager, iot_manager
 from flask import jsonify
 import json
 from authlib.integrations.flask_client import OAuth

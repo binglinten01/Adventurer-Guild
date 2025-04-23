@@ -11,7 +11,6 @@ from flask_wtf.file import FileField, FileAllowed
 from sqlalchemy.orm import relationship
 from wtforms.validators import DataRequired, Email, EqualTo
 
-
 # User Authentication Database
 db_url = "sqlite:///Website/database/Username_login.db"
 engine = create_engine(db_url)
