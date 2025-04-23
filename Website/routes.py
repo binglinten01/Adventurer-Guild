@@ -110,7 +110,7 @@ def login_page():
                     return redirect(url_for('two_fa_auth_page'))
                 login_user(user, remember=form.remember_password.data)
                 return redirect(url_for('dashboard_page'))
-        flash("Incorrect Username or Password", "error")
+        flash("Incorrect Username or Password", "danger")
     return render_template('login.html', form=form)
 
 @app.route('/2fa_auth', methods=['GET', 'POST'])
@@ -130,14 +130,14 @@ def two_fa_auth_page():
         code_time = flask_session.get('2fa_code_time')
         
         if time() - code_time > 300:  # 5 minutes expiration
-            flash("2FA code expired. Please request a new one.", "error")
+            flash("2FA code expired. Please request a new one.", "info")
             return redirect(url_for('two_fa_auth_page'))
         
         if entered_code == flask_session.get('2fa_code'):
             flask_session.pop('2fa_code', None)  # Remove the code afer use
             return redirect(url_for('dashboard_page'))
         else:
-            flash("Invalid 2FA code. Please try again.", "error")
+            flash("Invalid 2FA code. Please try again.", "danger")
     return render_template('2fa_auth.html', form=form)
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
@@ -150,7 +150,7 @@ def forgot_password():
             send_reset_email(user.email)
             flash("A password reset email has been sent.", "info")
         else:
-            flash("Email not found.", "error")
+            flash("Email not found.", "danger")
     return render_template('forgot_password.html', form=form)
 
 @app.route('/reset_password/<token>', methods=['GET', 'POST'])
@@ -169,7 +169,7 @@ def reset_password(token):
             flash("Your password has been reset successfully!", "success")
             return redirect(url_for("login_page"))
         else:
-            flash("User not found.", "error")
+            flash("User not found.", "danger")
             return redirect(url_for("forgot_password"))
 
     return render_template('reset_password.html', form=form, token=token)
@@ -180,12 +180,12 @@ def register_page():
     if form.validate_on_submit():
         existing_user = session.query(User).filter_by(username=form.username.data).first()
         if existing_user:
-            flash("Username already exists", "error")
+            flash("Username already exists", "warning")
             return redirect(url_for('register_page'))
 
         existing_email = session.query(User).filter_by(email=form.email.data).first()
         if existing_email:
-            flash("Email already exists", "error")
+            flash("Email already exists", "danger")
             return redirect(url_for('register_page'))
 
         hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
@@ -196,7 +196,7 @@ def register_page():
         token = generate_token(new_user.email)
         verification_url = url_for('verify_the_email', token=token, _external=True)
         send_verification_email(new_user.email, verification_url)
-        flash("A verification email has been sent.")
+        flash("A verification email has been sent.", "info")
         return redirect(url_for('login_page'))
 
     return render_template('register.html', form=form)
@@ -230,6 +230,9 @@ def logout_page():
     response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     response.headers['Expires'] = '0'
+    
+    flash("Logged out successfully!", "success")
+    
     return response
 
 # Google login route
@@ -262,7 +265,7 @@ def authorize_google():
         # Find user in the database
         user = session.query(User).filter_by(email=email).first()
         if not user:
-            flash("User not found, please register first.", "error")
+            flash("User not found, please register first.", "warning")
             return redirect(url_for('login_page'))
 
         # Log the user in
@@ -305,6 +308,8 @@ def quest_giver_page():
         session_quest.commit()       # Commit the transaction to save the quest
 
         current_user.quests_created += 1  # Increment the user's quest count
+        
+        flash("Quest created successfully!", "success")
 
         return redirect('/quest_giver')  # Redirect after POST (important best practice)
 
@@ -320,11 +325,11 @@ def accept_quest_page(quest_id):
     quest = session_quest.query(Quest).filter_by(id=quest_id).first()
     if quest:
         if quest.created_by == current_user.username:
-            flash("You cannot accept your own quest.", "error")
+            flash("You cannot accept your own quest.", "warning")
             return redirect(url_for('dashboard_page'))
         
         if quest.assigned_to != "0":
-            flash("Quest already accepted by another adventurer.", "error")
+            flash("Quest already accepted by another adventurer.", "warning")
             return redirect(url_for('dashboard_page'))
         
         # Update the quest with the adventurer's username
@@ -337,7 +342,7 @@ def accept_quest_page(quest_id):
         
         flash("Quest accepted successfully!", "success")
     else:
-        flash("Quest not found.", "error")
+        flash("Quest not found.", "warning")
     return redirect(url_for('dashboard_page'))
 
 @app.route('/update_quest/<int:quest_id>', methods=['GET', 'POST'])
@@ -352,6 +357,7 @@ def update_quest_page(quest_id):
         quest.job_name = form.job_name.data
         quest.salary = form.salary.data
         session_quest.commit()
+        flash("Quest updated successfully!", "success")
         return redirect(url_for('quest_giver_page'))
     return render_template('quest_update.html', form=form, quest=quest)
 
@@ -373,7 +379,7 @@ def quest_completed_page(quest_id):
             session_quest.delete(quest)
             session_quest.commit()
     else:
-        flash("Quest not found.", "error")
+        flash("Quest not found.", "warning")
     return redirect(url_for('quest_giver_page'))
 
 @app.route('/delete_quest/<int:quest_id>', methods=['POST'])
@@ -385,7 +391,7 @@ def delete_quest_page(quest_id):
         session_quest.commit()
         flash("Quest deleted successfully!", "success")
     else:
-        flash("Quest not found.", "error")
+        flash("Quest not found.", "warning")
     return redirect(url_for('quest_giver_page'))
 
 @app.route('/chat')
@@ -546,6 +552,9 @@ def upload_avatar():
             
             flash("Avatar updated successfully!", "success")
             return redirect(url_for('profile'))
+        else:
+            flash("No file selected for upload.", "warning")
+            return redirect(url_for('profile'))
     
     # Add this return statement for GET requests or when form validation fails
     return render_template('upload_avatar.html', form=form)
@@ -577,7 +586,7 @@ def update_profile():
         session.commit()
         flash("Profile updated!", "success")
     else:
-        flash("There was an error updating your profile.", "danger")
+        flash("There was an error updating your profile.", "warning")
     return redirect(url_for('settings_page'))
 
 @app.route('/update_security', methods=['POST'])
@@ -598,5 +607,5 @@ def update_security():
 def toggle_2fa():
     current_user.two_fa_auth = not current_user.two_fa_auth
     session.commit()
-    flash("Two-Factor Authentication updated.", "info")
+    flash("Two-Factor Authentication updated.", "success")
     return redirect(url_for('settings_page'))

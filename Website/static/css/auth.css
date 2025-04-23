@@ -204,6 +204,12 @@ body {
   animation: moveText 10s linear infinite;
 }
 
+.flash-container {
+  z-index: 1055;
+  padding: 0 15px;
+  position: fixed;
+}
+
 @keyframes moveText {
   0% {
     transform: translateX(0);
