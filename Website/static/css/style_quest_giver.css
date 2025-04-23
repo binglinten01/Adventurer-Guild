@@ -77,3 +77,8 @@
     background-color: #343a40;
     border: none;
   }
+  @media screen and (max-width: 1500px) {
+    body{
+      font-size: 90%;
+    }
+  }

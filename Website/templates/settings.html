@@ -129,6 +129,7 @@
 
     .tab-content {
       display: block;
+      margin-top: 20px; /* or 3rem if you want more space */
     }
 
     .hidden {
@@ -170,34 +171,83 @@
           </div>
         </div>
         <!-- END SETTINGS BOX -->
+          <!-- PROFILE TAB -->
+  <div id="profileContent" class="tab-content">
+    <div class="card p-4">
+      <h4>Profile Information</h4>
+      <p class="text-muted">Update your personal information</p>
+      <form method="POST" action="{{ url_for('update_profile') }}">
+        {{ profile_form.hidden_tag() }}
+        <!-- Avatar Display ONLY (no file input or button) -->
+        <div class="d-flex align-items-center mb-4">
+          <div class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center"
+              style="width: 60px; height: 60px; font-size: 24px;">
+            {{ current_user.username[:1].upper() }}{{ current_user.username.split(' ')[-1][:1].upper() }}
+          </div>
+        </div>
 
-      </div>
+        <div class="mb-3">
+          {{ profile_form.fullname.label(class="form-label") }}
+          {{ profile_form.fullname(class="form-control", value=current_user.username) }}
+        </div>
+        <div class="mb-3">
+          {{ profile_form.email.label(class="form-label") }}
+          {{ profile_form.email(class="form-control", value=current_user.email) }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+  <!-- SECURITY TAB -->
+  <div id="securityContent" class="tab-content hidden">
+    <div class="card p-4">
+      <h4>Security Settings</h4>
+      <form method="POST" action="{{ url_for('update_security') }}">
+        {{ security_form.hidden_tag() }}
+        <div class="mb-3">
+          {{ security_form.current_password.label(class="form-label") }}
+          {{ security_form.current_password(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ security_form.new_password.label(class="form-label") }}
+          {{ security_form.new_password(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ security_form.confirm_password.label(class="form-label") }}
+          {{ security_form.confirm_password(class="form-control") }}
+        </div>
+        <button type="submit" class="btn btn-warning">Change Password</button>
+      </form>
+      <hr />
+      <h5>Two-Factor Authentication</h5>
+      <p class="text-muted">Add an extra layer of security to your account</p>
+      <form method="POST" action="{{ url_for('toggle_2fa') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn {{ 'btn-danger' if current_user.two_fa_auth else 'btn-success' }}">
+          {{ 'Disable' if current_user.two_fa_auth else 'Enable' }} Two-Factor Authentication
+        </button>
+      </form>
+    </div>
+  </div>        
+
+  </div>
 
   <!-- Toggle Tabs Script -->
   <script>
-    const profileTab = document.getElementById('profileTab');
-    const securityTab = document.getElementById('securityTab');
-    const profileContent = document.getElementById('profileContent');
-    const securityContent = document.getElementById('securityContent');
-
-    profileTab.addEventListener('click', () => {
-      profileTab.classList.add('active');
-      securityTab.classList.remove('active');
-      profileContent.classList.remove('hidden');
-      securityContent.classList.add('hidden');
-    });
-
-    securityTab.addEventListener('click', () => {
-      securityTab.classList.add('active');
-      profileTab.classList.remove('active');
-      securityContent.classList.remove('hidden');
-      profileContent.classList.add('hidden');
-    });
+    document.getElementById("profileTab").onclick = function () {
+      this.classList.add("active");
+      document.getElementById("securityTab").classList.remove("active");
+      document.getElementById("profileContent").classList.remove("hidden");
+      document.getElementById("securityContent").classList.add("hidden");
+    };
+  
+    document.getElementById("securityTab").onclick = function () {
+      this.classList.add("active");
+      document.getElementById("profileTab").classList.remove("active");
+      document.getElementById("securityContent").classList.remove("hidden");
+      document.getElementById("profileContent").classList.add("hidden");
+    };
   </script>
 </body>
 </html>
