@@ -207,15 +207,15 @@
         {{ security_form.hidden_tag() }}
         <div class="mb-3">
           {{ security_form.current_password.label(class="form-label") }}
-          {{ security_form.current_password(class="form-control") }}
+          {{ security_form.current_password(class="form-control", placeholder="Enter Your Current Password") }}
         </div>
         <div class="mb-3">
           {{ security_form.new_password.label(class="form-label") }}
-          {{ security_form.new_password(class="form-control") }}
+          {{ security_form.new_password(class="form-control", placeholder="Enter Your New Password") }}
         </div>
         <div class="mb-3">
           {{ security_form.confirm_password.label(class="form-label") }}
-          {{ security_form.confirm_password(class="form-control") }}
+          {{ security_form.confirm_password(class="form-control", placeholder="Confirm Your Password") }}
         </div>
         <button type="submit" class="btn btn-warning" style="background-color: rgb(59, 138, 248); color:white; border:1px solid rgb(59, 138, 248);">Change Password</button>
       </form>

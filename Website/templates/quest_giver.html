@@ -143,29 +143,29 @@
                 <div class="row">
                   <div class="col-md-6 mb-3">
                   {{ form.job_name.label(class="form-label") }}
-                  {{ form.job_name(class="form-control", placeholder="Enter Your Job") }}
+                  {{ form.job_name(class="form-control", placeholder="Enter Your Job 💼") }}
                   </div>
                 </div>
         
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     {{ form.latitude.label(class="form-label") }}
-                    {{ form.latitude(class="form-control") }}
+                    {{ form.latitude(class="form-control", placeholder="Enter Your Latitude 🧭") }} 
                   </div>
                   <div class="col-md-6 mb-3">
                     {{ form.longitude.label(class="form-label") }}
-                    {{ form.longitude(class="form-control") }}
+                    {{ form.longitude(class="form-control", placeholder="Enter Your Longitude 🌍") }}
                   </div>
                 </div>
         
                 <div class="mb-3">
                   {{ form.salary.label(class="form-label") }}
-                  {{ form.salary(class="form-control") }}
+                  {{ form.salary(class="form-control", placeholder="Enter the Salary 💰") }}
                 </div>
         
                 <div class="mb-3">
                   {{ form.description.label(class="form-label") }}
-                  {{ form.description(class="form-control") }}
+                  {{ form.description(class="form-control", placeholder="Add some description ✍️") }}
                 </div>
         
                 <div id="map" class="leaflet-container"></div>
@@ -222,7 +222,13 @@
                       <td>{{ quest.longitude }}</td>
                       <td>{{ quest.description }}</td>
                       <td>{{ quest.salary }}</td>
-                      <td>{{ quest.assigned_to }}</td>
+                      <td>
+                        {%if quest.assigned_to == "0"%}
+                          <span class="badge bg-secondary">Not Assigned</span>
+                        {%else%}
+                          {{ quest.assigned_to }}
+                        {%endif%}
+                      </td>
                       <td>
                         <div class="d-flex flex-wrap gap-1">
                           <a href="{{ url_for('update_quest_page', quest_id=quest.id) }}" class="btn btn-success btn-sm">Update</a>

@@ -344,9 +344,8 @@ def update_quest_page(quest_id):
         quest.job_name = form.job_name.data
         quest.salary = form.salary.data
         session_quest.commit()
-        
-        return redirect(url_for('quest_tracker_page'))
-    return render_template('update_quest.html', form=form, quest=quest)
+        return redirect(url_for('quest_giver_page'))
+    return render_template('quest_update.html', form=form, quest=quest)
 
 @app.route('/quest_completed/<int:quest_id>', methods=['POST'])
 @login_required
