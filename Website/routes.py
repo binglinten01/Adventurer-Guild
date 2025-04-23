@@ -8,14 +8,14 @@ from Website.utils import send_verification_email, verify_email, generate_token,
 from flask_mail import Mail
 from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
-from datetime import datetime
-from Website import socketio
 from flask import jsonify
 import json
 from authlib.integrations.flask_client import OAuth
 from Website.api_key import GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 from random import randint
-from time import time
+from Website import routes 
+import time  # Keep only this import for the time module
+# Remove this line: from time import time
 
 load_dotenv()  # Ensure this is called to load environment variables
 
@@ -118,7 +118,7 @@ def two_fa_auth_page():
     if request.method == 'GET':
         code = str(randint(100000, 999999))
         flask_session['2fa_code'] = code
-        flask_session['2fa_code_time'] = time()
+        flask_session['2fa_code_time'] = time.time()  # This is correct
         send_2fa_email(current_user.email, code)
         flash("A 2FA code has been sent to your email.", "info")
         
@@ -127,7 +127,7 @@ def two_fa_auth_page():
         stored_code = flask_session.get('2fa_code')
         code_time = flask_session.get('2fa_code_time')
         
-        if time() - code_time > 300:  # 5 minutes expiration
+        if time.time() - code_time > 300:  # This is correct
             flash("2FA code expired. Please request a new one.", "info")
             return redirect(url_for('two_fa_auth_page'))
         
