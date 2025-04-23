@@ -220,11 +220,12 @@
         <div class="custom-form-wrapper mt-4 p-4 shadow rounded bg-white">
           <div class="form-section-title mb-2">Submitted Quests</div>
           <p class="form-description mb-4">Below are the quests you’ve submitted. You can update or remove them as needed.</p>
-        
-          {% if quests | length < 1 %}
+          {% set user_quests = quests | selectattr('created_by', 'equalto', current_user.username) | list %}
+
+          {% if user_quests | length < 1 %}
             <div class="alert alert-warning">There are no quests that you have created yet. Create one using the form above.</div>
           {% else %}
-            <div class="table-responsive">
+            <div class="table-responsive mt-3">
               <table class="table table-bordered table-hover align-middle">
                 <thead class="table-light">
                   <tr>
@@ -238,7 +239,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  {% for quest in quests %}
+                  {% for quest in user_quests %}
                     <tr>
                       <td>{{ quest.job_name }}</td>
                       <td>{{ quest.latitude }}</td>
@@ -246,11 +247,11 @@
                       <td>{{ quest.description }}</td>
                       <td>{{ quest.salary }}</td>
                       <td>
-                        {%if quest.assigned_to == "0"%}
+                        {% if quest.assigned_to == "0" %}
                           <span class="badge bg-secondary">Not Assigned</span>
-                        {%else%}
+                        {% else %}
                           {{ quest.assigned_to }}
-                        {%endif%}
+                        {% endif %}
                       </td>
                       <td>
                         <div class="d-flex flex-wrap gap-1">
@@ -271,6 +272,7 @@
               </table>
             </div>
           {% endif %}
+          
         </div>
         
 
