@@ -107,8 +107,8 @@
   <nav class="navbar navbar-light bg-white px-3">
     <span class="navbar-brand mb-0 h1"><a href="/" style="text-decoration: none; color: inherit;">Adventurer Guild</a></span>
     <div class="d-flex align-items-center">
-      <span class="me-3">Provider</span>
-      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
+      <span class="me-3">{{current_user.username}}</span>
+      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">{{ current_user.username[:1].upper() }}{{ current_user.username.split(' ')[-1][:1].upper() }}</div>
     </div>
   </nav>
 
@@ -143,29 +143,29 @@
                 <div class="row">
                   <div class="col-md-6 mb-3">
                   {{ form.job_name.label(class="form-label") }}
-                  {{ form.job_name(class="form-control", placeholder="Enter Your Job") }}
+                  {{ form.job_name(class="form-control", placeholder="Enter Your Job 💼") }}
                   </div>
                 </div>
         
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     {{ form.latitude.label(class="form-label") }}
-                    {{ form.latitude(class="form-control") }}
+                    {{ form.latitude(class="form-control", placeholder="Enter Your Latitude 🧭") }} 
                   </div>
                   <div class="col-md-6 mb-3">
                     {{ form.longitude.label(class="form-label") }}
-                    {{ form.longitude(class="form-control") }}
+                    {{ form.longitude(class="form-control", placeholder="Enter Your Longitude 🌍") }}
                   </div>
                 </div>
         
                 <div class="mb-3">
                   {{ form.salary.label(class="form-label") }}
-                  {{ form.salary(class="form-control") }}
+                  {{ form.salary(class="form-control", placeholder="Enter the Salary 💰") }}
                 </div>
         
                 <div class="mb-3">
                   {{ form.description.label(class="form-label") }}
-                  {{ form.description(class="form-control") }}
+                  {{ form.description(class="form-control", placeholder="Add some description ✍️") }}
                 </div>
         
                 <div id="map" class="leaflet-container"></div>

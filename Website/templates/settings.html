@@ -142,7 +142,7 @@
     <span class="navbar-brand mb-0 h1"><a href="/" style="text-decoration: none; color: inherit;">Adventurer Guild</a></span>
     <div class="d-flex align-items-center">
       <span class="me-3">{{current_user.username}}</span>
-      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
+      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">{{ current_user.username[:1].upper() }}{{ current_user.username.split(' ')[-1][:1].upper() }}</div>
     </div>
   </nav>
 
@@ -174,7 +174,7 @@
           <!-- PROFILE TAB -->
   <div id="profileContent" class="tab-content">
     <div class="card p-4">
-      <h4>Profile Information</h4>
+      <h4>Profile Information 👤</h4>
       <p class="text-muted">Update your personal information</p>
       <form method="POST" action="{{ url_for('update_profile') }}">
         {{ profile_form.hidden_tag() }}
@@ -202,20 +202,20 @@
   <!-- SECURITY TAB -->
   <div id="securityContent" class="tab-content hidden">
     <div class="card p-4">
-      <h4>Security Settings</h4>
+      <h4>Security Settings 🛡️</h4>
       <form method="POST" action="{{ url_for('update_security') }}">
         {{ security_form.hidden_tag() }}
         <div class="mb-3">
           {{ security_form.current_password.label(class="form-label") }}
-          {{ security_form.current_password(class="form-control") }}
+          {{ security_form.current_password(class="form-control", placeholder="Enter Your Current Password") }}
         </div>
         <div class="mb-3">
           {{ security_form.new_password.label(class="form-label") }}
-          {{ security_form.new_password(class="form-control") }}
+          {{ security_form.new_password(class="form-control", placeholder="Enter Your New Password") }}
         </div>
         <div class="mb-3">
           {{ security_form.confirm_password.label(class="form-label") }}
-          {{ security_form.confirm_password(class="form-control") }}
+          {{ security_form.confirm_password(class="form-control", placeholder="Confirm Your Password") }}
         </div>
         <button type="submit" class="btn btn-warning">Change Password</button>
       </form>

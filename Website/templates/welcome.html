@@ -30,14 +30,19 @@
         <a href="/login">SIGN IN</a>
     </div>
 
-    <!-- content for adventurer -->
-    <section class="hero">
-        <div class="hero-text">
-            <h1> Welcome Adventurer</h1>
-            <p>This website is a page where you can find quests, tasks that are avalable near you and make money, increase your rank in our Guild</p>
-
-            <div class="main-hero">
-                <a href="/register" class="btn" onclick="delayNewTab(event, '/login')">Let's Get Started</a>
+    <!-- Mobile Menu Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- header -->
+        <header class="navbar">
+            <a href="/" class="logo">
+                <img src="../static/images/logo-name.png">
+            </a>
+            <div class="header-home">
+                <a href="/">HOME</a>
+                <div class="arrow"></div>
             </div>
             <div class="container-header">
                 <a href="/contact">CONTACT US</a>
@@ -52,6 +57,17 @@
                 </li>
             </div>
         </header>
+
+        <!-- content for adventurer -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1> Welcome Adventurer</h1>
+                <p>This website is a page where you can find quests, tasks that are available near you and make money, increase your rank in our Guild</p>
+
+                <div class="main-hero">
+                    <a href="/login" class="btn" onclick="delayNewTab(event, '/login')">Let's Get Started</a>
+                </div>
+            </div>
 
             <div class="hero-img">
                 <img src="../static/images/map.png" alt="Hero" class="image_web">

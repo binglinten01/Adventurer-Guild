@@ -32,15 +32,6 @@
                 <label for="remember_password"><input type="checkbox" > Remember password </label>
                 <a href="/forgot_password">Forgot password?</a>
             </div>
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                        <div class="alert">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
                 {{ form.submit(class="btn") }}
             <div class="register-link">
                 <p>Don't have an account? <a href="/register">Register</a></p>

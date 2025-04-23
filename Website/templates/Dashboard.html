@@ -34,7 +34,7 @@
       border-right: 1px solid #dee2e6;
       width: 250px;
       font-size: 16px;
-      height: auto;
+      height: 94.4vh;
       top: 0;
       left: 0;
       overflow-y: auto;
@@ -128,7 +128,7 @@
     <span class="navbar-brand mb-0 h1"><a href="/" style="text-decoration: none; color: inherit;">Adventurer Guild</a></span>
     <div class="d-flex align-items-center">
       <span class="me-3">{{user}}</span>
-      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">SW</div>
+      <div class="bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">{{ current_user.username[:1].upper() }}{{ current_user.username.split(' ')[-1][:1].upper() }}</div>
     </div>
   </nav>
 
@@ -154,7 +154,19 @@
           <div class="stat-container">
             <div>
               <h5>Rank 🏆</h5>
-              <p>Gold</p>
+                {% if quests_completed < 10 %}
+                <p>D</p>
+                {% elif quests_completed < 20 %}
+                <p>C</p>
+                {% elif quests_completed < 30 %}
+                <p>B</p>
+                {% elif quests_completed < 40 %} 
+                <p>A</p>
+                {% elif quests_completed < 50 %}
+                <p>S</p>
+                {% else %}
+                <p>Master</p>
+                {% endif %}
             </div>
             <i class='bx bx-star'></i>
           </div>
@@ -181,7 +193,7 @@
           </div>
           <div class="stat-container">
             <div>
-              <h5>Quests Created 📜</h5>
+              <h5>Quests Created 📝</h5>
               <p>{{quests_created}}</p>
             </div>
             <i class='bx bx-bookmark-plus'></i>
