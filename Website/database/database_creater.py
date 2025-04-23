@@ -11,6 +11,7 @@ from flask_wtf.file import FileField, FileAllowed
 from sqlalchemy.orm import relationship
 from wtforms.validators import DataRequired, Email, EqualTo
 
+
 # User Authentication Database
 db_url = "sqlite:///Website/database/Username_login.db"
 engine = create_engine(db_url)
@@ -114,3 +115,33 @@ class AvatarUploadForm(FlaskForm):
         FileAllowed(['jpg', 'png', 'jpeg', 'gif'], 'Images only!')
     ])
     submit = SubmitField('Upload')
+
+
+# Chat Database
+db_url_chat = "sqlite:///Website/database/Chat.db"
+engine_chat = create_engine(db_url_chat)
+BaseChat = declarative_base()
+SessionChat = sessionmaker(bind=engine_chat)
+session_chat = SessionChat()
+
+class ChatMessage(BaseChat):
+    __tablename__ = 'chat_messages'
+    id = Column(Integer, primary_key=True)
+    sender = Column(String(50), nullable=False)
+    receiver = Column(String(50), nullable=True)  # Null for global messages
+    message = Column(String(500), nullable=False)
+    timestamp = Column(DateTime, default=datetime.utcnow)
+
+BaseChat.metadata.create_all(engine_chat)
+
+class ChatForm(FlaskForm):
+    message = StringField("Message", validators=[DataRequired(), Length(max=500)])
+    submit = SubmitField('Send')
+
+
+class SessionChat(FlaskForm):
+    __tablename__ = 'session_chats'
+    id = Column(Integer, primary_key=True)
+    session_id = Column(String(50), unique=True)
+    user_id = Column(Integer, ForeignKey('users.id'))
+    created_at = Column(DateTime, default=datetime.utcnow)
