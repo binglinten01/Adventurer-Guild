@@ -98,48 +98,56 @@ def welcome_page():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login_page():
-    form = LoginForm()
-    if form.validate_on_submit():
-        user = session.query(User).filter_by(username=form.username.data).first()
-        if user:
-            if not user.is_verified:
-                flash("Please verify your email before logging in.", "warning")
-                return redirect(url_for('login_page'))
-            if bcrypt.check_password_hash(user.password, form.password.data):
-                if user.two_fa_auth:
+    if current_user.is_authenticated:
+        flash("You are already logged in.", "info")
+        return redirect(url_for("dashboard_page"))  # or whatever your main page is
+    else:
+        form = LoginForm()
+        if form.validate_on_submit():
+            user = session.query(User).filter_by(username=form.username.data).first()
+            if user:
+                if not user.is_verified:
+                    flash("Please verify your email before logging in.", "warning")
+                    return redirect(url_for('login_page'))
+                if bcrypt.check_password_hash(user.password, form.password.data):
+                    if user.two_fa_auth:
+                        login_user(user, remember=form.remember_password.data)
+                        return redirect(url_for('two_fa_auth_page'))
                     login_user(user, remember=form.remember_password.data)
-                    return redirect(url_for('two_fa_auth_page'))
-                login_user(user, remember=form.remember_password.data)
-                return redirect(url_for('dashboard_page'))
-        flash("Incorrect Username or Password", "danger")
-    return render_template('login.html', form=form)
+                    return redirect(url_for('dashboard_page'))
+            flash("Incorrect Username or Password", "danger")
+        return render_template('login.html', form=form)
 
 @app.route('/2fa_auth', methods=['GET', 'POST'])
 def two_fa_auth_page():
-    form = TwoFAForm()
-    
-    if request.method == 'GET':
-        code = str(randint(100000, 999999))
-        flask_session['2fa_code'] = code
-        flask_session['2fa_code_time'] = time.time()  # This is correct
-        send_2fa_email(current_user.email, code)
-        flash("A 2FA code has been sent to your email.", "info")
+    if current_user.is_authenticated:
+        flash("You are already logged in.", "info")
+        return redirect(url_for("dashboard_page"))  # or whatever your main page is
+    else:
+        form = TwoFAForm()
         
-    if form.validate_on_submit():
-        entered_code = form.otp.data
-        stored_code = flask_session.get('2fa_code')
-        code_time = flask_session.get('2fa_code_time')
-        
-        if time.time() - code_time > 300:  # This is correct
-            flash("2FA code expired. Please request a new one.", "info")
-            return redirect(url_for('two_fa_auth_page'))
-        
-        if entered_code == flask_session.get('2fa_code'):
-            flask_session.pop('2fa_code', None)  # Remove the code afer use
-            return redirect(url_for('dashboard_page'))
-        else:
-            flash("Invalid 2FA code. Please try again.", "danger")
-    return render_template('2fa_auth.html', form=form)
+        if request.method == 'GET':
+            code = str(randint(100000, 999999))
+            flask_session['2fa_code'] = code
+            flask_session['2fa_code_time'] = time.time()  # This is correct
+            send_2fa_email(current_user.email, code)
+            flash("A 2FA code has been sent to your email.", "info")
+            
+        if form.validate_on_submit():
+            entered_code = form.otp.data
+            stored_code = flask_session.get('2fa_code')
+            code_time = flask_session.get('2fa_code_time')
+            
+            if time.time() - code_time > 300:  # This is correct
+                flash("2FA code expired. Please request a new one.", "info")
+                return redirect(url_for('two_fa_auth_page'))
+            
+            if entered_code == flask_session.get('2fa_code'):
+                flask_session.pop('2fa_code', None)  # Remove the code afer use
+                return redirect(url_for('dashboard_page'))
+            else:
+                flash("Invalid 2FA code. Please try again.", "danger")
+        return render_template('2fa_auth.html', form=form)
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
@@ -177,30 +185,34 @@ def reset_password(token):
 
 @app.route('/register', methods=['GET', 'POST'])
 def register_page():
-    form = RegisterForm()
-    if form.validate_on_submit():
-        existing_user = session.query(User).filter_by(username=form.username.data).first()
-        if existing_user:
-            flash("Username already exists", "warning")
-            return redirect(url_for('register_page'))
+    if current_user.is_authenticated:
+        flash("You are already logged in.", "info")
+        return redirect(url_for("dashboard_page"))  # or whatever your main page is
+    else:
+        form = RegisterForm()
+        if form.validate_on_submit():
+            existing_user = session.query(User).filter_by(username=form.username.data).first()
+            if existing_user:
+                flash("Username already exists", "warning")
+                return redirect(url_for('register_page'))
 
-        existing_email = session.query(User).filter_by(email=form.email.data).first()
-        if existing_email:
-            flash("Email already exists", "danger")
-            return redirect(url_for('register_page'))
+            existing_email = session.query(User).filter_by(email=form.email.data).first()
+            if existing_email:
+                flash("Email already exists", "danger")
+                return redirect(url_for('register_page'))
 
-        hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
-        new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
+            hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
+            new_user = User(username=form.username.data, password=hashed_password, email=form.email.data)
 
-        session.add(new_user)
+            session.add(new_user)
 
-        token = generate_token(new_user.email)
-        verification_url = url_for('verify_the_email', token=token, _external=True)
-        send_verification_email(new_user.email, verification_url)
-        flash("A verification email has been sent.", "info")
-        return redirect(url_for('login_page'))
+            token = generate_token(new_user.email)
+            verification_url = url_for('verify_the_email', token=token, _external=True)
+            send_verification_email(new_user.email, verification_url)
+            flash("A verification email has been sent.", "info")
+            return redirect(url_for('login_page'))
 
-    return render_template('register.html', form=form)
+        return render_template('register.html', form=form)
 
 @app.route('/verify_the_email/<token>')
 def verify_the_email(token):
@@ -445,6 +457,7 @@ def toggle_2fa():
     session.commit()
     flash("Two-Factor Authentication updated.", "success")
     return redirect(url_for('settings_page'))
+
 @app.route('/chat', methods=['GET', 'POST'])
 @login_required
 def chat_page():
