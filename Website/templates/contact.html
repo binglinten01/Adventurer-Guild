@@ -21,7 +21,19 @@
 </head>
 
 <body>
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="mobile-sidebar">
+            <button class="close-btn" onclick="toggleSidebar()">✖</button>
+            <a href="/">HOME</a>
+            <a href="#">CONTACT US</a>
+            <a href="#">EVENT</a>
+            <a href="/login">SIGN IN</a>
+        </div>
+    
+        <!-- Mobile Menu Button -->
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
     <!-- header -->
+    <div id="main-content">
     <header class="navbar">
         <a href="/" class="logo">
             <img src="../static/images/logo-name.png">
@@ -32,16 +44,13 @@
         
         <div class="container-header">
             <div class="main-content">
-                <a href="/contact">CONTACT US</a>
+                <a href="/contact">ABOUT US</a>
                 <div class="arrow"></div>
             </div>
             <div class="second-content">
                 <a href="#">EVENT</a>
             </div>
         </div>
-
-
-
         <div class="right-content">
             <li>
                 <a href="/login">
@@ -56,53 +65,55 @@
         <div class="team-grid">
             <!-- Person 1 -->
             <div class="team-member">
-                <img src="../static/images/person1.jpg" alt="Person 1">
+                <img src="../static/images/Thai.jpg" alt="Person 1">
                 <h3>Tran Minh Thai</h3>
                 <p>Gay guy with a big... love for coding</p>
             </div>
             <!-- Person 2 -->
             <div class="team-member">
-                <img src="../static/images/person2.jpg" alt="Person 2">
+                <img src="../static/images/Cuong.jpg" alt="Person 2">
                 <h3>Nguyen Le Manh Cuong</h3>
                 <p>He left for some milk:(</p>
             </div>
             <!-- Person 3 -->
             <div class="team-member">
-                <img src="../static/images/person3.jpg" alt="Person 3">
-                <h3>Tran Thanh Trung</h3>
+                <img src="../static/images/Tung.jpg" alt="Person 3">
+                <h3>Tran Thanh Tung</h3>
                 <p>The Guy with nuculear waste in his bathroom</p>
             </div>
             <!-- Person 4 -->
             <div class="team-member">
-                <img src="../static/images/person4.jpg" alt="Person 4">
+                <img src="../static/images/Phong.jpg" alt="Person 4">
                 <h3>Nguyen Dac Phong</h3>
                 <p>The Black Souls Enthusiast</p>
             </div>
             <!-- Person 5 -->
             <div class="team-member">
-                <img src="../static/images/person5.jpg" alt="Person 5">
+                <img src="../static/images/Ninh.jpg" alt="Person 5">
                 <h3>NGUYEN GIA NINH</h3>
                 <p>The boxing champion</p>
             </div>
             <!-- Person 6 -->
             <div class="team-member">
-                <img src="../static/images/person6.jpg" alt="Person 6">
+                <img src="../static/images/dang.png" alt="Person 6">
                 <h3>TRAN VU HAI DANG</h3>
                 <p>The Smart Walter White</p>
             </div>
             <!-- Person 7 -->
             <div class="team-member">
-                <img src="../static/images/person7.jpg" alt="Person 7">
+                <img src="../static/images/nhanpt.jpg" alt="Person 7">
                 <h3>PHAM THANH NHAN</h3>
                 <p>The Fumos Connosieur</p>
             </div>
             <!-- Person 8 -->
             <div class="team-member">
-                <img src="../static/images/person8.jpg" alt="Person 8">
+                <img src="../static/images/mạnh pfp.jpg" alt="Person 8">
                 <h3>Nguyen Duc Manh</h3>
                 <p>"Hop on League, guys!"</p>
             </div>
-        </div>
+    </div>
     </section>
+    </div>
+    <script src="../static/js/menu-open.js"></script>
 </body>
 </html>

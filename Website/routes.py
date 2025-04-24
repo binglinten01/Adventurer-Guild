@@ -16,7 +16,10 @@ from random import randint
 from Website import routes 
 import time  # Keep only this import for the time module
 # Remove this line: from time import time
-
+from Website.database.database_creater import ChatMessage, ChatForm, session_chat
+from flask_socketio import emit, join_room, leave_room
+from Website import socketio
+from datetime import datetime
 load_dotenv()  # Ensure this is called to load environment variables
 
 
@@ -442,3 +445,159 @@ def toggle_2fa():
     session.commit()
     flash("Two-Factor Authentication updated.", "success")
     return redirect(url_for('settings_page'))
+@app.route('/chat', methods=['GET', 'POST'])
+@login_required
+def chat_page():
+    form = ChatForm()
+    users = session.query(User).all()
+    
+    # Get the selected user from the query parameter
+    selected_user = request.args.get('user', 'global')
+    
+    # Fetch all messages (both global and private)
+    messages = session_chat.query(ChatMessage).all()
+    
+    return render_template('chat.html', form=form, users=users, messages=messages, selected_user=selected_user)
+
+@socketio.on('connect')
+def handle_connect():
+    print(f'Client connected: {current_user.username if current_user.is_authenticated else "Anonymous"}')
+
+@socketio.on('send_message')
+def handle_message(data):
+    # Add validation
+    if not data.get('content') or not current_user.is_authenticated:
+        return
+    
+    # Trim and validate sender
+    sender = current_user.username.strip()
+    if not sender:
+        return
+
+    try:
+        new_message = ChatMessage(
+            sender=sender,
+            receiver=data.get('receiver'),  # Optional field
+            message=data['content'].strip(),  # Required field
+            timestamp=datetime.utcnow()
+        )
+        session_chat.add(new_message)
+        session_chat.commit()
+        
+        if data.get('receiver') is None:
+            # Global message
+            emit('new_message', {
+                'sender': sender,
+                'receiver': None,
+                'message': data['content'],
+                'timestamp': new_message.timestamp.isoformat()
+            }, room='global')
+        else:
+            # Private message
+            emit('new_private_message', {
+                'sender': sender,
+                'receiver': data['receiver'],
+                'message': data['content'],
+                'timestamp': new_message.timestamp.isoformat()
+            }, room=data['receiver'])
+            
+            # Also send to the sender
+            emit('new_private_message', {
+                'sender': sender,
+                'receiver': data['receiver'],
+                'message': data['content'],
+                'timestamp': new_message.timestamp.isoformat()
+            }, room=sender)
+    except Exception as e:
+        session_chat.rollback()
+        app.logger.error(f"Error saving message: {str(e)}")
+
+@socketio.on('get_chat_history')
+def handle_chat_history(data):
+    if current_user.is_authenticated:
+        receiver = data.get('receiver')
+        
+        try:
+            if receiver is None:
+                # Get global chat history
+                messages = session_chat.query(ChatMessage).filter(
+                    ChatMessage.receiver == None
+                ).order_by(ChatMessage.timestamp).all()
+            else:
+                # Get private chat history
+                messages = session_chat.query(ChatMessage).filter(
+                    ((ChatMessage.sender == current_user.username) & (ChatMessage.receiver == receiver)) |
+                    ((ChatMessage.sender == receiver) & (ChatMessage.receiver == current_user.username))
+                ).order_by(ChatMessage.timestamp).all()
+            
+            # Convert messages to dict for JSON serialization with proper timestamp formatting
+            message_list = [{
+                'sender': msg.sender,
+                'receiver': msg.receiver,
+                'message': msg.message,
+                'timestamp': msg.timestamp.strftime('%Y-%m-%dT%H:%M:%S.%fZ')  # ISO format for consistent parsing
+            } for msg in messages]
+            
+            emit('chat_history', {'messages': message_list})
+        except Exception as e:
+            app.logger.error(f"Error fetching chat history: {str(e)}")
+
+@socketio.on('private_message')
+def handle_private_message(data):
+    if current_user.is_authenticated:
+        message = data.get('message')
+        timestamp = datetime.utcnow().isoformat()
+        
+        # Save message to database
+        new_message = ChatMessage(
+            sender=current_user.username,
+            message=message,
+            timestamp=datetime.utcnow()
+        )
+        session_chat.add(new_message)
+        session_chat.commit()
+        
+        # Broadcast message to all users
+        emit('receive_message', {
+            'username': current_user.username,
+            'message': message,
+            'timestamp': timestamp
+        }, broadcast=True)
+
+@socketio.on('typing')
+def handle_typing(data):
+    username = data.get('username')
+    emit('user_typing', {'username': username}, broadcast=True, include_self=False)
+
+@socketio.on('stop_typing')
+def handle_stop_typing(data):
+    emit('user_stop_typing', data, broadcast=True, include_self=False)
+
+@socketio.on('join')
+def handle_join(data):
+    username = data.get('username')
+    # You could add room functionality here
+    emit('user_joined', {'username': username}, broadcast=True)
+
+@app.route('/clear_chat_history', methods=['POST'])
+@login_required
+def clear_chat_history():
+    try:
+        # Clear all messages for the current user
+        if current_user.is_authenticated:
+            # Delete messages where the current user is either sender or receiver
+            messages_to_delete = session_chat.query(ChatMessage).filter(
+                (ChatMessage.sender == current_user.username) | 
+                (ChatMessage.receiver == current_user.username)
+            ).all()
+            
+            for message in messages_to_delete:
+                session_chat.delete(message)
+            
+            session_chat.commit()
+            flash("Chat history has been cleared successfully!", "success")
+        return redirect(url_for('chat_page'))
+    except Exception as e:
+        app.logger.error(f"Error clearing chat history: {str(e)}")
+        flash("An error occurred while clearing chat history.", "danger")
+        return redirect(url_for('chat_page'))
