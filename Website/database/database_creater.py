@@ -10,6 +10,8 @@ from wtforms import FileField
 from flask_wtf.file import FileField, FileAllowed
 from sqlalchemy.orm import relationship
 from wtforms.validators import DataRequired, Email, EqualTo
+# Import db from Website package
+from Website import db
 
 
 # User Authentication Database
@@ -19,7 +21,7 @@ Base = declarative_base()
 Session = sessionmaker(bind=engine)
 session = Session()
 
-class User(Base, UserMixin):
+class User(db.Model, UserMixin):
     __tablename__ = 'users'
     id = Column(Integer, primary_key=True)
     email = Column(String(length=50), nullable=False, unique=True)
