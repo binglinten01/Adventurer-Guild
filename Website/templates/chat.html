@@ -4,21 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adventurer Guild - Chat</title>
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Boxicons for icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Socket.io -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
-  <!-- Add moment.js and moment-timezone for better timezone handling -->
+  
+  <!-- Moment.js for timezone handling -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
+  
   <style>
-    .sidebar {
+    .row {
+      flex-wrap: nowrap;
+    }
+    body {
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
       background-color: #f8f9fa;
-      height: 100vh;
-      padding-top: 20px;
+      color: #212529;
+    }
+
+    .sidebar {
+      background-color: #FBFBFB;
+      padding-top: 1rem;
+      border-right: 1px solid #dee2e6;
+      width: 250px;
+      font-size: 16px;
+      height: auto; /* Adjust height to take up the full viewport height */
+      top: 0;
+      left: 0;
+      overflow-y: auto; /* Add scroll if content overflows */
     }
     .sidebar a {
+      position: relative;
+      color: #6e7174;
+      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -27,18 +55,170 @@
       margin-left: 10px;
       width: 80%;
       transition: background-color 0.2s ease;
-      text-decoration: none;
-      color: #333;
-      margin-bottom: 5px;
     }
-    .sidebar a:hover {
-      background-color: #e9ecef;
-    }
+
     .sidebar a.active {
       background-color: #5b5f62;
-      color: white;
+      color: #fff;
     }
-    // ... existing code ...
+
+    .sidebar a:hover {
+      color: #090909;
+    }
+
+    .navbar-brand {
+      margin-left: 0.5rem;
+      font-weight: 600;
+    }
+
+    .navbar {
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .form-container {
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      max-width: 1000px;
+    }
+
+    .form-section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-description {
+      color: #6c757d;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: #343a40;
+      border: none;
+    }
+
+    .flash-container {
+      z-index: 1055;
+      padding: 0 15px;
+      position-fixed;
+    }
+    
+    /* Chat specific styles */
+    .chat-container {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 1rem;
+      background-color: #fff;
+      margin-bottom: 1rem;
+    }
+    
+    .message-bubble {
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+    
+    .sent {
+      background-color: #e9ecef;
+      margin-left: auto;
+    }
+    
+    .received {
+      background-color: #f8f9fa;
+    }
+    
+    .message-sender {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .message-time {
+      font-size: 0.75rem;
+      color: #6c757d;
+      text-align: right;
+    }
+    
+    .message-input-container {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .user-list {
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .user-item {
+      padding: 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+    
+    .user-item:hover {
+      background-color: #f8f9fa;
+    }
+    
+    .user-item.active {
+      background-color: #e9ecef;
+    }
+    
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+    
+    .status-online {
+      background-color: #28a745;
+    }
+    
+    .status-offline {
+      background-color: #dc3545;
+    }
+    
+    .typing-indicator {
+      font-size: 0.875rem;
+      color: #6c757d;
+      margin-bottom: 0.5rem;
+      display: none;
+    }
+    
+    .has-new-message {
+      font-weight: bold;
+      position: relative;
+    }
+    
+    .has-new-message:after {
+      content: '';
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background-color: #dc3545;
+      border-radius: 50%;
+    }
+    
+    .chat-header {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #dee2e6;
+    }
   </style>
 </head>
 <body>
@@ -61,88 +241,88 @@
         <a href="/logout"><i class='bx bx-log-out'></i> Log Out</a>
       </div>
 
-      <div class="col-md-10 p-4">
-        <div class="position-fixed top-0 start-50 translate-middle-x mt-3">
-          <div class="d-flex flex-row gap-3 justify-content-center">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-              {% if messages %}
-                {% for category, message in messages %}
-                  <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                  </div>
-                {% endfor %}
-              {% endif %}
-            {% endwith %}
-          </div>
+      <div class="position-fixed top-0 start-50 translate-middle-x mt-3">
+        <div class="d-flex flex-row gap-3 justify-content-center">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
         </div>
+      </div>
 
-        <h2 class="mb-4">Adventurer Chat</h2>
+      <div class="col-md-10 py-4 px-5">
+        <div class="form-section-title">Adventurer Chat 💬</div>
+        <p class="form-description">
+          Chat with other adventurers and quest givers. You can send private messages or use the global chat.
+        </p>
         
         <div class="row">
           <div class="col-md-3">
-            <h4>Adventurers</h4>
-            <div class="user-list" id="userList">
-              <div class="user-item active" data-user="global">
-                <div class="d-flex align-items-center">
-                  <span class="status-indicator status-online"></span>
-                  <strong>Global Chat</strong>
-                </div>
-              </div>
-              {% for user in users %}
-                {% if user.username != current_user.username %}
-                  <div class="user-item" data-user="{{ user.username }}">
-                    <div class="d-flex align-items-center">
-                      <span class="status-indicator status-offline" id="status-{{ user.username }}"></span>
-                      {{ user.username }}
-                    </div>
+            <div class="form-container">
+              <div class="form-section-title">Adventurers</div>
+              <div class="user-list" id="userList">
+                <div class="user-item active" data-user="global">
+                  <div class="d-flex align-items-center">
+                    <span class="status-indicator status-online"></span>
+                    <strong>Global Chat</strong>
                   </div>
-                {% endif %}
-              {% endfor %}
+                </div>
+                {% for user in users %}
+                  {% if user.username != current_user.username %}
+                    <div class="user-item" data-user="{{ user.username }}">
+                      <div class="d-flex align-items-center">
+                        <span class="status-indicator status-offline" id="status-{{ user.username }}"></span>
+                        {{ user.username }}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
             </div>
           </div>
           
           <div class="col-md-9">
-            <div class="chat-header" id="chatHeader">Global Chat</div>
-            <form action="{{ url_for('clear_chat_history') }}" method="POST" class="mt-3">
-              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button type="submit" class="btn btn-danger btn-sm">Clear Chat History</button>
-            </form>
-            <div class="chat-container" id="chatContainer">
-              {% for message in messages %}
-                {% if message.receiver is none %}
-                  <!-- Global message -->
-                  <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
-                    <div class="message-sender">{{ message.sender }}</div>
-                    <div class="message-content">{{ message.message }}</div>
-                    <div class="message-time">{{ message.timestamp.strftime('%H:%M') }}</div>
-                  </div>
-                {% elif (message.sender == current_user.username and message.receiver == selected_user) or 
-                       (message.receiver == current_user.username and message.sender == selected_user) %}
-                  <!-- Private message that should be displayed in the current chat -->
-                  <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
-                    <div class="message-sender">{{ message.sender }}</div>
-                    <div class="message-content">
-                      <div class="message-text">{{ message.content }}</div>
-                      <div class="message-time" data-timestamp="{{ message.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}">
-                        {{ message.timestamp.strftime('%H:%M') }}
+            <div class="form-container">
+              <div class="chat-header" id="chatHeader">Global Chat</div>
+              <form action="{{ url_for('clear_chat_history') }}" method="POST" class="mb-3">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Clear Chat History</button>
+              </form>
+              <div class="chat-container" id="chatContainer">
+                {% for message in messages %}
+                  {% if message.receiver is none %}
+                    <!-- Global message -->
+                    <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
+                      <div class="message-sender">{{ message.sender }}</div>
+                      <div class="message-content">{{ message.message }}</div>
+                    </div>
+                  {% elif (message.sender == current_user.username and message.receiver == selected_user) or 
+                         (message.receiver == current_user.username and message.sender == selected_user) %}
+                    <!-- Private message that should be displayed in the current chat -->
+                    <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
+                      <div class="message-sender">{{ message.sender }}</div>
+                      <div class="message-content">
+                        <div class="message-text">{{ message.content }}</div>
                         <span class="message-status" id="status-{{ message.id }}"></span>
                       </div>
-                      <div class="message-reactions" id="reactions-{{ message.id }}">
-                        <button class="reaction-btn add-reaction" data-message-id="{{ message.id }}">+</button>
-                      </div>
                     </div>
-                  </div>
-                {% endif %}
-              {% endfor %}
-            </div>
-            
-            <div class="typing-indicator" id="typingIndicator"></div>
-            
-            <div class="message-input-container">
-              <button class="emoji-button" id="emojiButton"><i class='bx bx-smile'></i></button>
-              <input type="text" class="form-control message-input" id="messageInput" placeholder="Type your message...">
-              <button class="send-button" id="sendButton"><i class='bx bx-send'></i></button>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              
+              <div class="typing-indicator" id="typingIndicator"></div>
+              
+              <div class="message-input-container">
+                <button class="btn btn-outline-secondary" id="emojiButton"><i class='bx bx-smile'></i></button>
+                <input type="text" class="form-control" id="messageInput" placeholder="Type your message...">
+                <button class="btn btn-primary" id="sendButton"><i class='bx bx-send'></i></button>
+              </div>
             </div>
           </div>
         </div>
