@@ -105,20 +105,19 @@
               {% for message in messages %}
                 {% if message.receiver is none %}
                   <!-- Global message -->
-                  <div class="message {% if message.sender == current_user.username %}message-sent{% else %}message-received{% endif %}">
-                    <div class="message-content">{{ message.content }}</div>
-                    <div class="message-info">
-                      <span class="message-sender">{{ message.sender }}</span> • 
-                      <span class="message-time">{{ message.timestamp.strftime('%H:%M') }}</span>
-                    </div>
+                  <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
+                    <div class="message-sender">{{ message.sender }}</div>
+                    <div class="message-content">{{ message.message }}</div>
+                    <div class="message-time">{{ message.timestamp.strftime('%H:%M') }}</div>
                   </div>
-                {% elif (message.sender == current_user.username and message.receiver == activeUser) or 
-                       (message.receiver == current_user.username and message.sender == activeUser) %}
-                  <!-- Private message that should be shown in the active chat -->
-                  <div class="message {% if message.sender == current_user.username %}message-sent{% else %}message-received{% endif %} d-none" data-chat="{{ message.sender if message.sender != current_user.username else message.receiver }}">
-                    <div class="message-content">{{ message.content }}</div>
-                    <div class="message-info">
-                      <span class="message-time">{{ message.timestamp.strftime('%H:%M') }}</span>
+                {% elif (message.sender == current_user.username and message.receiver == selected_user) or 
+                       (message.receiver == current_user.username and message.sender == selected_user) %}
+                  <!-- Private message that should be displayed in the current chat -->
+                  <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
+                    <div class="message-sender">{{ message.sender }}</div>
+                    <div class="message-content">
+                      <div class="message-text">{{ message.content }}</div>
+                      <div class="message-time" data-timestamp="{{ message.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}">{{ message.timestamp.strftime('%H:%M') }}</div>
                     </div>
                   </div>
                 {% endif %}
@@ -175,7 +174,7 @@
           messageInput.value = '';
           
           // Add message to UI immediately for better UX
-          addMessageToUI(data.content, true, new Date());
+          addMessageToUI('{{ current_user.username }}', data.content, true, new Date());
           
           // Clear typing indicator
           socket.emit('stop_typing', {
@@ -186,59 +185,128 @@
       }
       
       // Add message to UI
-      function addMessageToUI(content, isSent, timestamp) {
+      function addMessageToUI(sender, content, isSent, timestamp) {
         const messageDiv = document.createElement('div');
-        messageDiv.className = `message ${isSent ? 'message-sent' : 'message-received'}`;
+        messageDiv.className = `message-bubble ${isSent ? 'sent' : 'received'}`;
+        
+        const senderDiv = document.createElement('div');
+        senderDiv.className = 'message-sender';
+        senderDiv.textContent = sender;
         
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
         contentDiv.textContent = content;
         
-        const infoDiv = document.createElement('div');
-        infoDiv.className = 'message-info';
-        
-        const timeSpan = document.createElement('span');
-        timeSpan.className = 'message-time';
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'message-time';
         const time = timestamp instanceof Date ? timestamp : new Date(timestamp);
-        timeSpan.textContent = `${time.getHours().toString().padStart(2, '0')}:${time.getMinutes().toString().padStart(2, '0')}`;
+        timeDiv.textContent = `${time.getHours().toString().padStart(2, '0')}:${time.getMinutes().toString().padStart(2, '0')}`;
         
-        if (!isSent && currentReceiver === 'global') {
-          const senderSpan = document.createElement('span');
-          senderSpan.className = 'message-sender';
-          senderSpan.textContent = event.sender;
-          infoDiv.appendChild(senderSpan);
-          infoDiv.appendChild(document.createTextNode(' • '));
-        }
-        
-        infoDiv.appendChild(timeSpan);
-        
+        messageDiv.appendChild(senderDiv);
         messageDiv.appendChild(contentDiv);
-        messageDiv.appendChild(infoDiv);
+        messageDiv.appendChild(timeDiv);
         
         chatContainer.appendChild(messageDiv);
         scrollToBottom();
       }
       
-      // Send button click
+      // Join a room when connecting
+      socket.on('connect', function() {
+        // Join the user's own room for private messages
+        socket.emit('join', { username: '{{ current_user.username }}' });
+        
+        // Load global chat history initially
+        socket.emit('get_chat_history', { receiver: null });
+      });
+      
+      // Handle new messages
+      socket.on('new_message', function(data) {
+        // Only show messages in the current chat
+        if (currentReceiver === 'global' && data.receiver === null) {
+          addMessageToUI(data.sender, data.message, data.sender === '{{ current_user.username }}', data.timestamp);
+        }
+      });
+      
+      // Handle private messages
+      socket.on('new_private_message', function(data) {
+        // Only show messages in the current chat
+        if ((currentReceiver !== 'global' && currentReceiver === data.sender) || 
+            (currentReceiver !== 'global' && currentReceiver === data.receiver && data.sender === '{{ current_user.username }}')) {
+          addMessageToUI(data.sender, data.message, data.sender === '{{ current_user.username }}', data.timestamp);
+        }
+        
+        // If we're not currently in this chat, highlight the user in the list
+        if (currentReceiver !== data.sender && data.sender !== '{{ current_user.username }}') {
+          const userItem = document.querySelector(`.user-item[data-user="${data.sender}"]`);
+          if (userItem) {
+            userItem.classList.add('has-new-message');
+          }
+        }
+      });
+      
+      // Handle chat history
+      socket.on('chat_history', function(data) {
+        // Clear existing messages
+        chatContainer.innerHTML = '';
+        
+        // Add messages to UI
+        data.messages.forEach(function(msg) {
+          addMessageToUI(msg.sender, msg.message, msg.sender === '{{ current_user.username }}', msg.timestamp);
+        });
+        
+        scrollToBottom();
+      });
+      
+      // Switch between chats
+      userList.addEventListener('click', function(e) {
+        const userItem = e.target.closest('.user-item');
+        if (userItem) {
+          // Remove active class from all user items
+          userItems.forEach(item => item.classList.remove('active'));
+          
+          // Add active class to clicked user item
+          userItem.classList.add('active');
+          
+          // Remove new message indicator
+          userItem.classList.remove('has-new-message');
+          
+          // Update current receiver
+          currentReceiver = userItem.dataset.user;
+          
+          // Update chat header
+          chatHeader.textContent = currentReceiver === 'global' ? 'Global Chat' : `Chat with ${currentReceiver}`;
+          
+          // Get chat history
+          socket.emit('get_chat_history', { 
+            receiver: currentReceiver === 'global' ? null : currentReceiver 
+          });
+        }
+      });
+      
+      // Send message on button click
       sendButton.addEventListener('click', sendMessage);
       
-      // Enter key to send
+      // Send message on Enter key
       messageInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
           sendMessage();
         }
       });
       
-      // Typing indicator
+      // Handle typing indicator
       messageInput.addEventListener('input', function() {
         if (messageInput.value.trim()) {
+          // Emit typing event
           socket.emit('typing', {
             sender: '{{ current_user.username }}',
             receiver: currentReceiver === 'global' ? null : currentReceiver
           });
           
+          // Clear previous timeout
           clearTimeout(typingTimeout);
-          typingTimeout = setTimeout(() => {
+          
+          // Set new timeout to clear typing indicator
+          typingTimeout = setTimeout(function() {
             socket.emit('stop_typing', {
               sender: '{{ current_user.username }}',
               receiver: currentReceiver === 'global' ? null : currentReceiver
@@ -247,102 +315,39 @@
         }
       });
       
-      // Switch between users
-      userItems.forEach(item => {
-        item.addEventListener('click', function() {
-          // Remove active class from all items
-          userItems.forEach(i => i.classList.remove('active'));
-          
-          // Add active class to clicked item
-          this.classList.add('active');
-          
-          // Update current receiver
-          currentReceiver = this.getAttribute('data-user');
-          
-          // Update chat header
-          chatHeader.textContent = currentReceiver === 'global' ? 'Global Chat' : `Chat with ${currentReceiver}`;
-          
-          // Show/hide messages based on the selected chat
-          const allMessages = document.querySelectorAll('.message');
-          allMessages.forEach(msg => {
-            if (currentReceiver === 'global') {
-              // Show only global messages
-              msg.classList.toggle('d-none', msg.hasAttribute('data-chat'));
-            } else {
-              // Show only messages for the selected user
-              const chatUser = msg.getAttribute('data-chat');
-              msg.classList.toggle('d-none', chatUser !== currentReceiver);
-            }
-          });
-          
-          scrollToBottom();
-        });
-      });
-      
-      // Socket events
-      socket.on('connect', function() {
-        console.log('Connected to server');
-        
-        // Set user as online
-        socket.emit('user_connected', {
-          username: '{{ current_user.username }}'
-        });
-      });
-      
-      socket.on('receive_message', function(event) {
-        // Check if message is for current chat
-        const isGlobalMessage = event.receiver === null;
-        const isPrivateForMe = event.receiver === '{{ current_user.username }}' || event.sender === '{{ current_user.username }}';
-        const isForCurrentChat = isGlobalMessage && currentReceiver === 'global' || 
-                               !isGlobalMessage && (currentReceiver === event.sender || currentReceiver === event.receiver);
-        
-        if (isForCurrentChat) {
-          addMessageToUI(event.content, event.sender === '{{ current_user.username }}', event.timestamp);
-        }
-        
-        // Play notification sound if message is not from current user
-        if (event.sender !== '{{ current_user.username }}') {
-          // You can add a notification sound here
+      // Show typing indicator
+      socket.on('user_typing', function(data) {
+        if ((currentReceiver === 'global' && data.receiver === null) || 
+            (currentReceiver === data.sender)) {
+          typingIndicator.textContent = `${data.sender} is typing...`;
+          typingIndicator.style.display = 'block';
         }
       });
       
-      socket.on('user_typing', function(event) {
-        if ((event.receiver === null && currentReceiver === 'global') || 
-            (event.receiver === '{{ current_user.username }}' && currentReceiver === event.sender)) {
-          typingIndicator.textContent = `${event.sender} is typing...`;
+      // Hide typing indicator
+      socket.on('user_stop_typing', function(data) {
+        if ((currentReceiver === 'global' && data.receiver === null) || 
+            (currentReceiver === data.sender)) {
+          typingIndicator.style.display = 'none';
         }
       });
       
-      socket.on('user_stop_typing', function(event) {
-        if ((event.receiver === null && currentReceiver === 'global') || 
-            (event.receiver === '{{ current_user.username }}' && currentReceiver === event.sender)) {
-          typingIndicator.textContent = '';
-        }
-      });
-      
-      socket.on('user_online', function(event) {
-        const statusIndicator = document.getElementById(`status-${event.username}`);
+      // Handle user online status
+      socket.on('user_connected', function(data) {
+        const statusIndicator = document.getElementById(`status-${data.username}`);
         if (statusIndicator) {
           statusIndicator.classList.remove('status-offline');
           statusIndicator.classList.add('status-online');
         }
       });
       
-      socket.on('user_offline', function(event) {
-        const statusIndicator = document.getElementById(`status-${event.username}`);
+      // Handle user offline status
+      socket.on('user_disconnected', function(data) {
+        const statusIndicator = document.getElementById(`status-${data.username}`);
         if (statusIndicator) {
           statusIndicator.classList.remove('status-online');
           statusIndicator.classList.add('status-offline');
         }
-      });
-      
-      // Emoji button functionality
-      emojiButton.addEventListener('click', function() {
-        // Simple emoji picker - you can expand this
-        const emojis = ['😊', '👍', '❤️', '🎮', '🗡️', '🛡️', '🧙', '🧝', '🧚', '🐉', '🏰', '⚔️'];
-        const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-        messageInput.value += randomEmoji;
-        messageInput.focus();
       });
     });
   </script>

@@ -17,7 +17,7 @@ from Website import routes
 import time  # Keep only this import for the time module
 # Remove this line: from time import time
 from Website.database.database_creater import ChatMessage, ChatForm, session_chat
-from flask_socketio import emit
+from flask_socketio import emit, join_room, leave_room
 from Website import socketio
 from datetime import datetime
 load_dotenv()  # Ensure this is called to load environment variables
@@ -445,32 +445,23 @@ def toggle_2fa():
     session.commit()
     flash("Two-Factor Authentication updated.", "success")
     return redirect(url_for('settings_page'))
-@app.route('/chat')
+@app.route('/chat', methods=['GET', 'POST'])
 @login_required
 def chat_page():
-    # Get all users
+    form = ChatForm()
     users = session.query(User).all()
     
-    # Get global messages
-    chat_session = session_chat  # Changed from session_chat()
-    try:
-        messages = chat_session.query(ChatMessage).filter(
-            (ChatMessage.receiver == None) |  # Global messages
-            ((ChatMessage.sender == current_user.username) & (ChatMessage.receiver != None)) |  # Sent by current user
-            ((ChatMessage.receiver == current_user.username) & (ChatMessage.sender != None))  # Received by current user
-        ).order_by(ChatMessage.timestamp).all()
-    finally:
-        chat_session.close()
+    # Get the selected user from the query parameter
+    selected_user = request.args.get('user', 'global')
     
-    return render_template('chat.html', users=users, messages=messages)
+    # Fetch all messages (both global and private)
+    messages = session_chat.query(ChatMessage).all()
+    
+    return render_template('chat.html', form=form, users=users, messages=messages, selected_user=selected_user)
 
 @socketio.on('connect')
 def handle_connect():
     print(f'Client connected: {current_user.username if current_user.is_authenticated else "Anonymous"}')
-
-@socketio.on('disconnect')
-def handle_disconnect():
-    print(f'Client disconnected: {current_user.username if current_user.is_authenticated else "Anonymous"}')
 
 @socketio.on('send_message')
 def handle_message(data):
@@ -492,11 +483,31 @@ def handle_message(data):
         )
         session_chat.add(new_message)
         session_chat.commit()
-        emit('new_message', {
-            'sender': sender,
-            'message': data['content'],
-            'timestamp': new_message.timestamp.isoformat()
-        }, broadcast=True)
+        
+        if data.get('receiver') is None:
+            # Global message
+            emit('new_message', {
+                'sender': sender,
+                'receiver': None,
+                'message': data['content'],
+                'timestamp': new_message.timestamp.isoformat()
+            }, room='global')
+        else:
+            # Private message
+            emit('new_private_message', {
+                'sender': sender,
+                'receiver': data['receiver'],
+                'message': data['content'],
+                'timestamp': new_message.timestamp.isoformat()
+            }, room=data['receiver'])
+            
+            # Also send to the sender
+            emit('new_private_message', {
+                'sender': sender,
+                'receiver': data['receiver'],
+                'message': data['content'],
+                'timestamp': new_message.timestamp.isoformat()
+            }, room=sender)
     except Exception as e:
         session_chat.rollback()
         app.logger.error(f"Error saving message: {str(e)}")
@@ -506,16 +517,15 @@ def handle_chat_history(data):
     if current_user.is_authenticated:
         receiver = data.get('receiver')
         
-        chat_session = SessionChat()
         try:
             if receiver is None:
                 # Get global chat history
-                messages = chat_session.query(ChatMessage).filter(
+                messages = session_chat.query(ChatMessage).filter(
                     ChatMessage.receiver == None
                 ).order_by(ChatMessage.timestamp).all()
             else:
                 # Get private chat history
-                messages = chat_session.query(ChatMessage).filter(
+                messages = session_chat.query(ChatMessage).filter(
                     ((ChatMessage.sender == current_user.username) & (ChatMessage.receiver == receiver)) |
                     ((ChatMessage.sender == receiver) & (ChatMessage.receiver == current_user.username))
                 ).order_by(ChatMessage.timestamp).all()
@@ -529,5 +539,42 @@ def handle_chat_history(data):
             } for msg in messages]
             
             emit('chat_history', {'messages': message_list})
-        finally:
-            chat_session.close()
+        except Exception as e:
+            app.logger.error(f"Error fetching chat history: {str(e)}")
+
+@socketio.on('private_message')
+def handle_private_message(data):
+    if current_user.is_authenticated:
+        message = data.get('message')
+        timestamp = datetime.utcnow().isoformat()
+        
+        # Save message to database
+        new_message = ChatMessage(
+            sender=current_user.username,
+            message=message,
+            timestamp=datetime.utcnow()
+        )
+        session_chat.add(new_message)
+        session_chat.commit()
+        
+        # Broadcast message to all users
+        emit('receive_message', {
+            'username': current_user.username,
+            'message': message,
+            'timestamp': timestamp
+        }, broadcast=True)
+
+@socketio.on('typing')
+def handle_typing(data):
+    username = data.get('username')
+    emit('user_typing', {'username': username}, broadcast=True, include_self=False)
+
+@socketio.on('stop_typing')
+def handle_stop_typing():
+    emit('user_stop_typing', broadcast=True, include_self=False)
+
+@socketio.on('join')
+def handle_join(data):
+    username = data.get('username')
+    # You could add room functionality here
+    emit('user_joined', {'username': username}, broadcast=True)
