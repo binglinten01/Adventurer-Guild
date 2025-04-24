@@ -138,59 +138,11 @@
       display: none;
     }
 
-    /* Avatar styling */
-    .avatar-container {
-      width: 150px;
-      height: 150px;
-      position: relative;
-      margin: 0 auto 20px;
-    }
-    
-    .avatar-image {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #ae8957;
-    }
-    
-    .avatar-overlay {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      background: #ae8957;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: white;
-    }
-    
-    #avatar-upload {
-      display: none;
-    }
-    
-    .settings-section {
-      background-color: white;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-    }
-    
-    .settings-title {
-      font-weight: 600;
-      margin-bottom: 15px;
-      color: #333;
-    }
-    
     .flash-container {
       z-index: 1055;
       padding: 0 15px;
       position-fixed;
+
     }
   </style>
 </head>
@@ -243,88 +195,68 @@
           </div>
         </div>
         <!-- END SETTINGS BOX -->
-        
-        <!-- PROFILE TAB -->
-        <div id="profileContent" class="tab-content">
-          <div class="card p-4">
-            <h4>Profile Information 👤</h4>
-            <p class="text-muted">Update your personal information</p>
-            
-            <!-- Avatar Upload Section -->
-            <div class="settings-section">
-              <h4 class="settings-title">Profile Picture</h4>
-              <div class="d-flex flex-row gap-3 justify-content-center">
-                <div class="avatar-container">
-                  <img src="{{ user_avatar if user_avatar else url_for('static', filename='images/default-avatar.png') }}" alt="Profile Picture" class="avatar-image" id="avatar-preview">
-                  <label for="avatar-upload" class="avatar-overlay">
-                    <i class='bx bx-camera'></i>
-                  </label>
-                  <form id="avatar-form" enctype="multipart/form-data" method="POST" action="{{ url_for('upload_avatar') }}">
-                    <input type="file" id="avatar-upload" name="avatar" accept="image/*" onchange="previewAvatar(this)">
-                  </form>
-                </div>
-              </div>
-              <div class="text-center mt-3">
-                <button type="button" class="btn btn-primary" onclick="uploadAvatar()">Save Profile Picture</button>
-              </div>
-            </div>
-            
-            <form method="POST" action="{{ url_for('update_profile') }}">
-              {{ profile_form.hidden_tag() }}
-              <div class="mb-3">
-                {{ profile_form.fullname.label(class="form-label") }}
-                {{ profile_form.fullname(class="form-control", value=current_user.username) }}
-              </div>
-              <div class="mb-3">
-                {{ profile_form.email.label(class="form-label") }}
-                {{ profile_form.email(class="form-control", value=current_user.email) }}
-              </div>
-              <button type="submit" class="btn btn-primary">Save Changes</button>
-            </form>
+          <!-- PROFILE TAB -->
+  <div id="profileContent" class="tab-content">
+    <div class="card p-4">
+      <h4>Profile Information 👤</h4>
+      <p class="text-muted">Update your personal information</p>
+      <form method="POST" action="{{ url_for('update_profile') }}">
+        {{ profile_form.hidden_tag() }}
+        <!-- Avatar Display ONLY (no file input or button) -->
+        <div class="d-flex align-items-center mb-4">
+          <div class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center"
+              style="width: 60px; height: 60px; font-size: 24px;">
+            {{ current_user.username[:1].upper() }}{{ current_user.username.split(' ')[-1][:1].upper() }}
           </div>
         </div>
 
-        <!-- SECURITY TAB -->
-        <div id="securityContent" class="tab-content hidden">
-          <div class="card p-4">
-            <h4>Security Settings 🛡️</h4>
-            <form method="POST" action="{{ url_for('update_security') }}">
-              {{ security_form.hidden_tag() }}
-              <div class="mb-3">
-                {{ security_form.current_password.label(class="form-label") }}
-                {{ security_form.current_password(class="form-control", placeholder="Enter Your Current Password") }}
-              </div>
-              <div class="mb-3">
-                {{ security_form.new_password.label(class="form-label") }}
-                {{ security_form.new_password(class="form-control", placeholder="Enter Your New Password") }}
-              </div>
-              <div class="mb-3">
-                {{ security_form.confirm_password.label(class="form-label") }}
-                {{ security_form.confirm_password(class="form-control", placeholder="Confirm Your Password") }}
-              </div>
-              <button type="submit" class="btn btn-warning" style="background-color: rgb(59, 138, 248); color:white; border:1px solid rgb(59, 138, 248);">Change Password</button>
-            </form>
-            <hr />
-            <h5>Two-Factor Authentication</h5>
-            <p class="text-muted">Add an extra layer of security to your account</p>
-            <form method="POST" action="{{ url_for('toggle_2fa') }}">
-              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button type="submit" class="btn {{ 'btn-danger' if current_user.two_fa_auth else 'btn-success' }}" style="background-color: seagreen; color:white; border:1px solid seagreen;">
-                {{ 'Disable' if current_user.two_fa_auth else 'Enable' }} Two-Factor Authentication
-              </button>
-            </form>
-          </div>
+        <div class="mb-3">
+          {{ profile_form.fullname.label(class="form-label") }}
+          {{ profile_form.fullname(class="form-control", value=current_user.username) }}
         </div>
-      </div>
+        <div class="mb-3">
+          {{ profile_form.email.label(class="form-label") }}
+          {{ profile_form.email(class="form-control", value=current_user.email) }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
     </div>
   </div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-  
+  <!-- SECURITY TAB -->
+  <div id="securityContent" class="tab-content hidden">
+    <div class="card p-4">
+      <h4>Security Settings 🛡️</h4>
+      <form method="POST" action="{{ url_for('update_security') }}">
+        {{ security_form.hidden_tag() }}
+        <div class="mb-3">
+          {{ security_form.current_password.label(class="form-label") }}
+          {{ security_form.current_password(class="form-control", placeholder="Enter Your Current Password") }}
+        </div>
+        <div class="mb-3">
+          {{ security_form.new_password.label(class="form-label") }}
+          {{ security_form.new_password(class="form-control", placeholder="Enter Your New Password") }}
+        </div>
+        <div class="mb-3">
+          {{ security_form.confirm_password.label(class="form-label") }}
+          {{ security_form.confirm_password(class="form-control", placeholder="Confirm Your Password") }}
+        </div>
+        <button type="submit" class="btn btn-warning" style="background-color: rgb(59, 138, 248); color:white; border:1px solid rgb(59, 138, 248);">Change Password</button>
+      </form>
+      <hr />
+      <h5>Two-Factor Authentication</h5>
+      <p class="text-muted">Add an extra layer of security to your account</p>
+      <form method="POST" action="{{ url_for('toggle_2fa') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn {{ 'btn-danger' if current_user.two_fa_auth else 'btn-success' }}" style="background-color: seagreen; color:white; border:1px solid seagreen;">
+          {{ 'Disable' if current_user.two_fa_auth else 'Enable' }} Two-Factor Authentication
+        </button>
+      </form>
+    </div>
+  </div>        
+
+  </div>
+
   <!-- Toggle Tabs Script -->
   <script>
     document.getElementById("profileTab").onclick = function () {
@@ -340,28 +272,6 @@
       document.getElementById("securityContent").classList.remove("hidden");
       document.getElementById("profileContent").classList.add("hidden");
     };
-    
-    // Avatar preview and upload functionality
-    function previewAvatar(input) {
-      if (input.files && input.files[0]) {
-        var reader = new FileReader();
-        
-        reader.onload = function(e) {
-          document.getElementById('avatar-preview').src = e.target.result;
-        }
-        
-        reader.readAsDataURL(input.files[0]);
-      }
-    }
-    
-    function uploadAvatar() {
-      const fileInput = document.getElementById('avatar-upload');
-      if (fileInput.files.length > 0) {
-        document.getElementById('avatar-form').submit();
-      } else {
-        alert('Please select an image to upload');
-      }
-    }
   </script>
   <script src="static\js\popup-timeout.js"></script>
 </body>
