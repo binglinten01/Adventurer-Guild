@@ -530,12 +530,12 @@ def handle_chat_history(data):
                     ((ChatMessage.sender == receiver) & (ChatMessage.receiver == current_user.username))
                 ).order_by(ChatMessage.timestamp).all()
             
-            # Convert messages to dict for JSON serialization
+            # Convert messages to dict for JSON serialization with proper timestamp formatting
             message_list = [{
                 'sender': msg.sender,
                 'receiver': msg.receiver,
                 'message': msg.message,
-                'timestamp': msg.timestamp.isoformat()
+                'timestamp': msg.timestamp.strftime('%Y-%m-%dT%H:%M:%S.%fZ')  # ISO format for consistent parsing
             } for msg in messages]
             
             emit('chat_history', {'messages': message_list})

@@ -132,7 +132,7 @@ class ChatMessage(BaseChat):
     sender = Column(String(50), nullable=False)
     receiver = Column(String(50), nullable=True)  # Null for global messages
     message = Column(String(500), nullable=False)
-    # Removed timestamp column
+    timestamp = Column(DateTime, default=datetime.utcnow)
 
 BaseChat.metadata.create_all(engine_chat)
 

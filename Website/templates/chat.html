@@ -301,6 +301,7 @@
                     <div class="message-bubble {% if message.sender == current_user.username %}sent{% else %}received{% endif %}">
                       <div class="message-sender">{{ message.sender }}</div>
                       <div class="message-content">{{ message.message }}</div>
+                      <div class="message-time">{{ message.timestamp.strftime('%H:%M') }}</div>
                     </div>
                   {% elif (message.sender == current_user.username and message.receiver == selected_user) or 
                          (message.receiver == current_user.username and message.sender == selected_user) %}
@@ -309,7 +310,34 @@
                       <div class="message-sender">{{ message.sender }}</div>
                       <div class="message-content">
                         <div class="message-text">{{ message.content }}</div>
-                        <span class="message-status" id="status-{{ message.id }}"></span>
+                        <div class="message-time" data-timestamp="{{ message.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}">
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    const timeElements = document.querySelectorAll('.message-time');
+                                    timeElements.forEach(element => {
+                                        const timestamp = element.getAttribute('data-timestamp');
+                                        const localTime = moment(timestamp).local();
+                                        const now = moment();
+                                        
+                                        if (localTime.isSame(now, 'day')) {
+                                            // If message is from today, show only time
+                                            element.textContent = localTime.format('HH:mm');
+                                        } else if (localTime.isSame(now.subtract(1, 'day'), 'day')) {
+                                            // If message is from yesterday
+                                            element.textContent = 'Yesterday ' + localTime.format('HH:mm');
+                                        } else {
+                                            // For older messages, show full date
+                                            element.textContent = localTime.format('MMM D, HH:mm');
+                                        }
+                                    });
+                                });
+                            </script>
+                            {{ message.timestamp.strftime('%H:%M') }}
+                            <span class="message-status" id="status-{{ message.id }}"></span>
+                        </div>
+                        <div class="message-reactions" id="reactions-{{ message.id }}">
+                          <button class="reaction-btn add-reaction" data-message-id="{{ message.id }}">+</button>
+                        </div>
                       </div>
                     </div>
                   {% endif %}
@@ -392,8 +420,22 @@
         
         const timeDiv = document.createElement('div');
         timeDiv.className = 'message-time';
-        const time = timestamp instanceof Date ? timestamp : new Date(timestamp);
-        timeDiv.textContent = `${time.getHours().toString().padStart(2, '0')}:${time.getMinutes().toString().padStart(2, '0')}`;
+        timeDiv.setAttribute('data-timestamp', timestamp);
+        
+        // Format the time using moment.js
+        const localTime = moment(timestamp).local();
+        const now = moment();
+        
+        if (localTime.isSame(now, 'day')) {
+            // If message is from today, show only time
+            timeDiv.textContent = localTime.format('HH:mm');
+        } else if (localTime.isSame(now.subtract(1, 'day'), 'day')) {
+            // If message is from yesterday
+            timeDiv.textContent = 'Yesterday ' + localTime.format('HH:mm');
+        } else {
+            // For older messages, show full date
+            timeDiv.textContent = localTime.format('MMM D, HH:mm');
+        }
         
         messageDiv.appendChild(senderDiv);
         messageDiv.appendChild(contentDiv);
@@ -439,15 +481,14 @@
       
       // Handle chat history
       socket.on('chat_history', function(data) {
-        // Clear existing messages
-        chatContainer.innerHTML = '';
-        
-        // Add messages to UI
-        data.messages.forEach(function(msg) {
-          addMessageToUI(msg.sender, msg.message, msg.sender === '{{ current_user.username }}', msg.timestamp);
-        });
-        
-        scrollToBottom();
+          // Clear existing messages
+          chatContainer.innerHTML = '';
+          
+          // Add messages to UI
+          data.messages.forEach(function(msg) {
+              const timestamp = new Date(msg.timestamp);
+              addMessageToUI(msg.sender, msg.message, msg.sender === '{{ current_user.username }}', timestamp);
+          });
       });
       
       // Switch between chats
