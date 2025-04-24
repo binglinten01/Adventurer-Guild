@@ -21,6 +21,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
   
+  <!-- Emoji Picker -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
+  
   <style>
     .row {
       flex-wrap: nowrap;
@@ -219,6 +223,28 @@
       padding-bottom: 0.5rem;
       border-bottom: 1px solid #dee2e6;
     }
+    
+    /* Emoji picker styles */
+    emoji-picker {
+      position: absolute;
+      bottom: 50px;
+      left: 0;
+      z-index: 100;
+      display: none;
+    }
+    
+    .emoji-button {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .emoji-button:hover {
+      transform: scale(1.2);
+    }
+    
+    .emoji-button.active {
+      color: #e09a3e;
+    }
   </style>
 </head>
 <body>
@@ -346,10 +372,19 @@
               
               <div class="typing-indicator" id="typingIndicator"></div>
               
-              <div class="message-input-container">
-                <button class="btn btn-outline-secondary" id="emojiButton"><i class='bx bx-smile'></i></button>
-                <input type="text" class="form-control" id="messageInput" placeholder="Type your message...">
-                <button class="btn btn-primary" id="sendButton"><i class='bx bx-send'></i></button>
+              <div class="chat-input-container">
+                <div class="position-relative">
+                  <emoji-picker id="emoji-picker"></emoji-picker>
+                  <div class="input-group">
+                    <button class="btn btn-outline-secondary emoji-button" type="button" id="emoji-button">
+                      <i class="bx bx-smile"></i>
+                    </button>
+                    <input type="text" id="messageInput" class="form-control" placeholder="Type your message...">
+                    <button class="btn btn-primary" type="button" id="sendButton">
+                      <i class="bx bx-send"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -585,5 +620,48 @@
       });
     });
   </script>
+
+<script>
+  // Existing socket.io code and other JavaScript
+  // ... existing code ...
+  
+  // Emoji picker functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    const emojiPicker = document.getElementById('emoji-picker');
+    const emojiButton = document.getElementById('emoji-button');
+    const messageInput = document.getElementById('messageInput');
+    
+    // Toggle emoji picker
+    emojiButton.addEventListener('click', () => {
+      emojiPicker.style.display = emojiPicker.style.display === 'none' ? 'block' : 'none';
+      emojiButton.classList.toggle('active');
+    });
+    
+    // Hide emoji picker when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!emojiButton.contains(e.target) && !emojiPicker.contains(e.target)) {
+        emojiPicker.style.display = 'none';
+        emojiButton.classList.remove('active');
+      }
+    });
+    
+    // Add emoji to input when selected
+    emojiPicker.addEventListener('emoji-click', event => {
+      const emoji = event.detail.unicode;
+      const cursorPosition = messageInput.selectionStart;
+      const text = messageInput.value;
+      const newText = text.slice(0, cursorPosition) + emoji + text.slice(cursorPosition);
+      
+      messageInput.value = newText;
+      messageInput.focus();
+      messageInput.setSelectionRange(cursorPosition + emoji.length, cursorPosition + emoji.length);
+      
+      // Hide picker after selection
+      emojiPicker.style.display = 'none';
+      emojiButton.classList.remove('active');
+    });
+  });
+</script>
+
 </body>
 </html>
