@@ -14,7 +14,6 @@
     --bg-color: #000000;
     --text-color: #ffffff;
     --main-color: #ae8957;
-    --navbar-height: 100px; /* Set the height of your navbar */
 }
 
 html {
@@ -23,6 +22,7 @@ html {
 }
 
 body {
+    overflow-y: hidden;
     width: 100%;
     height: 100%;
     margin: 0;
@@ -43,7 +43,7 @@ header {
     display: flex;
     align-items: center; /* Align items vertically */
     justify-content: space-between; /* Space between logo and right content */
-    transition: all .50s ease;
+    transition: all 0.5s ease;
 }
 
 
@@ -152,7 +152,7 @@ header {
     padding: 50px 20px;
     background: var(--bg-color); /* Match the page background */
     color: var(--text-color);
-    margin-top: var(--navbar-height); /* Use the navbar height variable */
+    margin-top: 30px; /* Use the navbar height variable */
 }
 
 .team-section h2 {
@@ -166,6 +166,7 @@ header {
     grid-template-columns: repeat(4, 1fr); /* 4 columns */
     gap: 20px; /* Spacing between items */
     justify-items: center; /* Center items horizontally */
+    align-items: stretch;
 }
 
 .team-member {
@@ -175,9 +176,26 @@ header {
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Stack content vertically */
+    justify-content: space-between; /* Space out content evenly */
+    width: 100%;
+    height: 100%; /* Ensure the box stretches to fill the grid cell */
+    display: flex; /* Enable Flexbox */
+    flex-direction: column; /* Stack content vertically */
+    align-items: center; /* Center items horizontally */
+    justify-content: center; /* Center items vertically */
+    text-align: center; /* Center-align text */
+    background: #222; /* Card background */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Set a consistent height for all boxes */
+
 }
 
 .team-member img {
+    
     width: 100px;
     height: 100px;
     border-radius: 50%; /* Make the image circular */
@@ -194,6 +212,7 @@ header {
 .team-member p {
     font-size: var(--p-font);
     color: var(--text-color);
+    margin-top: auto;
 }
 
 .team-member:hover {
@@ -213,4 +232,77 @@ header {
         grid-template-columns: 1fr; /* 1 column on very small screens */
     }
 }
+/* Mobile Sidebar */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Initially hidden */
+    width: 70%; /* Sidebar width */
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
 
+.mobile-sidebar.active {
+    left: 0; /* Slide in the sidebar */
+}
+
+.mobile-sidebar a {
+    color: var(--text-color);
+    font-size: 18px;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-sidebar a:hover {
+    color: var(--main-color);
+}
+
+.mobile-sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Blur Effect for Main Content */
+#main-content.blurred {
+    filter: blur(5px); /* Apply blur effect */
+    pointer-events: none; /* Disable interactions with the blurred content */
+    transition: filter 0.3s ease; /* Smooth transition for the blur effect */
+}
+
+/* Mobile Menu Button */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1100;
+    display: none; /* Hidden by default */
+}
+
+/* Show menu button on mobile */
+@media (max-width: 1020px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        display: none; /* Hide the desktop navbar on mobile */
+    }
+}
