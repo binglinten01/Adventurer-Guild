@@ -570,11 +570,34 @@ def handle_typing(data):
     emit('user_typing', {'username': username}, broadcast=True, include_self=False)
 
 @socketio.on('stop_typing')
-def handle_stop_typing():
-    emit('user_stop_typing', broadcast=True, include_self=False)
+def handle_stop_typing(data):
+    emit('user_stop_typing', data, broadcast=True, include_self=False)
 
 @socketio.on('join')
 def handle_join(data):
     username = data.get('username')
     # You could add room functionality here
     emit('user_joined', {'username': username}, broadcast=True)
+
+@app.route('/clear_chat_history', methods=['POST'])
+@login_required
+def clear_chat_history():
+    try:
+        # Clear all messages for the current user
+        if current_user.is_authenticated:
+            # Delete messages where the current user is either sender or receiver
+            messages_to_delete = session_chat.query(ChatMessage).filter(
+                (ChatMessage.sender == current_user.username) | 
+                (ChatMessage.receiver == current_user.username)
+            ).all()
+            
+            for message in messages_to_delete:
+                session_chat.delete(message)
+            
+            session_chat.commit()
+            flash("Chat history has been cleared successfully!", "success")
+        return redirect(url_for('chat_page'))
+    except Exception as e:
+        app.logger.error(f"Error clearing chat history: {str(e)}")
+        flash("An error occurred while clearing chat history.", "danger")
+        return redirect(url_for('chat_page'))
