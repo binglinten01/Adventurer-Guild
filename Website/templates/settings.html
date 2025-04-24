@@ -141,6 +141,7 @@
     .flash-container {
       z-index: 1055;
       padding: 0 15px;
+      position: fixed;
 
     }
   </style>
@@ -241,6 +242,7 @@
           {{ security_form.confirm_password(class="form-control", placeholder="Confirm Your Password") }}
         </div>
         <button type="submit" class="btn btn-warning" style="background-color: rgb(59, 138, 248); color:white; border:1px solid rgb(59, 138, 248);">Change Password</button>
+        <a href="/forgot_password" class="btn btn-warning" style="background-color: rgb(255, 196, 0); color:white; border:1px solid rgb(255, 196, 0);">Forgot Password</a>
       </form>
       <hr />
       <h5>Two-Factor Authentication</h5>
