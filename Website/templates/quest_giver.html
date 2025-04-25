@@ -19,98 +19,7 @@
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <style>
-    .row{
-      flex-wrap: nowrap;
-    }
-    body {
-      overflow-x:hidden;
-      font-family: 'Poppins', sans-serif;
-      background-color: #f8f9fa;
-      color: #212529;
-    }
-
-    .sidebar {
-      background-color: #FBFBFB;
-      padding-top: 1rem;
-      border-right: 1px solid #dee2e6;
-      width: 250px;
-      font-size: 16px;
-      height: auto; /* Adjust height to take up the full viewport height */
-      top: 0;
-      left: 0;
-      overflow-y: auto; /* Add scroll if content overflows */
-    }
-      .sidebar a {
-        position: relative;
-        color: #6e7174;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 15px;
-        border-radius: 4px;
-        margin-left: 10px;
-        width: 80%;
-        transition: background-color 0.2s ease;
-      }
-
-    .sidebar a.active {
-      background-color: #5b5f62;
-      color: #fff;
-    }
-
-    .sidebar a:hover{
-      color: #090909;
-    }
-
-    .navbar-brand {
-      margin-left: 0.5rem;
-      font-weight: 600;
-    }
-
-    .navbar {
-      border-bottom: 1px solid #dee2e6;
-    }
-
-    .form-container {
-      background-color: #fff;
-      border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 2rem;
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-      max-width: 1000px;
-    }
-
-    .leaflet-container {
-      height: 400px;
-      border-radius: 8px;
-      margin-top: 1rem;
-    }
-
-    .form-section-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .form-description {
-      color: #6c757d;
-      margin-bottom: 1.5rem;
-    }
-
-    .btn-primary {
-      background-color: #343a40;
-      border: none;
-    }
-
-    .flash-container {
-      z-index: 1055;
-      padding: 0 15px;
-      position-fixed;
-
-    }
-  </style>
+  <link rel="stylesheet" href="../static/css/style_quest_giver.css">
 </head>
 <body>
   <nav class="navbar navbar-light bg-white px-3">
@@ -397,6 +306,12 @@
             marker.setLatLng(e.latlng);
             document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
             document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+    });
+    const sidebar = document.querySelector('.sidebar');
+    const toggleButton = document.querySelector('.sidebar-toggle');
+
+    toggleButton.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
     });
 </script>
 
