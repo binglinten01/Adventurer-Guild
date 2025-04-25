@@ -316,10 +316,12 @@
           <div class="col-md-9">
             <div class="form-container">
               <div class="chat-header" id="chatHeader">Global Chat</div>
-              <form action="{{ url_for('clear_chat_history') }}" method="POST" class="mb-3">
+
+            <!-- In your Clear Chat History button -->
+            <form method="POST" action="{{ url_for('clear_chat_history') }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="submit" class="btn btn-danger btn-sm">Clear Chat History</button>
-              </form>
+                <button type="submit" class="btn btn-danger">Clear Chat History</button>
+            </form>
               <div class="chat-container" id="chatContainer">
                 {% for message in messages %}
                   {% if message.receiver is none %}
@@ -370,8 +372,10 @@
                 {% endfor %}
               </div>
               
-              <div class="typing-indicator" id="typingIndicator"></div>
-              
+              <div class="message-container" id="messageContainer">
+                <div class="typing-indicator" id="typingIndicator">Someone is typing...</div>
+                <!-- Messages will be displayed here -->
+              </div> 
               <div class="chat-input-container">
                 <div class="position-relative">
                   <emoji-picker id="emoji-picker"></emoji-picker>
