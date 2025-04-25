@@ -596,21 +596,13 @@ def handle_join(data):
 @login_required
 def clear_chat_history():
     try:
-        # Clear all messages for the current user
-        if current_user.is_authenticated:
-            # Delete messages where the current user is either sender or receiver
-            messages_to_delete = session_chat.query(ChatMessage).filter(
-                (ChatMessage.sender == current_user.username) | 
-                (ChatMessage.receiver == current_user.username)
-            ).all()
-            
-            for message in messages_to_delete:
-                session_chat.delete(message)
-            
-            session_chat.commit()
-            flash("Chat history has been cleared successfully!", "success")
-        return redirect(url_for('chat_page'))
+        # Delete all global chat messages (where receiver is None)
+        session_chat.query(ChatMessage).filter_by(receiver=None).delete()
+        session_chat.commit()
+        flash("Global chat history cleared successfully!", "success")
     except Exception as e:
+        session_chat.rollback()
         app.logger.error(f"Error clearing chat history: {str(e)}")
-        flash("An error occurred while clearing chat history.", "danger")
-        return redirect(url_for('chat_page'))
+        flash("Error clearing chat history.", "danger")
+    
+    return redirect(url_for('chat_page'))
