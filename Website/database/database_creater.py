@@ -10,7 +10,6 @@ from wtforms import FileField
 from flask_wtf.file import FileField, FileAllowed
 from sqlalchemy.orm import relationship
 from wtforms.validators import DataRequired, Email, EqualTo
-# Import db from Website package
 
 # User Authentication Database
 db_url = "sqlite:///Website/database/Username_login.db"

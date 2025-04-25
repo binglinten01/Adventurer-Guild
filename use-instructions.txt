@@ -1,0 +1,7 @@
+This is an instruction on how to launch the Website.
+
+1. If you do not happen to have Python 3.13.1, then install it.
+2. Open the cmd.
+3. Go to the "Adventurer-Guild" folder.
+4. Run "pip install -r requirements.txt"
+5. Afterwards, run "python run.py"
